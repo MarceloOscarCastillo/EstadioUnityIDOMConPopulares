@@ -45,11 +45,15 @@ public class MenuSeleccionController : MonoBehaviour
         { EstadioConfigurator.TipoConfiguracion.AmpliacionFinal, "Ampliación Final" },
          { EstadioConfigurator.TipoConfiguracion.TooMuch, "No será demasiado?" },
          { EstadioConfigurator.TipoConfiguracion.Bidegain_Actual, "Estadio Pedro Bidegain Actual" },      { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado, "Estadio Pedro Bidegain terminado" },
+         
+         { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado_Plus, "Bidegain terminado, con más populares" },
+         { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Populares, "Bidegain 100% cerrado con populares" },
+         { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Plateas, "Bidegain 100% cerrado con plateas" },
+
+         { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado, "Bidegain terminado, con 20 filas más" },
+
          { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena, "Bidegain Arena" },
          { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena_Corto, "Bidegain Arena, versión corta" },
-         { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado_Plus, "Bidegain terminado, con más populares" },
-
-         { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado, "Bidegain terminado, con 20 filas más" }
 
 
     };
@@ -99,14 +103,20 @@ public class MenuSeleccionController : MonoBehaviour
             "Estadio Pedro Bidegain, situación actual" },
         { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado,
             "Estadio Pedro Bidegain terminado" },
+        
+        { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado_Plus,
+            "Estadio Pedro Bidegain terminado plus, con más populares" },
+        { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Populares,
+            "Estadio Pedro Bidegain 100% cerrado con populares" },
+        { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Plateas,
+            "Estadio Pedro Bidegain 100% cerrado con plateas" },
+        { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado,
+            "Estadio Pedro Bidegain terminado, con 20 filas más" },
         { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena,
             "Estadio Pedro Bidegain reconvertido a Arena para eventos" },
         { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena_Corto,
-            "Estadio Pedro Bidegain reconvertido a Arena para eventos. En esta versión no desaparece toda la tribuna local sino que solo se recortan sus filas inferiores para facilitar la instalación de un escenario" },
-        { EstadioConfigurator.TipoConfiguracion.Bidegain_Terminado_Plus,
-            "Estadio Pedro Bidegain terminado plus, con más populares" },
-        { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado,
-            "Estadio Pedro Bidegain terminado, con 20 filas más" }
+            "Estadio Pedro Bidegain reconvertido a Arena para eventos. Es una versión corta, donde no se construyen prolongaciones para las plateas" },
+
     };
 
     void Start()

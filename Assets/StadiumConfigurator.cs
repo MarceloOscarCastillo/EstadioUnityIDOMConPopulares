@@ -33,8 +33,9 @@ public class EstadioConfigurator : MonoBehaviour
         Bidegain_Arena = 102,
         Bidegain_Arena_Corto = 103,
         Bidegain_Terminado_Plus = 104,
-        Bidegain_Ampliado = 105
-
+        Bidegain_Ampliado = 105,
+        Bidegain_Cerrado_Populares = 106,
+        Bidegain_Cerrado_Plateas = 107
     }
 
     [System.Serializable]
@@ -131,6 +132,16 @@ public void AplicarConfiguracionEstadio()
 
         PisoOperativoController piso = Object.FindFirstObjectByType<PisoOperativoController>();
         if (piso != null) piso.CambiarTipo(perfilElegido.pisoOperativo);
+
+        GeneradorTorresTechoBidegain torres =
+    Object.FindFirstObjectByType<GeneradorTorresTechoBidegain>(FindObjectsInactive.Include);
+        if (torres != null)
+        {
+            bool hayTechoActual = perfilElegido.sectoresActivos.Contains(torres);
+
+            foreach (GameObject go in torres.objetosLigados)
+                if (go != null) go.SetActive(hayTechoActual);
+        }
 
 
         if (controladorTecho != null) controladorTecho.Ocultar();
@@ -421,6 +432,17 @@ public void AplicarConfiguracionEstadio()
 
         PisoOperativoController piso = Object.FindFirstObjectByType<PisoOperativoController>();
         if (piso != null) piso.CambiarTipo(perfilNuevo.pisoOperativo);
+
+
+        GeneradorTorresTechoBidegain torres =
+     Object.FindFirstObjectByType<GeneradorTorresTechoBidegain>(FindObjectsInactive.Include);
+        if (torres != null)
+        {
+            bool hayTechoActual = perfilNuevo.sectoresActivos.Contains(torres);
+
+            foreach (GameObject go in torres.objetosLigados)
+                if (go != null) go.SetActive(hayTechoActual);
+        }
 
 
         AplicarConfiguracionEstadio();

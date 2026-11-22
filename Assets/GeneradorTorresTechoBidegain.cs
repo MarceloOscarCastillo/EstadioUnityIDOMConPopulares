@@ -7,6 +7,10 @@ public class GeneradorTorresTechoBidegain : MonoBehaviour
     [Tooltip("Distancia en metros a lo largo del frente, medida desde el origen del controller")]
     public List<float> posicionesTorres = new List<float>();
 
+    [Header("Objetos ligados al techo")]
+    [Tooltip("Se muestran solo cuando las torres y el techo se generan")]
+    public List<GameObject> objetosLigados = new List<GameObject>();
+
     [Header("Bases de hormigon")]
     public bool generarBases = true;
     public float diametroBase = 1.2f;
@@ -43,12 +47,10 @@ public class GeneradorTorresTechoBidegain : MonoBehaviour
     public float diametroDiagonalViga = 0.15f;
     [Tooltip("Travesaño horizontal en el vertice de cada V, como en las columnas")]
     public bool generarTravesanosViga = true;
-
     [Tooltip("Corrige si el pivot del prefab no esta en su base")]
     public float offsetYSeccion = 0f;
     public float offsetYCodo = 0f;
     public float offsetYViga = 0f;
-
     [Tooltip("Corrige si el pivot del prefab no esta centrado en planta")]
     public Vector2 offsetXZSeccion = Vector2.zero;
     public Vector2 offsetXZCodo = Vector2.zero;
@@ -76,6 +78,9 @@ public class GeneradorTorresTechoBidegain : MonoBehaviour
             if (hijo.gameObject != contenedor && Application.isPlaying)
                 hijo.gameObject.isStatic = true;
         }
+
+        foreach (GameObject go in objetosLigados)
+            if (go != null) go.SetActive(true);
 
         if (Application.isPlaying)
             StaticBatchingUtility.Combine(contenedor);
@@ -286,8 +291,13 @@ public class GeneradorTorresTechoBidegain : MonoBehaviour
     [ContextMenu("Limpiar Torres")]
     public void LimpiarTorres()
     {
+        Debug.Log($"LimpiarTorres llamado, objetos ligados: {objetosLigados.Count}");
+
         Transform viejo = transform.Find(NOMBRE_CONTENEDOR);
         if (viejo == null) return;
+
+        foreach (GameObject go in objetosLigados)
+            if (go != null) go.SetActive(false);
 
         if (Application.isPlaying) Destroy(viejo.gameObject);
         else DestroyImmediate(viejo.gameObject);
