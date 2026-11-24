@@ -147,6 +147,12 @@ public class UpperCurveStandWithWalkpathScript : MonoBehaviour, IProveedorAnclaj
     public int filasSinAsientosArribaYAbajoDelVomito = 3;
 
 
+    [Header("Posiciones explícitas de vómitos")]
+    [Tooltip("Distancias en metros sobre el arco de la fila 0. Si está vacía, se reparten homogéneamente")]
+    public List<float> distanciasVomitosLinea1 = new List<float>();
+    [Tooltip("Si está vacía, la segunda línea usa las mismas posiciones que la primera")]
+    public List<float> distanciasVomitosLinea2 = new List<float>();
+
     [Header("Muros de Vómitos")]
     public bool generarMurosVomitos = true;
     public float alturaMuroVomito = 1.5f;
@@ -316,7 +322,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
     void Start()
     {
         //if (Application.isPlaying)
-        GenerarCodo();
+        //GenerarCodo();
     }
 
     public void GenerarCodo()
@@ -371,17 +377,22 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         }
 
         // Calcular angulos de vomitos
-        List<float> angulosVomitos = new List<float>();
-        for (int v = 1; v <= vomitosPorLinea; v++)
-        {
-            float distObjetivo = longAcumFilaLarga[pasos] * v / (vomitosPorLinea + 1);
-            float paso = BuscarAngulo(longAcumFilaLarga, distObjetivo, pasos);
-            angulosVomitos.Add(paso * (anguloTotal / pasos));
-        }
+        //List<float> angulosVomitos = new List<float>();
+        //for (int v = 1; v <= vomitosPorLinea; v++)
+        //{
+        //    float distObjetivo = longAcumFilaLarga[pasos] * v / (vomitosPorLinea + 1);
+        //    float paso = BuscarAngulo(longAcumFilaLarga, distObjetivo, pasos);
+        //    angulosVomitos.Add(paso * (anguloTotal / pasos));
+        //}
+
+        List<float> angulosVomitos1 = AngulosVomitos(longAcumFilaLarga, pasos, distanciasVomitosLinea1);
+        List<float> angulosVomitos2 = (distanciasVomitosLinea2 != null && distanciasVomitosLinea2.Count > 0)
+            ? AngulosVomitos(longAcumFilaLarga, pasos, distanciasVomitosLinea2)
+            : angulosVomitos1;
 
         // Construir mapa de celdas
-        List<Celda> mapa = ConstruirMapa(angulosVomitos);
-
+        //List<Celda> mapa = ConstruirMapa(angulosVomitos);
+        List<Celda> mapa = ConstruirMapa(angulosVomitos1, angulosVomitos2);
 
 
         // Instanciar hormigon segun mapa
@@ -655,7 +666,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         if (generarMuroSuperior) GenerarMuroSuperior(contenedor, mapa);
 
         //if (generarMurosVomitos) GenerarMurosVomitos(contenedor, angulosVomitos);
-        if (generarMurosVomitos) GenerarMurosVomitos(contenedor, angulosVomitos, mapa);
+        if (generarMurosVomitos) GenerarMurosVomitos(contenedor, angulosVomitos1, angulosVomitos2, mapa);
 
 
         GenerarVerjas(contenedor);
@@ -728,7 +739,8 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return factor;
     }
 
-    List<Celda> ConstruirMapa(List<float> angulosVomitos)
+    //List<Celda> ConstruirMapa(List<float> angulosVomitos)
+    List<Celda> ConstruirMapa(List<float> angulosLinea1, List<float> angulosLinea2)
     {
         List<Celda> mapa = new List<Celda>();
         float anguloPorPieza = anguloTotal / cantidadPiezas;
@@ -742,7 +754,10 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
             for (int f = 0; f < filasEnEstaPieza; f++)
             {
-                TipoCelda tipo = DeterminarTipo(anguloMedio, f, angulosVomitos);
+                //TipoCelda tipo = DeterminarTipo(anguloMedio, f, angulosVomitos);
+
+                TipoCelda tipo = DeterminarTipo(anguloMedio, f, angulosLinea1, angulosLinea2);
+
                 bool esPasillo = (tipo == TipoCelda.Escalera || tipo == TipoCelda.Vacio);
 
                 mapa.Add(new Celda
@@ -760,79 +775,36 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return mapa;
     }
 
-    //TipoCelda DeterminarTipo(float anguloMedio, int fila, List<float> angulosVomitos)
-    //{
-    //    float radioMedio = radioInferior + (filasMaximas / 2f) * anchoEscalon;
-    //    float circunferenciaMedia = 2f * Mathf.PI * radioMedio;
-
-    //    float gradosPasillo = (anchoPasilloVomito / circunferenciaMedia) * 360f;
-
-    //    float gradosLibres = (metrosLibresAlrededor / circunferenciaMedia) * 360f;
-
-    //    bool esFilaVomito1 = (fila >= filaInicioBocaVomito && fila < filaInicioBocaVomito + altoBocaVomito);
-    //    bool esFilaVomito2 = tieneSegundaLinea && (fila >= filaInicioBoca2 && fila < filaInicioBoca2 + altoBocaVomito);
-    //    bool esFilaVomito = esFilaVomito1 || esFilaVomito2;
-
-    //    int margen = filasSinAsientosArribaYAbajoDelVomito;
-
-    //    bool esFilaLibre1 = (fila >= filaInicioBocaVomito - margen
-    //                      && fila < filaInicioBocaVomito + altoBocaVomito + margen);
-    //    bool esFilaLibre2 = tieneSegundaLinea
-    //                      && (fila >= filaInicioBoca2 - margen
-    //                       && fila < filaInicioBoca2 + altoBocaVomito + margen);
-    //    bool esFilaLibre = esFilaLibre1 || esFilaLibre2;
-
-    //    foreach (float anguloVomito in angulosVomitos)
-    //    {
-    //        float distancia = Mathf.Abs(anguloMedio - anguloVomito);
-
-    //        if (distancia <= gradosPasillo)
-    //        {
-    //            if (esFilaVomito) return TipoCelda.Vacio;
-
-    //            if (!posicionVomitoDeterminaPosicionPasillo)
-    //            {
-    //                // El vomito no genera pasillo vertical: solo quedan libres
-    //                // las filas inmediatas arriba y abajo del hueco
-    //                return esFilaLibre ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
-    //            }
-
-    //            if (!esCodoPlatea) return TipoCelda.Bloque;
-    //            return TipoCelda.Escalera;
-    //        }
-
-    //        if (esFilaVomito && distancia <= gradosPasillo + gradosLibres)
-    //            return esCodoPlatea ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
-    //    }
-
-    //    return TipoCelda.Bloque;
-    //}
-
-    TipoCelda DeterminarTipo(float anguloMedio, int fila, List<float> angulosVomitos)
+    TipoCelda DeterminarTipo(float anguloMedio, int fila,
+    List<float> angulosLinea1, List<float> angulosLinea2)
     {
-        bool esFilaVomito1 = (fila >= filaInicioBocaVomito && fila < filaInicioBocaVomito + altoBocaVomito);
-        bool esFilaVomito2 = tieneSegundaLinea && (fila >= filaInicioBoca2 && fila < filaInicioBoca2 + altoBocaVomito);
-        bool esFilaVomito = esFilaVomito1 || esFilaVomito2;
+        TipoCelda r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea1, filaInicioBocaVomito);
+        if (r != TipoCelda.Bloque) return r;
+
+        if (tieneSegundaLinea)
+        {
+            r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea2, filaInicioBoca2);
+            if (r != TipoCelda.Bloque) return r;
+        }
+
+        return TipoCelda.Bloque;
+    }
+
+    TipoCelda EvaluarLineaVomitos(float anguloMedio, int fila,
+        List<float> angulos, int filaInicioLinea)
+    {
+        if (angulos == null || angulos.Count == 0) return TipoCelda.Bloque;
+
+        bool esFilaVomito = fila >= filaInicioLinea && fila < filaInicioLinea + altoBocaVomito;
 
         int margen = filasSinAsientosArribaYAbajoDelVomito;
+        bool esFilaLibre = fila >= filaInicioLinea - margen
+                        && fila < filaInicioLinea + altoBocaVomito + margen;
 
-        bool esFilaLibre1 = (fila >= filaInicioBocaVomito - margen
-                          && fila < filaInicioBocaVomito + altoBocaVomito + margen);
-        bool esFilaLibre2 = tieneSegundaLinea
-                          && (fila >= filaInicioBoca2 - margen
-                           && fila < filaInicioBoca2 + altoBocaVomito + margen);
-        bool esFilaLibre = esFilaLibre1 || esFilaLibre2;
+        float gradosPasillo = GradosPasilloVomitoEnFila(filaInicioLinea);
+        float gradosLibres = GradosLibresVomitoEnFila(filaInicioLinea);
 
-        // El ancho angular se fija con la fila de inicio de la linea a la que
-        // pertenece esta celda, no con la fila propia. Asi el hueco conserva
-        // la misma forma en toda su altura.
-        int filaReferencia = filaInicioBocaVomito;
-        if (esFilaVomito2 || esFilaLibre2) filaReferencia = filaInicioBoca2;
-
-        float gradosPasillo = GradosPasilloVomitoEnFila(filaReferencia);
-        float gradosLibres = GradosLibresVomitoEnFila(filaReferencia);
-
-        foreach (float anguloVomito in angulosVomitos)
+        foreach (float anguloVomito in angulos)
         {
             float distancia = Mathf.Abs(anguloMedio - anguloVomito);
 
@@ -853,6 +825,53 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
         return TipoCelda.Bloque;
     }
+
+
+    //TipoCelda DeterminarTipo(float anguloMedio, int fila, List<float> angulosVomitos)
+    //{
+    //    bool esFilaVomito1 = (fila >= filaInicioBocaVomito && fila < filaInicioBocaVomito + altoBocaVomito);
+    //    bool esFilaVomito2 = tieneSegundaLinea && (fila >= filaInicioBoca2 && fila < filaInicioBoca2 + altoBocaVomito);
+    //    bool esFilaVomito = esFilaVomito1 || esFilaVomito2;
+
+    //    int margen = filasSinAsientosArribaYAbajoDelVomito;
+
+    //    bool esFilaLibre1 = (fila >= filaInicioBocaVomito - margen
+    //                      && fila < filaInicioBocaVomito + altoBocaVomito + margen);
+    //    bool esFilaLibre2 = tieneSegundaLinea
+    //                      && (fila >= filaInicioBoca2 - margen
+    //                       && fila < filaInicioBoca2 + altoBocaVomito + margen);
+    //    bool esFilaLibre = esFilaLibre1 || esFilaLibre2;
+
+    //    // El ancho angular se fija con la fila de inicio de la linea a la que
+    //    // pertenece esta celda, no con la fila propia. Asi el hueco conserva
+    //    // la misma forma en toda su altura.
+    //    int filaReferencia = filaInicioBocaVomito;
+    //    if (esFilaVomito2 || esFilaLibre2) filaReferencia = filaInicioBoca2;
+
+    //    float gradosPasillo = GradosPasilloVomitoEnFila(filaReferencia);
+    //    float gradosLibres = GradosLibresVomitoEnFila(filaReferencia);
+
+    //    foreach (float anguloVomito in angulosVomitos)
+    //    {
+    //        float distancia = Mathf.Abs(anguloMedio - anguloVomito);
+
+    //        if (distancia <= gradosPasillo)
+    //        {
+    //            if (esFilaVomito) return TipoCelda.Vacio;
+
+    //            if (!posicionVomitoDeterminaPosicionPasillo)
+    //                return esFilaLibre ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
+
+    //            if (!esCodoPlatea) return TipoCelda.Bloque;
+    //            return TipoCelda.Escalera;
+    //        }
+
+    //        if (esFilaVomito && distancia <= gradosPasillo + gradosLibres)
+    //            return esCodoPlatea ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
+    //    }
+
+    //    return TipoCelda.Bloque;
+    //}
 
     float GradosLibresVomitoEnFila(int fila)
     {
@@ -1433,69 +1452,69 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         muroGO.AddComponent<MeshRenderer>().sharedMaterial = MaterialMuro;
     }
 
-    //void GenerarMurosVomitos(GameObject contenedor, List<float> angulosVomitos)
+    //void GenerarMurosVomitos(GameObject contenedor, List<float> angulosVomitos, List<Celda> mapa)
     //{
     //    if (!generarMurosVomitos) return;
 
     //    foreach (float anguloVomito in angulosVomitos)
     //    {
-    //        // Primera linea de vomitos
-    //        float gradosLinea1 = GradosPasilloVomitoEnFila(filaInicioBocaVomito);
-    //        float anguloIzq1 = anguloVomito - gradosLinea1;
-    //        float anguloDer1 = anguloVomito + gradosLinea1;
+    //        float izq, der;
 
-    //        GenerarMurosVomitoEnAngulos(contenedor, anguloIzq1, anguloDer1,
-    //            filaInicioBocaVomito, altoBocaVomito);
-
-    //        if (generarEscaleraVomito)
-    //            GenerarEscaleraDescendenteVomitoCodo(anguloIzq1, anguloDer1, filaInicioBocaVomito, contenedor);
-
-    //        // Segunda linea
-    //        if (tieneSegundaLinea && FilasEnAngulo(anguloVomito) > filaInicioBoca2)
+    //        if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBocaVomito, out izq, out der))
     //        {
-    //            float gradosLinea2 = GradosPasilloVomitoEnFila(filaInicioBoca2);
-    //            float anguloIzq2 = anguloVomito - gradosLinea2;
-    //            float anguloDer2 = anguloVomito + gradosLinea2;
-
-    //            GenerarMurosVomitoEnAngulos(contenedor, anguloIzq2, anguloDer2,
-    //                filaInicioBoca2, altoBocaVomito);
+    //            GenerarMurosVomitoEnAngulos(contenedor, izq, der,
+    //                filaInicioBocaVomito, altoBocaVomito);
 
     //            if (generarEscaleraVomito)
-    //                GenerarEscaleraDescendenteVomitoCodo(anguloIzq2, anguloDer2, filaInicioBoca2, contenedor);
+    //                GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBocaVomito, contenedor);
+    //        }
+
+    //        if (tieneSegundaLinea && FilasEnAngulo(anguloVomito) > filaInicioBoca2)
+    //        {
+    //            if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBoca2, out izq, out der))
+    //            {
+    //                GenerarMurosVomitoEnAngulos(contenedor, izq, der,
+    //                    filaInicioBoca2, altoBocaVomito);
+
+    //                if (generarEscaleraVomito)
+    //                    GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBoca2, contenedor);
+    //            }
     //        }
     //    }
     //}
 
-    void GenerarMurosVomitos(GameObject contenedor, List<float> angulosVomitos, List<Celda> mapa)
+    void GenerarMurosVomitos(GameObject contenedor,
+    List<float> angulosLinea1, List<float> angulosLinea2, List<Celda> mapa)
     {
         if (!generarMurosVomitos) return;
 
-        foreach (float anguloVomito in angulosVomitos)
+        foreach (float a in angulosLinea1)
         {
             float izq, der;
-
-            if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBocaVomito, out izq, out der))
+            if (BordesRealesDelVomito(mapa, a, filaInicioBocaVomito, out izq, out der))
             {
-                GenerarMurosVomitoEnAngulos(contenedor, izq, der,
-                    filaInicioBocaVomito, altoBocaVomito);
-
+                GenerarMurosVomitoEnAngulos(contenedor, izq, der, filaInicioBocaVomito, altoBocaVomito);
                 if (generarEscaleraVomito)
                     GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBocaVomito, contenedor);
             }
+        }
 
-            if (tieneSegundaLinea && FilasEnAngulo(anguloVomito) > filaInicioBoca2)
+        if (!tieneSegundaLinea) return;
+
+        foreach (float a in angulosLinea2)
+        {
+            if (FilasEnAngulo(a) <= filaInicioBoca2) continue;
+
+            float izq, der;
+            if (BordesRealesDelVomito(mapa, a, filaInicioBoca2, out izq, out der))
             {
-                if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBoca2, out izq, out der))
-                {
-                    GenerarMurosVomitoEnAngulos(contenedor, izq, der,
-                        filaInicioBoca2, altoBocaVomito);
-
-                    if (generarEscaleraVomito)
-                        GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBoca2, contenedor);
-                }
+                GenerarMurosVomitoEnAngulos(contenedor, izq, der, filaInicioBoca2, altoBocaVomito);
+                if (generarEscaleraVomito)
+                    GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBoca2, contenedor);
             }
         }
     }
+
 
     float GradosPasilloVomitoEnFila(int fila)
     {
@@ -2978,6 +2997,27 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         }
 
         return encontrado;
+    }
+
+    List<float> AngulosVomitos(float[] longAcumFilaLarga, int pasos, List<float> distanciasExplicitas)
+    {
+        List<float> angulos = new List<float>();
+
+        if (distanciasExplicitas != null && distanciasExplicitas.Count > 0)
+        {
+            foreach (float d in distanciasExplicitas)
+                angulos.Add(DistanciaArcoAAngulo(d));
+            return angulos;
+        }
+
+        for (int v = 1; v <= vomitosPorLinea; v++)
+        {
+            float distObjetivo = longAcumFilaLarga[pasos] * v / (vomitosPorLinea + 1);
+            float paso = BuscarAngulo(longAcumFilaLarga, distObjetivo, pasos);
+            angulos.Add(paso * (anguloTotal / pasos));
+        }
+
+        return angulos;
     }
 
 }

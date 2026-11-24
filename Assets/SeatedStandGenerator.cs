@@ -83,6 +83,15 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public int filaInicioBoca2 = 25;
     public Material MaterialMuroVomito;
 
+    [Header("Zona libre alrededor del vómito")]
+    [Tooltip("Filas sin asientos por delante del hueco, hacia el campo")]
+    public int filasLibresDelanteVomito = 1;
+    [Tooltip("Filas sin asientos por detrás del hueco")]
+    public int filasLibresDetrasVomito = 1;
+    [Tooltip("Metros sin asientos a cada costado, medidos desde el borde del hueco")]
+    public float metrosLibresCostadosVomito = 1f;
+
+
     [Header("Muro Superior")]
     public bool generarMuroSuperior = true;
     public float alturaMuroSuperior = 2.0f;
@@ -297,7 +306,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     void Start()
     {
         //if (Application.isPlaying)
-        GenerarSector();
+        //GenerarSector();
     }
 
     public void GenerarSector()
@@ -422,11 +431,13 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                                      
                     bloque.transform.SetParent(contenedor.transform);
 
-                    bool esFilaSeguridad = (f >= filaInicioBoca - 1 && f <= filaInicioBoca + altoBoca) ||
-                                           (tieneSegundaFilaVomitos && f >= filaInicioBoca2 - 1 && f <= filaInicioBoca2 + altoBoca);
-                    bool esLadoVomito = (colAsiento == 0 || colAsiento == asientosEntrePasillos - 1);
-                    bool esCaminable = esPasillo || (esFilaSeguridad && esLadoVomito);
-                    
+                    //bool esFilaSeguridad = (f >= filaInicioBoca - 1 && f <= filaInicioBoca + altoBoca) ||
+                    //                       (tieneSegundaFilaVomitos && f >= filaInicioBoca2 - 1 && f <= filaInicioBoca2 + altoBoca);
+                    //bool esLadoVomito = (colAsiento == 0 || colAsiento == asientosEntrePasillos - 1);
+                    //bool esCaminable = esPasillo || (esFilaSeguridad && esLadoVomito);
+
+                    bool esCaminable = esPasillo || EsZonaLibreVomito(xActual, f);
+
                     bool esPasilloVerticalSuelto = EsPasilloSuelto(xActual);
 
                     bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
@@ -2558,5 +2569,30 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         return elegido != null ? elegido : materialFranjaPorDefecto;
     }
+
+    bool EsZonaLibreVomito(float xActual, int fila)
+    {
+        if (!generarVomitos) return false;
+
+        if (_centrosVomitosCache == null || _centrosVomitosCache.Count == 0) return false;
+
+        bool filaAfectada = (fila >= filaInicioBoca - filasLibresDelanteVomito
+                          && fila < filaInicioBoca + altoBoca + filasLibresDetrasVomito);
+
+        if (!filaAfectada && tieneSegundaFilaVomitos)
+            filaAfectada = (fila >= filaInicioBoca2 - filasLibresDelanteVomito
+                         && fila < filaInicioBoca2 + altoBoca + filasLibresDetrasVomito);
+
+        if (!filaAfectada) return false;
+
+        float mitadHueco = (vomitosConPasilloLateral ? anchoHuecoVomito : anchoPasilloEscalera) / 2f;
+        float alcance = mitadHueco + metrosLibresCostadosVomito;
+
+        foreach (float xCentro in _centrosVomitosCache)
+            if (Mathf.Abs(xActual - xCentro) <= alcance) return true;
+
+        return false;
+    }
+
 
 }
