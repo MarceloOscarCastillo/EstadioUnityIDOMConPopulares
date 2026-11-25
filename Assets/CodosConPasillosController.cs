@@ -322,7 +322,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
     void Start()
     {
         //if (Application.isPlaying)
-        //GenerarCodo();
+        GenerarCodo();
     }
 
     public void GenerarCodo()
@@ -997,22 +997,39 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         Vector3[] sOuter = new Vector3[segmentos + 1];
         Vector3[] sDirRadial = new Vector3[segmentos + 1];
 
+        //for (int s = 0; s <= segmentos; s++)
+        //{
+        //    float angulo = s * anguloPorSegmento;
+
+        //    float rad = angulo * Mathf.Deg2Rad;
+
+        //    Vector3 dirRadial = new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad));
+
+        //    Vector3 pOuter = new Vector3((radioInferior - profundidadPisoFrontal - grosor) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal) * Mathf.Sin(rad));
+
+        //    Vector3 pInner = new Vector3((radioInferior - profundidadPisoFrontal) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal + grosor) * Mathf.Sin(rad));
+
+        //    sOuter[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pOuter));
+        //    sInner[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pInner));
+        //    sDirRadial[s] = dirRadial;
+        //}
+
         for (int s = 0; s <= segmentos; s++)
         {
             float angulo = s * anguloPorSegmento;
-            
-            float rad = angulo * Mathf.Deg2Rad;
-            
-            Vector3 dirRadial = new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad));
 
-            Vector3 pOuter = new Vector3((radioInferior - profundidadPisoFrontal - grosor) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal) * Mathf.Sin(rad));
-            
-            Vector3 pInner = new Vector3((radioInferior - profundidadPisoFrontal) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal + grosor) * Mathf.Sin(rad));
+            Vector3 pOuter = CalcularPunto(angulo, radioInferior - profundidadPisoFrontal, 0);
+            Vector3 pInner = CalcularPunto(angulo, radioInferior - profundidadPisoFrontal + grosor, 0);
+            pOuter.y = 0f;
+            pInner.y = 0f;
+
+            Vector3 dirRadial = (pInner - pOuter).normalized;
 
             sOuter[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pOuter));
             sInner[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pInner));
             sDirRadial[s] = dirRadial;
         }
+
 
         // Precalcular zona de boca logistica
         float anguloIzqBoca = 0f;

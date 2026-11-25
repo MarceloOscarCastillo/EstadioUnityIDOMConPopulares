@@ -12,6 +12,10 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public float profundidadEscalon = 0.40f;
     public float anchoDeUnaPieza = 1.0f;
 
+    [Header("Dimensiones nativas del prefab de escalon")]
+    public float altoOriginalPrefabEscalon = 0.25f;
+    public float profundidadOriginalPrefabEscalon = 0.45f;
+
     [Header("Configuración de la Tribuna")]
     public int numFilas = 10;
     public int piezasPorFila = 20;
@@ -165,7 +169,7 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     void Start()
     {
         //if (Application.isPlaying)
-        //GenerarSector();
+        GenerarSector();
     }
 
     [System.Serializable]
@@ -300,6 +304,15 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                 // Instanciamos directamente dentro del contenedor
                 GameObject pieza = Instantiate(prefabEscalon, posicionFinal, rotacionPieza, contenedor);
+
+                //ESTO ES NUEVO
+                Vector3 esc = pieza.transform.localScale;
+                esc.y *= (altoEscalon * ObtenerFactorParaFila(f)) / altoOriginalPrefabEscalon;
+                esc.z *= profundidadEscalon / profundidadOriginalPrefabEscalon;
+                pieza.transform.localScale = esc;
+                //ESTO ES NUEVO
+
+
                 pieza.name = "Escalon_Cabecera"; // Nombre clave para el Calculador de Aforo
 
                 MeshRenderer rendererHijo = pieza.GetComponentInChildren<MeshRenderer>();
