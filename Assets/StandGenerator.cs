@@ -16,6 +16,7 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public float altoOriginalPrefabEscalon = 0.25f;
     public float profundidadOriginalPrefabEscalon = 0.45f;
 
+
     [Header("Configuración de la Tribuna")]
     public int numFilas = 10;
     public int piezasPorFila = 20;
@@ -169,7 +170,7 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     void Start()
     {
         //if (Application.isPlaying)
-        GenerarSector();
+        //GenerarSector();
     }
 
     [System.Serializable]
@@ -291,9 +292,25 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                 if (esEspacioDeBocaHorizontal && esEspacioDeBocaVertical) continue;
 
+                //Vector3 posicionLocal = new Vector3(
+                //    e * anchoDeUnaPieza,
+                //    alturaAcumulada,
+                //    f * profundidadEscalon * multiplicadorZ
+                //);
+
+                //Vector3 posicionFinal = transform.TransformPoint(posicionLocal);
+                //Quaternion rotacionPieza = transform.rotation;
+                //if (inverter) rotacionPieza *= Quaternion.Euler(0, 180, 0);
+
+
+                // Instanciamos directamente dentro del contenedor
+                //GameObject pieza = Instantiate(prefabEscalon, posicionFinal, rotacionPieza, contenedor);
+
+                float hFila = altoEscalon * ObtenerFactorParaFila(f);
+
                 Vector3 posicionLocal = new Vector3(
                     e * anchoDeUnaPieza,
-                    alturaAcumulada,
+                    alturaAcumulada + hFila / 2f,
                     f * profundidadEscalon * multiplicadorZ
                 );
 
@@ -301,20 +318,19 @@ public class StandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                 Quaternion rotacionPieza = transform.rotation;
                 if (inverter) rotacionPieza *= Quaternion.Euler(0, 180, 0);
 
-
-                // Instanciamos directamente dentro del contenedor
                 GameObject pieza = Instantiate(prefabEscalon, posicionFinal, rotacionPieza, contenedor);
+
+                // Nombre clave para el Calculador de Aforo
+                pieza.name = "Escalon_Cabecera";
 
                 //ESTO ES NUEVO
                 Vector3 esc = pieza.transform.localScale;
-                esc.y *= (altoEscalon * ObtenerFactorParaFila(f)) / altoOriginalPrefabEscalon;
+                //esc.y *= (altoEscalon * ObtenerFactorParaFila(f)) / altoOriginalPrefabEscalon;
+                esc.y *= hFila / altoOriginalPrefabEscalon;
                 esc.z *= profundidadEscalon / profundidadOriginalPrefabEscalon;
                 pieza.transform.localScale = esc;
                 //ESTO ES NUEVO
-
-
-                pieza.name = "Escalon_Cabecera"; // Nombre clave para el Calculador de Aforo
-
+            
                 MeshRenderer rendererHijo = pieza.GetComponentInChildren<MeshRenderer>();
                 if (rendererHijo != null)
                 {

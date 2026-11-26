@@ -25,7 +25,11 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public float largoMaximoTribuna = 118.0f;
     public float altoEscalonBase = 0.40f; // El valor base de 40cm
     public float profundidadEscalon = 0.8f;
-   
+
+    [Header("Prolongacion lateral sin asientos")]
+    [Range(0f, 0.99f)] public float prolongacionIzquierda = 0f;
+    [Range(0f, 0.99f)] public float prolongacionDerecha = 0f;
+
     [Header("Posicion butaca en escalon")]
     public float offsetZButaca = -0.35f; // posicion en profundidad del escalon
     public float elevacionCanio = 0f;
@@ -267,6 +271,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     private float _bordeIzqReal;
     private float _bordeDerReal;
 
+    private float _xCentroColIzq;
+    private float _xCentroColDer;
+
     public GeometriaSoporte GeometriaDelSoporte
     {
         get
@@ -306,7 +313,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     void Start()
     {
         //if (Application.isPlaying)
-        GenerarSector();
+        //GenerarSector();
     }
 
     public void GenerarSector()
@@ -322,8 +329,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         float multZ = invertir ? -1f : 1f;
 
-        //float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f;
-
+        
         float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f - anchoDeUnaPieza / 2f;
 
 
@@ -333,7 +339,10 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         float xPrimerBloque = float.MaxValue;
         float xUltimoBloque = float.MinValue;
 
+        _xCentroColIzq = float.MaxValue;
+        _xCentroColDer = float.MinValue;
 
+        
         while (xActual < largoMaximoTribuna)
         {
             //bool esPasillo = (colAsiento >= asientosEntrePasillos);
@@ -352,8 +361,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                 bool dentroDeFilaPalco = (f < filasQueOcupaPalco);
                 bool zonaOcupadaPorPalco = tienePalcoVIP && dentroDeXPalco && dentroDeFilaPalco;
 
-                //bool esFilaVomito = (f >= filaInicioBoca && f < filaInicioBoca + altoBoca) ||
-                //                   (tieneSegundaFilaVomitos && f >= filaInicioBoca2 && f < filaInicioBoca2 + altoBoca);
+                
 
                 bool esFilaVomito = generarVomitos && (
     (f >= filaInicioBoca && f < filaInicioBoca + altoBoca) ||
@@ -414,9 +422,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                     GameObject bloque = Instantiate(esPasillo ? Escalera : SeatersStandBlock, transform.TransformPoint(posLocal), transform.rotation, contenedor.transform);
 
-                    //if (xActual < xPrimerBloque) xPrimerBloque = xActual;
-                    //if (xActual > xUltimoBloque) xUltimoBloque = xActual;
-
+                    
                     if (esPasillo)
                         bloque.transform.localScale = new Vector3(1, factorEscalaY, 1); // igual que antes
                     else
@@ -431,31 +437,15 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                                      
                     bloque.transform.SetParent(contenedor.transform);
 
-                    //bool esFilaSeguridad = (f >= filaInicioBoca - 1 && f <= filaInicioBoca + altoBoca) ||
-                    //                       (tieneSegundaFilaVomitos && f >= filaInicioBoca2 - 1 && f <= filaInicioBoca2 + altoBoca);
-                    //bool esLadoVomito = (colAsiento == 0 || colAsiento == asientosEntrePasillos - 1);
-                    //bool esCaminable = esPasillo || (esFilaSeguridad && esLadoVomito);
-
+                   
                     bool esCaminable = esPasillo || EsZonaLibreVomito(xActual, f);
 
                     bool esPasilloVerticalSuelto = EsPasilloSuelto(xActual);
 
                     bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
 
-                    Material matBloque;
-
-                    Material matTramo = MaterialDeFranjaEnX(xActual);
-
-                    if (esPasilloVertical && materialPasilloSuelto != null)
-                        matBloque = materialPasilloSuelto;
-                    else if (esCaminable || esPasilloVertical)
-                        matBloque = GrisCemento;
-                    else if (enPasilloHorizontal && materialPasilloHorizontal != null)
-                        matBloque = materialPasilloHorizontal;
-                    else if (matTramo != null)
-                        matBloque = matTramo;
-                    else
-                        matBloque = (Mathf.FloorToInt(xActual / anchoFranja) % 2 == 0 ? BlueColour : RedColour);
+                    
+                    Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
 
                     AplicarMaterialATodo(bloque, matBloque);
 
@@ -480,7 +470,12 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                 : xActual + anchoDeUnaPieza / 2f;
 
             if (bordeDerColumna > xUltimoBloque) xUltimoBloque = bordeDerColumna;
-          
+
+            //esto es nuevo 26112026
+            if (xActual < _xCentroColIzq) _xCentroColIzq = xActual;
+            if (xActual > _xCentroColDer) _xCentroColDer = xActual;
+
+
             xActual += esPasillo ? anchoPasilloEscalera : anchoDeUnaPieza;
             colAsiento = esPasillo ? 0 : colAsiento + 1;
         }
@@ -491,13 +486,21 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         if (tienePalcoVIP) GenerarEstructuraVIP(multZ, margenLateralPalco, contenedor.transform);
 
-        Debug.Log($"izq={_bordeIzqReal:F2}, der={_bordeDerReal:F2}, largoMax={largoMaximoTribuna}, margenPalco={margenLateralPalco:F2}");
-
-
+        
         _bordeIzqReal = xPrimerBloque - anchoDeUnaPieza / 2f;
-        //_bordeDerReal = xUltimoBloque + anchoDeUnaPieza / 2f;
-        _bordeDerReal = xUltimoBloque - anchoDeUnaPieza / 2f;
+        
+        _bordeDerReal = xUltimoBloque + prolongacionDerecha;
+       
+        float bordeIzqGeom = xPrimerBloque - anchoDeUnaPieza / 2f;
+        float bordeDerGeom = xUltimoBloque;
 
+       
+        GenerarProlongacionLateral(contenedor.transform, bordeIzqGeom, _xCentroColIzq, prolongacionIzquierda, true, multZ);
+        GenerarProlongacionLateral(contenedor.transform, bordeDerGeom, _xCentroColDer, prolongacionDerecha, false, multZ);
+
+
+        _bordeIzqReal -= prolongacionIzquierda;
+     
         GenerarPasilloSuperior(multZ, contenedor.transform);
 
         if (generarMuroSuperior) CrearMuroCierreSuperior(multZ, contenedor.transform, alturaAcumuladaFinal);
@@ -682,22 +685,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         float avancePasillo = generarPasilloSuperior ? anchoPasilloSuperior * mZ : 0f;
 
-        //if (!usarRecorteFilas)
-        //{
-        //    float anchoTotal = largoMaximoTribuna;
-
-        //    Vector3 posLocal = new Vector3(anchoTotal / 2f, yFinal, ZBordeExteriorGrada(numFilas, mZ) + avancePasillo);
-
-        //    GameObject muro = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        //    muro.name = "Muro_Cierre_Superior";
-        //    muro.transform.SetParent(padre);
-        //    muro.transform.localScale = new Vector3(anchoTotal, alturaMuroSuperior, 0.2f);
-        //    muro.transform.localPosition = posLocal + new Vector3(0, alturaMuroSuperior / 2f, 0);
-        //    muro.transform.localRotation = Quaternion.identity;
-        //    muro.GetComponent<Renderer>().sharedMaterial = BlueColour;
-        //    DestroyImmediate(muro.GetComponent<BoxCollider>());
-        //    return;
-        //}
+        
 
         if (!usarRecorteFilas)
         {
@@ -753,15 +741,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         Mesh mesh = new Mesh();
         Vector3[] v = new Vector3[8];
 
-        //v[0] = new Vector3(0, yIzq, zIzq - g);
-        //v[1] = new Vector3(0, yIzq + alturaMuroSuperior, zIzq - g);
-        //v[2] = new Vector3(largoMaximoTribuna, yDer, zDer - g);
-        //v[3] = new Vector3(largoMaximoTribuna, yDer + alturaMuroSuperior, zDer - g);
-        //v[4] = new Vector3(0, yIzq, zIzq + g);
-        //v[5] = new Vector3(0, yIzq + alturaMuroSuperior, zIzq + g);
-        //v[6] = new Vector3(largoMaximoTribuna, yDer, zDer + g);
-        //v[7] = new Vector3(largoMaximoTribuna, yDer + alturaMuroSuperior, zDer + g);
-
+        
         v[0] = new Vector3(_bordeIzqReal, yIzq, zIzq - g);
         v[1] = new Vector3(_bordeIzqReal, yIzq + alturaMuroSuperior, zIzq - g);
         v[2] = new Vector3(_bordeDerReal, yDer, zDer - g);
@@ -825,9 +805,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     void GenerarMuroFrontal(float mZ, Transform padre)
     {
         if (!generarMuroFrontal) return;
-
-        //float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f;
-
+        
         float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f - anchoDeUnaPieza / 2f;
 
         float ySegmentoBajo = 0f;
@@ -840,8 +818,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         {
             if (!generarTunel)
             {
-                //CrearSegmentoMuroFrontal(padre, 0, largoMaximoTribuna, ySegmentoBajo, 0f, mZ);
-
+                
                 CrearSegmentoMuroFrontal(padre, _bordeIzqReal, _bordeDerReal, ySegmentoBajo, 0f, mZ);
 
             }
@@ -859,18 +836,14 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                 float zBancas = (filasQuitadasBancas * profundidadEscalon - profundidadEscalon / 2f) * mZ;
                 float zTunel = (filasQuitadasTunel * profundidadEscalon - profundidadEscalon / 2f) * mZ;
 
-                //CrearSegmentoMuroFrontal(padre, 0, inicioBancaIzq, ySegmentoBajo, 0f, mZ);
-
+                
                 CrearSegmentoMuroFrontal(padre, _bordeIzqReal, inicioBancaIzq, ySegmentoBajo, 0f, mZ);
 
                 CrearSegmentoMuroFrontal(padre, inicioBancaIzq, inicioTunel, yBancas, zBancas, mZ);
                 CrearSegmentoMuroFrontal(padre, inicioTunel, finTunel, yTunel, zTunel, mZ);
                 CrearSegmentoMuroFrontal(padre, finTunel, finBancaDer, yBancas, zBancas, mZ);
-
-                //CrearSegmentoMuroFrontal(padre, finBancaDer, largoMaximoTribuna, ySegmentoBajo, 0f, mZ);
-
+                
                 CrearSegmentoMuroFrontal(padre, finBancaDer, _bordeDerReal, ySegmentoBajo, 0f, mZ);
-
 
                 // Transicion normal -> bancas izquierda
                 CrearTransicionMuroFrontal(padre, inicioBancaIzq, ySegmentoBajo, 0f, yBancas, zBancas, mZ);
@@ -888,9 +861,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         else
         {
             // Segmento izquierdo (fila 0)
-            //CrearSegmentoMuroFrontal(padre, 0, margenLateralPalco, ySegmentoBajo, 0f, mZ);
-
-
+            
             CrearSegmentoMuroFrontal(padre, _bordeIzqReal, margenLateralPalco, ySegmentoBajo, 0f, mZ);
 
 
@@ -905,8 +876,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
             CrearTrianguloTransicion(padre, largoMaximoTribuna - margenLateralPalco, ySegmentoBajo, ySegmentoAlto, 0f, mZ, false);
 
             // Segmento derecho (fila 0)
-            //CrearSegmentoMuroFrontal(padre, largoMaximoTribuna - margenLateralPalco, largoMaximoTribuna, ySegmentoBajo, 0f, mZ);
-
+            
 
             CrearSegmentoMuroFrontal(padre, largoMaximoTribuna - margenLateralPalco, _bordeDerReal, ySegmentoBajo, 0f, mZ);
 
@@ -1112,22 +1082,15 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     {
         if (!generarMurosLateralesPlatea) return;
 
-        //float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f;
-
+        
         float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f - anchoDeUnaPieza / 2f;
 
         // Muros laterales extremos
-        //CrearMuroLateralPlatea(padre, 0f, mZ, false);
-        //CrearMuroLateralPlatea(padre, largoMaximoTribuna, mZ, true);
-
+       
         float medioBloquePlatea = anchoDeUnaPieza / 2f;
-
-        CrearMuroLateralPlatea(padre, -medioBloquePlatea, mZ, false);
-        CrearMuroLateralPlatea(padre, largoMaximoTribuna - medioBloquePlatea, mZ, true);
-
-
-
-
+        
+        CrearMuroLateralPlatea(padre, _bordeIzqReal, _xCentroColIzq, mZ, false);
+        CrearMuroLateralPlatea(padre, _bordeDerReal, _xCentroColDer, mZ, true);
 
         // Muros laterales internos (solo si hay palcos VIP)
         if (tienePalcoVIP)
@@ -1137,15 +1100,20 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         }
     }
 
-    void CrearMuroLateralPlatea(Transform padre, float x, float mZ, bool esIzquierdo)
+    //void CrearMuroLateralPlatea(Transform padre, float x, float mZ, bool esIzquierdo)
+
+    void CrearMuroLateralPlatea(Transform padre, float x, float xRefFilas, float mZ, bool esIzquierdo)
+
     {
-        int filasAqui = FilasEnX(x);
+        //int filasAqui = FilasEnX(x);
+        int filasAqui = FilasEnX(xRefFilas);
 
         float grosor = 0.1f;
         float g = grosor / 2f;
 
         // Calcular altura acumulada total
         float yFinal = 0f;
+
         for (int i = 0; i < filasAqui; i++)
             yFinal += altoEscalonBase * ObtenerFactorParaFila(i);
 
@@ -1385,7 +1353,6 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         float anchoTotal = largoMaximoTribuna;
 
-        //float xActual = separacionSoportes / 2f;
         float xActual = 0f;
 
         float xAnterior = -1f;
@@ -1500,59 +1467,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         viga.AddComponent<MeshFilter>().mesh = mesh;
         viga.AddComponent<MeshRenderer>().sharedMaterial = MaterialVigas;
     }
-
-    //    void CrearVigaDiagonal(Transform padre, float x, float zInicio, float yInicio, float zFin, float yFin, float mZ)
-    //    {
-    //        GameObject viga = new GameObject("Viga_Diagonal");
-    //        viga.transform.SetParent(padre);
-    //        viga.transform.localPosition = Vector3.zero;
-    //        viga.transform.localRotation = Quaternion.identity;
-
-    //        float g = anchoVigaDiagonal / 2f;
-    //        float h = altoVigaDiagonal / 2f;
-
-    //        // Direccion de la diagonal
-    //        Vector3 dir = new Vector3(0, yFin - yInicio, zFin - zInicio).normalized;
-    //        Vector3 perp = Vector3.Cross(dir, Vector3.right).normalized * h;
-
-    //        // Desplazamiento Y para que la viga quede debajo de los escalones
-    //        float desplazamientoY = -(altoVigaDiagonal - mordidaViga);
-
-    //        Vector3 pInicio = new Vector3(x, yInicio + desplazamientoY, zInicio);
-    //        Vector3 pFin = new Vector3(x, yFin + desplazamientoY, zFin);
-
-    //        // Extremo inicio (diagonal)
-    //        Vector3 i0 = new Vector3(x - g, pInicio.y - perp.y, pInicio.z - perp.z);
-    //        Vector3 i1 = new Vector3(x - g, pInicio.y + perp.y, pInicio.z + perp.z);
-    //        Vector3 i4 = new Vector3(x + g, pInicio.y - perp.y, pInicio.z - perp.z);
-    //        Vector3 i5 = new Vector3(x + g, pInicio.y + perp.y, pInicio.z + perp.z);
-
-    //        // Extremo final con corte VERTICAL (perpendicular al suelo)
-    //        float yFinSuperior = pFin.y + h;
-    //        float yFinInferior = pFin.y - h;
-    //        Vector3 f2 = new Vector3(x - g, yFinInferior, zFin);
-    //        Vector3 f3 = new Vector3(x - g, yFinSuperior, zFin);
-    //        Vector3 f6 = new Vector3(x + g, yFinInferior, zFin);
-    //        Vector3 f7 = new Vector3(x + g, yFinSuperior, zFin);
-
-    //        Vector3[] v = new Vector3[] { i0, i1, f2, f3, i4, i5, f6, f7 };
-
-    //        Mesh mesh = new Mesh();
-    //        mesh.vertices = v;
-    //        mesh.triangles = new int[] {
-    //    0, 1, 2, 1, 3, 2,
-    //    4, 6, 5, 5, 6, 7,
-    //    0, 4, 1, 4, 5, 1,
-    //    2, 3, 6, 3, 7, 6,
-    //    1, 5, 3, 5, 7, 3,
-    //    0, 2, 4, 2, 6, 4
-    //};
-    //        mesh.RecalculateNormals();
-
-    //        viga.AddComponent<MeshFilter>().mesh = mesh;
-    //        viga.AddComponent<MeshRenderer>().sharedMaterial = MaterialVigas;
-    //    }
-
+    
 
     void CrearVigaDiagonal(Transform padre, float x, float zInicio, float yInicio, float zFin, float yFin, float mZ)
     {
@@ -1703,7 +1618,6 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         float yBanca = CalcularAlturaAcumuladaPlatea(filasQuitadasBancas) + altoEscalonBase * (filasQuitadasBancas + 1);
         
-        //float zBanca = 5.17f;
 
         MeshFilter mf = null;
         foreach (MeshFilter m in prefabBancaSuplentes.GetComponentsInChildren<MeshFilter>())
@@ -2177,14 +2091,14 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     /// </summary>
     public Vector3 PosicionCabezaTensor(float x, float mZ)
     {
-        //int filasAqui = FilasEnX(x);
+        
 
         float filasAqui = FilasEnXContinuo(x);
         float zFinal = ZBordeExteriorGrada(filasAqui, mZ) + (0.2f + metrajeExtraDiagonal) * mZ;
         float yFinDiagonal = AlturaAcumuladaContinua(filasAqui);
 
         float zFinalDiagonal = ZBordeExteriorGrada(filasAqui, mZ) + (0.2f + metrajeExtraDiagonal) * mZ;
-        //float yFinDiagonal = CalcularAlturaAcumuladaCabecera(filasAqui - 1);
+        
 
         float zTensor = zFinalDiagonal - (profundidadSoporteTecho / 2f) * mZ;
         float yBase = yFinDiagonal - penetracionTensor;
@@ -2354,9 +2268,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
             if (esPasillo)
                 centros.Add(x + anchoPasilloEscalera / 2f);
 
-            //x += esPasillo ? anchoPasilloEscalera : anchoDeUnaPieza;
-            //col = esPasillo ? 0 : col + 1;
-
+            
             float avance = esPasillo ? anchoPasilloEscalera : anchoDeUnaPieza;
             if (avance <= 0f) break;
 
@@ -2368,23 +2280,6 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     }
 
     enum ZonaVomito { Fuera, Hueco, PasilloLateral }
-
-    //ZonaVomito ClasificarZonaVomito(float xActual)
-    //{
-    //    if (!vomitosConPasilloLateral) return ZonaVomito.Fuera;
-
-    //    foreach (float xCentro in CentrosVomitos())
-    //    {
-    //        float mitadHueco = anchoHuecoVomito / 2f;
-    //        float mitadTotal = mitadHueco + anchoPasilloLateralVomito;
-
-    //        float d = Mathf.Abs(xActual - xCentro);
-    //        if (d < mitadHueco) return ZonaVomito.Hueco;
-    //        if (d < mitadTotal) return ZonaVomito.PasilloLateral;
-    //    }
-
-    //    return ZonaVomito.Fuera;
-    //}
 
     ZonaVomito ClasificarZonaVomito(float xActual)
     {
@@ -2449,18 +2344,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         if (xActual < xMin || xActual > xMax) return false;
 
-        //int desde = filaInicioBoca + altoBoca;
-        //int hasta = desde + AlturaRealPasilloHorizontal() - 1;
-
-        //if (fila >= desde && fila <= hasta) return true;
-
-        //if (tieneSegundaFilaVomitos)
-        //{
-        //    int desde2 = filaInicioBoca2 + altoBoca;
-        //    int hasta2 = desde2 + AlturaRealPasilloHorizontal() - 1;
-        //    if (fila >= desde2 && fila <= hasta2) return true;
-        //}
-
+        
         int desde = Mathf.Max(0, filaInicioBoca - AlturaRealPasilloHorizontal());
         int hasta = filaInicioBoca - 1;
 
@@ -2594,5 +2478,60 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         return false;
     }
 
+    
 
+    void GenerarProlongacionLateral(Transform contenedor, float xBordeExterior, float xRefFilas,
+                                float ancho, bool haciaIzquierda, float multZ)
+    {
+        if (ancho <= 0.001f) return;
+
+        float signo = haciaIzquierda ? -1f : 1f;
+        float xCentro = xBordeExterior + signo * (ancho / 2f);
+
+        int filas = FilasEnX(xRefFilas);
+        
+        float alturaAcumulada = 0f;
+
+        for (int f = 0; f < filas; f++)
+        {
+            
+            float altoRealFila = altoEscalonBase * ObtenerFactorParaFila(f);
+
+            Vector3 posLocal = new Vector3(
+                xCentro,
+                alturaAcumulada + altoRealFila / 2f,
+                f * profundidadEscalon * multZ
+            );
+
+            GameObject bloque = Instantiate(SeatersStandBlock,
+                transform.TransformPoint(posLocal), transform.rotation, contenedor);
+
+            bloque.transform.localScale = new Vector3(ancho, altoRealFila, profundidadEscalon);
+            bloque.name = "Escalon_Prolongacion";
+
+            Material mat = MaterialDeBloqueEnX(
+                xRefFilas,
+                false,
+                EsPasilloSuelto(xRefFilas),
+                EsPasilloHorizontal(xRefFilas, f));
+
+            AplicarMaterialATodo(bloque, mat);
+
+            alturaAcumulada += altoRealFila;
+        }
+    }
+
+
+
+    Material MaterialDeBloqueEnX(float x, bool esCaminable, bool esPasilloVertical, bool enPasilloHorizontal)
+    {
+        if (esPasilloVertical && materialPasilloSuelto != null) return materialPasilloSuelto;
+        if (esCaminable || esPasilloVertical) return GrisCemento;
+        if (enPasilloHorizontal && materialPasilloHorizontal != null) return materialPasilloHorizontal;
+
+        Material matTramo = MaterialDeFranjaEnX(x);
+        if (matTramo != null) return matTramo;
+
+        return (Mathf.FloorToInt(x / anchoFranja) % 2 == 0) ? BlueColour : RedColour;
+    }
 }

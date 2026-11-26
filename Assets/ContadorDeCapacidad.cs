@@ -184,7 +184,7 @@ public class ContadorDeCapacidad : MonoBehaviour
         if (pisoOperativo != null)
         {
             pisoOperativo.CalcularCapacidadPiso();
-            capacidadPisoEventos = pisoOperativo.capacidadPisoOperativo;
+            capacidadPisoEventos = pisoOperativo.SumaCapacidad ? pisoOperativo.capacidadPisoOperativo : 0;
         }
 
 
@@ -253,12 +253,15 @@ public class ContadorDeCapacidad : MonoBehaviour
         capacidadTotal = granTotal;
 
         UnityEngine.Debug.Log($"<color=cyan><b>--- REPORTE TÉCNICO DE AFORO ---</b></color>");
-        UnityEngine.Debug.Log($"<b>Sectores Populares:</b> {aforoMetros} personas ({metros:F1} metros lineales)");
-        UnityEngine.Debug.Log($"<b>Sectores Plateas:</b> {aforoAsientos} asientos físicos");
-        UnityEngine.Debug.Log($"<b>Palcos:</b> {palcos} unidades (Est. {aforoPalcos} personas)");
+        UnityEngine.Debug.Log($"<b>Sectores Populares Bruto:</b> {aforoMetros} personas ({metros:F1} metros lineales)");
 
         if (totalParaavalanchas > 0)
-            UnityEngine.Debug.Log($"<b>Paraavalanchas:</b> {totalParaavalanchas} unidades (-{descuentoParaavalanchas} personas)");
+            UnityEngine.Debug.Log($"<b>Descuento Paraavalanchas:</b> {totalParaavalanchas} unidades (-{descuentoParaavalanchas} personas)");
+
+        UnityEngine.Debug.Log($"<b>Sectores Populares Neto:</b> {capacidadPopulares} personas ({metros:F1} metros lineales)");
+
+        UnityEngine.Debug.Log($"<b>Sectores Plateas:</b> {aforoAsientos} asientos físicos");
+        UnityEngine.Debug.Log($"<b>Palcos:</b> {palcos} unidades (Est. {aforoPalcos} personas)");
 
         if (pisoOperativo != null && pisoOperativo.SumaCapacidad)
             UnityEngine.Debug.Log($"<b>Piso operativo:</b> {pisoOperativo.capacidadPisoOperativo} personas ({pisoOperativo.areaPisoOperativo:F1} m² a {pisoOperativo.espectadoresPorM2} pers/m²)");
