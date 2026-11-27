@@ -44650,6 +44650,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2931133612208512928, guid: 5944501ec5e96ff49bf4fc95056d0f21, type: 3}
     - target: {fileID: 8975940616394135281, guid: 6bf7b5c4b344aff40818d4ff00720e12, type: 3}
+      propertyPath: prefabPeldano
+      value: 
+      objectReference: {fileID: 4332270529960839404, guid: e65004a58eb138940b3a151f55b93a0b, type: 3}
+    - target: {fileID: 8975940616394135281, guid: 6bf7b5c4b344aff40818d4ff00720e12, type: 3}
       propertyPath: tienePalcoVIP
       value: 1
       objectReference: {fileID: 0}

@@ -40,7 +40,11 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public float anchoPasilloEscalera = 2.0f;
     public bool invertir = true;
 
-    
+    [Header("Escaleras de circulacion")]
+    public GameObject prefabPeldano;          // un cubo 1x1x1
+    public float alturaMaximaPeldano = 0.20f;
+
+
     [Header("Vomitos con pasillo lateral")]
     [Tooltip("Si true, el hueco va al centro y los pasillos a los costados")]
     public bool vomitosConPasilloLateral = false;
@@ -404,62 +408,112 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                 }
 
+                //if (!esZonaEliminada && !esHuecoVomito && !zonaOcupadaPorPalco)
+                //{
+                //    Vector3 posLocal;
+                //    if (esPasillo)
+                //        posLocal = new Vector3(
+                //            xActual,
+                //            alturaAcumulada,
+                //            f * profundidadEscalon * multZ
+                //        );
+                //    else
+                //        posLocal = new Vector3(
+                //            xActual,
+                //            alturaAcumulada + (altoEscalonBase * factorEscalaY / 2f),
+                //            f * profundidadEscalon * multZ
+                //        );
+
+                //    GameObject bloque = Instantiate(esPasillo ? Escalera : SeatersStandBlock, transform.TransformPoint(posLocal), transform.rotation, contenedor.transform);
+
+
+                //    if (esPasillo)
+                //        bloque.transform.localScale = new Vector3(1, factorEscalaY, 1); // igual que antes
+                //    else
+                //        bloque.transform.localScale = new Vector3(
+                //            anchoDeUnaPieza,
+                //            altoEscalonBase * factorEscalaY,
+                //            profundidadEscalon
+                //        );
+
+
+                //    if (invertir) bloque.transform.Rotate(0, 180, 0);
+
+                //    bloque.transform.SetParent(contenedor.transform);
+
+
+                //    bool esCaminable = esPasillo || EsZonaLibreVomito(xActual, f);
+
+                //    bool esPasilloVerticalSuelto = EsPasilloSuelto(xActual);
+
+                //    bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
+
+
+                //    Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
+
+                //    AplicarMaterialATodo(bloque, matBloque);
+
+                //    bool ponerButacas = !esCaminable
+                //                     && !esSinAsientos
+                //                     && !esPasilloVertical
+                //                     && !enPasilloHorizontal
+                //                     && FilaLlevaAsiento(f);
+
+                //    if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
+
+
+                //}
+
                 if (!esZonaEliminada && !esHuecoVomito && !zonaOcupadaPorPalco)
-                {                    
-                    Vector3 posLocal;
+                {
                     if (esPasillo)
-                        posLocal = new Vector3(
-                            xActual,
-                            alturaAcumulada,
-                            f * profundidadEscalon * multZ
-                        );
+                    {
+                        Material matEsc = MaterialDeBloqueEnX(xActual, true, false, false);
+
+                        GenerarEscaleraDeFila(contenedor.transform,
+                                              xActual - anchoDeUnaPieza / 2f + anchoPasilloEscalera / 2f,
+                                              anchoPasilloEscalera,
+                                              f, alturaAcumulada, multZ, matEsc);
+                    }
                     else
-                        posLocal = new Vector3(
+                    {
+                        Vector3 posLocal = new Vector3(
                             xActual,
                             alturaAcumulada + (altoEscalonBase * factorEscalaY / 2f),
                             f * profundidadEscalon * multZ
                         );
 
-                    GameObject bloque = Instantiate(esPasillo ? Escalera : SeatersStandBlock, transform.TransformPoint(posLocal), transform.rotation, contenedor.transform);
+                        GameObject bloque = Instantiate(SeatersStandBlock,
+                            transform.TransformPoint(posLocal), transform.rotation, contenedor.transform);
 
-                    
-                    if (esPasillo)
-                        bloque.transform.localScale = new Vector3(1, factorEscalaY, 1); // igual que antes
-                    else
                         bloque.transform.localScale = new Vector3(
                             anchoDeUnaPieza,
                             altoEscalonBase * factorEscalaY,
                             profundidadEscalon
                         );
 
+                        if (invertir) bloque.transform.Rotate(0, 180, 0);
 
-                    if (invertir) bloque.transform.Rotate(0, 180, 0);
-                                     
-                    bloque.transform.SetParent(contenedor.transform);
+                        bloque.transform.SetParent(contenedor.transform);
 
-                   
-                    bool esCaminable = esPasillo || EsZonaLibreVomito(xActual, f);
+                        bool esCaminable = EsZonaLibreVomito(xActual, f);
+                        bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
 
-                    bool esPasilloVerticalSuelto = EsPasilloSuelto(xActual);
+                        Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
 
-                    bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
+                        AplicarMaterialATodo(bloque, matBloque);
 
-                    
-                    Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
+                        bool ponerButacas = !esCaminable
+                                         && !esSinAsientos
+                                         && !esPasilloVertical
+                                         && !enPasilloHorizontal
+                                         && FilaLlevaAsiento(f);
 
-                    AplicarMaterialATodo(bloque, matBloque);
-
-                    bool ponerButacas = !esCaminable
-                                     && !esSinAsientos
-                                     && !esPasilloVertical
-                                     && !enPasilloHorizontal
-                                     && FilaLlevaAsiento(f);
-
-                    if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
-
-
+                        if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
+                    }
                 }
-                
+
+
                 alturaAcumulada += altoRealFila;
             }
 
@@ -629,14 +683,24 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     
     void GenerarMurosVomitoCompleto(float xInicioPasillo, int filaInicio, float mZ, Transform padre)
     {
-        float compensacionPivote = (anchoDeUnaPieza / 2f);
-        float xAjustado = xInicioPasillo - compensacionPivote;
+        //float compensacionPivote = (anchoDeUnaPieza / 2f);
+        //float xAjustado = xInicioPasillo - compensacionPivote;
+
+        float xAjustado = xInicioPasillo;
+
         float[] posicionesX = { xAjustado, xAjustado + anchoPasilloEscalera };
 
         float yInicio = CalcularAlturaAcumuladaPlatea(filaInicio);
-        float zInicio = filaInicio * profundidadEscalon * mZ;
+
+        //float zInicio = filaInicio * profundidadEscalon * mZ;
+        float zInicio = (filaInicio * profundidadEscalon - profundidadEscalon / 2f) * mZ;
+
+
         float yFin = CalcularAlturaAcumuladaPlatea(filaInicio + altoBoca);
-        float zFin = (filaInicio + altoBoca) * profundidadEscalon * mZ;
+
+        //float zFin = (filaInicio + altoBoca) * profundidadEscalon * mZ;
+        float zFin = ((filaInicio + altoBoca) * profundidadEscalon - profundidadEscalon / 2f) * mZ;
+
 
         foreach (float x in posicionesX)
         {
@@ -1918,70 +1982,96 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         techoGO.AddComponent<MeshRenderer>().sharedMaterial = BlueColour;
     }
 
+    //void GenerarEscaleraDescendenteVomito(float xPasillo, int filaInicio, float mZ, Transform padre)
+    //{
+    //    float yBase = CalcularAlturaAcumuladaPlatea(filaInicio);
+    //    float zBase = filaInicio * profundidadEscalon * mZ;
+    //    float anchoPasillo = anchoPasilloEscalera;
+    //    float xCentro = xPasillo + anchoPasillo / 2f;
+
+    //    float anchoReal = 1f;
+    //    Renderer r = Escalera.GetComponentInChildren<Renderer>();
+    //    if (r != null) anchoReal = r.bounds.size.x;
+
+    //    float factorY = altoEscalonVomito / altoEscalonBase;
+
+    //    List<GameObject> escalonesGenerados = new List<GameObject>();
+
+
+    //    for (int e = 0; e < numEscalonesVomito; e++)
+    //    {
+    //        float yEscalon = yBase - (e + 1) * altoEscalonVomito;
+    //        float zEscalon = zBase + (e * profundidadEscalonVomito + profundidadEscalonVomito / 2f) * mZ;
+
+    //        GameObject escalonGO = Instantiate(Escalera, padre);
+
+    //        escalonGO.transform.position = transform.TransformPoint(
+    //            new Vector3(xCentro, yEscalon + altoEscalonVomito / 2f, zEscalon));
+
+    //        escalonGO.transform.rotation = transform.rotation * Quaternion.Euler(0, 180, 0);
+
+    //        escalonGO.transform.localScale = new Vector3(anchoPasillo/2, factorY, profundidadEscalonVomito / profundidadEscalon);
+
+    //        if (materialEscaleraVomito != null) 
+    //        {
+    //            AplicarMaterialATodo(escalonGO, materialEscaleraVomito);
+    //        }
+
+    //        else if (GrisCemento != null) 
+    //        {
+    //            AplicarMaterialATodo(escalonGO, GrisCemento);
+    //        }
+
+
+    //        escalonesGenerados.Add(escalonGO);
+    //    }
+
+    //    if (generarEscaleraVomito && materialBarandilla != null)
+    //        GenerarBarandillaEscalera(xPasillo, filaInicio, mZ, padre);
+    //}
+
     void GenerarEscaleraDescendenteVomito(float xPasillo, int filaInicio, float mZ, Transform padre)
     {
         float yBase = CalcularAlturaAcumuladaPlatea(filaInicio);
-        float zBase = filaInicio * profundidadEscalon * mZ;
-        float anchoPasillo = anchoPasilloEscalera;
-        float xCentro = xPasillo + anchoPasillo / 2f;
+        float zBase = (filaInicio * profundidadEscalon - profundidadEscalon / 2f) * mZ;
 
-        float anchoReal = 1f;
-        Renderer r = Escalera.GetComponentInChildren<Renderer>();
-        if (r != null) anchoReal = r.bounds.size.x;
+        float ancho = anchoPasilloEscalera;
+        float xCentro = xPasillo + ancho / 2f;
 
-        float factorY = altoEscalonVomito / altoEscalonBase;
-
-        List<GameObject> escalonesGenerados = new List<GameObject>();
-        
+        Material mat = materialEscaleraVomito != null ? materialEscaleraVomito : GrisCemento;
 
         for (int e = 0; e < numEscalonesVomito; e++)
         {
-            float yEscalon = yBase - (e + 1) * altoEscalonVomito;
-            float zEscalon = zBase + (e * profundidadEscalonVomito + profundidadEscalonVomito / 2f) * mZ;
+            float yCentro = yBase - (e + 1) * altoEscalonVomito + altoEscalonVomito / 2f;
+            float zCentro = zBase + (e * profundidadEscalonVomito + profundidadEscalonVomito / 2f) * mZ;
 
-            GameObject escalonGO = Instantiate(Escalera, padre);
+            GameObject p = Instantiate(SeatersStandBlock,
+                transform.TransformPoint(new Vector3(xCentro, yCentro, zCentro)),
+                transform.rotation, padre);
 
-            escalonGO.transform.position = transform.TransformPoint(
-                new Vector3(xCentro, yEscalon + altoEscalonVomito / 2f, zEscalon));
+            p.transform.localScale = new Vector3(ancho, altoEscalonVomito, profundidadEscalonVomito);
+            p.name = "Peldano_Vomito";
 
-            escalonGO.transform.rotation = transform.rotation * Quaternion.Euler(0, 180, 0);
-
-            escalonGO.transform.localScale = new Vector3(anchoPasillo/2, factorY, profundidadEscalonVomito / profundidadEscalon);
-
-            if (materialEscaleraVomito != null) 
-            {
-                AplicarMaterialATodo(escalonGO, materialEscaleraVomito);
-            }
-                
-            else if (GrisCemento != null) 
-            {
-                AplicarMaterialATodo(escalonGO, GrisCemento);
-            }
-                
-
-            escalonesGenerados.Add(escalonGO);
+            AplicarMaterialATodo(p, mat);
         }
 
         if (generarEscaleraVomito && materialBarandilla != null)
             GenerarBarandillaEscalera(xPasillo, filaInicio, mZ, padre);
     }
 
+
     void GenerarBarandillaEscalera(float xPasillo, int filaInicio, float mZ, Transform padre)
     {
         float diametro = 0.05f;
         float alturaBarandilla = 1.0f;
-        float anchoPasillo = anchoPasilloEscalera / 2f; // igual que en la escala de los escalones
+        
+        float xIzq = xPasillo;
 
-        Renderer rEscalera = Escalera.GetComponentInChildren<Renderer>();
-        float mitadPrefab = rEscalera != null ? rEscalera.bounds.size.x / 2f : 0.5f;
-
-        float xIzq = xPasillo - mitadPrefab;
-
-        float xDer = xPasillo + mitadPrefab + anchoPasillo;
+        float xDer = xPasillo + anchoPasilloEscalera;
         
         float yBase = CalcularAlturaAcumuladaPlatea(filaInicio);
 
-        float zBase = filaInicio * profundidadEscalon * mZ;
+        float zBase = (filaInicio * profundidadEscalon - profundidadEscalon / 2f) * mZ;
 
         float[] posicionesX = { xIzq + diametro, xDer - diametro };
 
@@ -2266,9 +2356,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         {
             bool esPasillo = (col >= asientosEntrePasillos);
             if (esPasillo)
-                centros.Add(x + anchoPasilloEscalera / 2f);
+                //centros.Add(x + anchoPasilloEscalera / 2f);
+                centros.Add(x - anchoDeUnaPieza / 2f + anchoPasilloEscalera / 2f);
 
-            
             float avance = esPasillo ? anchoPasilloEscalera : anchoDeUnaPieza;
             if (avance <= 0f) break;
 
@@ -2301,13 +2391,20 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
     void GenerarMurosVomitoLateral(float xCentro, int filaInicio, float mZ, Transform padre)
     {
+        Debug.Log($"GenerarMurosVomitoLateral llamado: xCentro={xCentro}, filaInicio={filaInicio}");
+
+
         float mitadHueco = anchoHuecoVomito / 2f;
-        float[] posicionesX = { xCentro - mitadHueco, xCentro + mitadHueco };
+        float[] posicionesX = { xCentro - mitadHueco, xCentro + mitadHueco};
 
         float yInicio = CalcularAlturaAcumuladaPlatea(filaInicio);
         float zInicio = filaInicio * profundidadEscalon * mZ;
+        
+
         float yFin = CalcularAlturaAcumuladaPlatea(filaInicio + altoBoca);
+
         float zFin = (filaInicio + altoBoca) * profundidadEscalon * mZ;
+        
 
         foreach (float x in posicionesX)
         {
@@ -2534,4 +2631,62 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
         return (Mathf.FloorToInt(x / anchoFranja) % 2 == 0) ? BlueColour : RedColour;
     }
+
+    //void GenerarEscaleraDeFila(Transform contenedor, float xCentro, float ancho,
+    //                       int fila, float alturaAcumulada, float multZ, Material mat)
+    //{
+    //    float hFila = altoEscalonBase * ObtenerFactorParaFila(fila);
+
+    //    int n = Mathf.Max(1, Mathf.CeilToInt(hFila / alturaMaximaPeldano));
+    //    float hPeldano = hFila / n;
+    //    float pPeldano = profundidadEscalon / n;
+
+    //    for (int k = 0; k < n; k++)
+    //    {
+    //        Vector3 posLocal = new Vector3(
+    //            xCentro,
+    //            alturaAcumulada + k * hPeldano + hPeldano / 2f,
+    //            (fila * profundidadEscalon + k * pPeldano) * multZ
+    //        );
+
+    //        GameObject p = Instantiate(SeatersStandBlock,
+    //            transform.TransformPoint(posLocal), transform.rotation, contenedor);
+
+    //        p.transform.localScale = new Vector3(ancho, hPeldano, pPeldano);
+    //        p.name = "Peldano";
+
+    //        AplicarMaterialATodo(p, mat);
+    //    }
+    //}
+
+    void GenerarEscaleraDeFila(Transform contenedor, float xCentro, float ancho,
+                           int fila, float alturaAcumulada, float multZ, Material mat)
+    {
+        float hFila = altoEscalonBase * ObtenerFactorParaFila(fila);
+
+        int n = Mathf.Max(1, Mathf.CeilToInt(hFila / alturaMaximaPeldano));
+        float hPeldano = hFila / n;
+        float pPeldano = profundidadEscalon / n;
+
+        float zBordeFila = fila * profundidadEscalon - profundidadEscalon / 2f;
+
+        for (int k = 0; k < n; k++)
+        {
+            Vector3 posLocal = new Vector3(
+                xCentro,
+                alturaAcumulada + k * hPeldano + hPeldano / 2f,
+                (zBordeFila + (k + 0.5f) * pPeldano) * multZ
+            );
+
+            GameObject p = Instantiate(SeatersStandBlock,
+                transform.TransformPoint(posLocal), transform.rotation, contenedor);
+
+            p.transform.localScale = new Vector3(ancho, hPeldano, pPeldano);
+            p.name = "Peldano";
+
+            AplicarMaterialATodo(p, mat);
+        }
+    }
+
+
 }
