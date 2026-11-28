@@ -39,6 +39,8 @@ public class UpperCurveStandWithWalkpathScript : MonoBehaviour, IProveedorAnclaj
     public float radioInferior = 10f;
     public float anchoEscalon = 0.80f;
     public float altoEscalon = 0.40f;
+    public float alturaMaximaPeldanoEscaleras = 0.20f;
+    public bool escalerasEnCostadosVomito = true;
 
     [Header("Filas alternadas")]
     [Tooltip("Si true, intercala filas con butacas y filas apoyapies")]
@@ -247,7 +249,7 @@ public class UpperCurveStandWithWalkpathScript : MonoBehaviour, IProveedorAnclaj
 
     [Header("Escalera Vómito")]
     public bool generarEscaleraVomito = false;
-    public int numPrefabsEscalera = 2;
+    public int cantidadPeldanosVomito = 2;
     public float altoEscalonVomito = 0.40f;//ojo que 0,4 es la altura del prefab entero no de cada escalon
     public float profundidadEscalonVomito = 0.8f;//es la profundidad del prefab
     public bool generarBarandillaEscalera = false;
@@ -376,14 +378,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
             longAcumFilaLarga[g] = longAcumFilaLarga[g - 1] + Vector3.Distance(pA, pB);
         }
 
-        // Calcular angulos de vomitos
-        //List<float> angulosVomitos = new List<float>();
-        //for (int v = 1; v <= vomitosPorLinea; v++)
-        //{
-        //    float distObjetivo = longAcumFilaLarga[pasos] * v / (vomitosPorLinea + 1);
-        //    float paso = BuscarAngulo(longAcumFilaLarga, distObjetivo, pasos);
-        //    angulosVomitos.Add(paso * (anguloTotal / pasos));
-        //}
+        
 
         List<float> angulosVomitos1 = AngulosVomitos(longAcumFilaLarga, pasos, distanciasVomitosLinea1);
         List<float> angulosVomitos2 = (distanciasVomitosLinea2 != null && distanciasVomitosLinea2.Count > 0)
@@ -405,29 +400,32 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
             if (generarBocaLogistica && EsZonaBocaLogistica(celda.angStart, celda.angEnd, celda.fila)) continue;
 
-            
-            if (celda.tipo == TipoCelda.Escalera)
+
+            float a0 = celda.angStart;
+            float a1 = celda.angEnd;
+
+            //if (RecortarPorPasillo(ref a0, ref a1, celda.fila, angulosVomitos)) continue;
+            if (RecortarPorPasillo(ref a0, ref a1, celda.fila, angulosVomitos1)) continue;
+            if (RecortarPorPasillo(ref a0, ref a1, celda.fila, angulosVomitos2)) continue;
+            if (a1 - a0 < 0.0001f) continue;
+
+
+
+            if (celda.tipo == TipoCelda.Escalera ||
+    (celda.tipo == TipoCelda.BloqueLibre && escalerasEnCostadosVomito))
             {
-                Vector3 pA = transform.TransformPoint(CalcularPunto(celda.angStart, radioInterno, celda.fila));
-                Vector3 pB = transform.TransformPoint(CalcularPunto(celda.angEnd, radioInterno, celda.fila));
-                Vector3 pC = transform.TransformPoint(CalcularPunto(celda.angStart, radioExterno, celda.fila));
-                Vector3 pD = transform.TransformPoint(CalcularPunto(celda.angEnd, radioExterno, celda.fila));
+                
 
-                Vector3 posicion = (pA + pB + pC + pD) / 4f;
-                Vector3 dirHaciaAfuera = (((pC + pD) / 2f) - ((pA + pB) / 2f)).normalized;
-
-                GameObject escaleraObj = Instantiate(Escalera, contenedor.transform);
-                escaleraObj.transform.position = posicion;
-                escaleraObj.transform.rotation = Quaternion.LookRotation(dirHaciaAfuera, Vector3.up);
-                escaleraObj.transform.localScale = Vector3.one;
-                AplicarMaterialATodo(escaleraObj, GrisCemento);
+                //GenerarEscaleraCeldaCodo(contenedor, celda, radioInterno, radioExterno, GrisCemento);
+                GenerarEscaleraCeldaCodo(contenedor, celda.fila, celda.angStart, celda.angEnd,
+                         radioInterno, radioExterno, GrisCemento);
             }
             else
             {
-                Vector3 w1 = transform.TransformPoint(CalcularPunto(celda.angStart, radioInterno, celda.fila));
-                Vector3 w2 = transform.TransformPoint(CalcularPunto(celda.angEnd, radioInterno, celda.fila));
-                Vector3 w3 = transform.TransformPoint(CalcularPunto(celda.angStart, radioExterno, celda.fila));
-                Vector3 w4 = transform.TransformPoint(CalcularPunto(celda.angEnd, radioExterno, celda.fila));
+                Vector3 w1 = transform.TransformPoint(CalcularPunto(a0, radioInterno, celda.fila));
+                Vector3 w2 = transform.TransformPoint(CalcularPunto(a1, radioInterno, celda.fila));
+                Vector3 w3 = transform.TransformPoint(CalcularPunto(a0, radioExterno, celda.fila));
+                Vector3 w4 = transform.TransformPoint(CalcularPunto(a1, radioExterno, celda.fila));
 
                 GameObject bloqueObj = Instantiate(BlockPlateaCurva, contenedor.transform);
 
@@ -443,7 +441,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
                
                 ConfigurarEscalon(bloqueObj, w1, w2, w3, w4, celda.fila);
                 
-                float angMedio = (celda.angStart + celda.angEnd) / 2f;
+                float angMedio = (a0 + a1) / 2f;
                 bool esPasilloVertical = EsPasilloSueltoCodo(angMedio, celda.fila);
 
                 Material matAUsar;
@@ -475,6 +473,10 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
             }
 
         }
+
+        GenerarPasillosVomito(contenedor, angulosVomitos1);
+
+        GenerarPasillosVomito(contenedor, angulosVomitos2);
 
         // Loop de asientos y paraavalanchas
         for (int f = 0; f < filasMaximas; f++)
@@ -643,8 +645,13 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
                     //if (EsPasilloSueltoCodo(angulo, f)) continue;
 
-                    float margenAsiento = GradosParaAncho(0.5f, f) / 2f;
+                    float margenAsiento = GradosParaAncho(0.5f, f) / 2f + GradosParaAncho(0.1f, f);
+                    
                     if (EsPasilloSueltoCodo(angulo, f, margenAsiento)) continue;
+
+                    if (EstaEnPasilloVomito(angulo, f, margenAsiento, angulosVomitos1)) continue;
+                    if (EstaEnPasilloVomito(angulo, f, margenAsiento, angulosVomitos2)) continue;
+
 
                     Material matAsiento = MaterialDeFranja(angulo);
 
@@ -665,7 +672,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
         if (generarMuroSuperior) GenerarMuroSuperior(contenedor, mapa);
 
-        //if (generarMurosVomitos) GenerarMurosVomitos(contenedor, angulosVomitos);
+        
         if (generarMurosVomitos) GenerarMurosVomitos(contenedor, angulosVomitos1, angulosVomitos2, mapa);
 
 
@@ -739,7 +746,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return factor;
     }
 
-    //List<Celda> ConstruirMapa(List<float> angulosVomitos)
+   
     List<Celda> ConstruirMapa(List<float> angulosLinea1, List<float> angulosLinea2)
     {
         List<Celda> mapa = new List<Celda>();
@@ -754,7 +761,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
             for (int f = 0; f < filasEnEstaPieza; f++)
             {
-                //TipoCelda tipo = DeterminarTipo(anguloMedio, f, angulosVomitos);
+                
 
                 TipoCelda tipo = DeterminarTipo(anguloMedio, f, angulosLinea1, angulosLinea2);
 
@@ -775,17 +782,38 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return mapa;
     }
 
+    //TipoCelda DeterminarTipo(float anguloMedio, int fila,
+    //List<float> angulosLinea1, List<float> angulosLinea2)
+    //{
+    //    TipoCelda r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea1, filaInicioBocaVomito);
+    //    if (r != TipoCelda.Bloque) return r;
+
+    //    if (tieneSegundaLinea)
+    //    {
+    //        r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea2, filaInicioBoca2);
+    //        if (r != TipoCelda.Bloque) return r;
+    //    }
+
+    //    return TipoCelda.Bloque;
+    //}
+
+
     TipoCelda DeterminarTipo(float anguloMedio, int fila,
     List<float> angulosLinea1, List<float> angulosLinea2)
     {
-        TipoCelda r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea1, filaInicioBocaVomito);
-        if (r != TipoCelda.Bloque) return r;
+        TipoCelda r1 = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea1, filaInicioBocaVomito);
+        if (r1 == TipoCelda.Vacio) return r1;
+
+        TipoCelda r2 = TipoCelda.Bloque;
 
         if (tieneSegundaLinea)
         {
-            r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea2, filaInicioBoca2);
-            if (r != TipoCelda.Bloque) return r;
+            r2 = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea2, filaInicioBoca2);
+            if (r2 == TipoCelda.Vacio) return r2;
         }
+
+        if (r1 != TipoCelda.Bloque) return r1;
+        if (r2 != TipoCelda.Bloque) return r2;
 
         return TipoCelda.Bloque;
     }
@@ -819,7 +847,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
                 return TipoCelda.Escalera;
             }
 
-            if (esFilaVomito && distancia <= gradosPasillo + gradosLibres)
+            if (esFilaLibre && distancia <= gradosPasillo + gradosLibres)
                 return esCodoPlatea ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
         }
 
@@ -827,51 +855,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
     }
 
 
-    //TipoCelda DeterminarTipo(float anguloMedio, int fila, List<float> angulosVomitos)
-    //{
-    //    bool esFilaVomito1 = (fila >= filaInicioBocaVomito && fila < filaInicioBocaVomito + altoBocaVomito);
-    //    bool esFilaVomito2 = tieneSegundaLinea && (fila >= filaInicioBoca2 && fila < filaInicioBoca2 + altoBocaVomito);
-    //    bool esFilaVomito = esFilaVomito1 || esFilaVomito2;
-
-    //    int margen = filasSinAsientosArribaYAbajoDelVomito;
-
-    //    bool esFilaLibre1 = (fila >= filaInicioBocaVomito - margen
-    //                      && fila < filaInicioBocaVomito + altoBocaVomito + margen);
-    //    bool esFilaLibre2 = tieneSegundaLinea
-    //                      && (fila >= filaInicioBoca2 - margen
-    //                       && fila < filaInicioBoca2 + altoBocaVomito + margen);
-    //    bool esFilaLibre = esFilaLibre1 || esFilaLibre2;
-
-    //    // El ancho angular se fija con la fila de inicio de la linea a la que
-    //    // pertenece esta celda, no con la fila propia. Asi el hueco conserva
-    //    // la misma forma en toda su altura.
-    //    int filaReferencia = filaInicioBocaVomito;
-    //    if (esFilaVomito2 || esFilaLibre2) filaReferencia = filaInicioBoca2;
-
-    //    float gradosPasillo = GradosPasilloVomitoEnFila(filaReferencia);
-    //    float gradosLibres = GradosLibresVomitoEnFila(filaReferencia);
-
-    //    foreach (float anguloVomito in angulosVomitos)
-    //    {
-    //        float distancia = Mathf.Abs(anguloMedio - anguloVomito);
-
-    //        if (distancia <= gradosPasillo)
-    //        {
-    //            if (esFilaVomito) return TipoCelda.Vacio;
-
-    //            if (!posicionVomitoDeterminaPosicionPasillo)
-    //                return esFilaLibre ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
-
-    //            if (!esCodoPlatea) return TipoCelda.Bloque;
-    //            return TipoCelda.Escalera;
-    //        }
-
-    //        if (esFilaVomito && distancia <= gradosPasillo + gradosLibres)
-    //            return esCodoPlatea ? TipoCelda.BloqueLibre : TipoCelda.Bloque;
-    //    }
-
-    //    return TipoCelda.Bloque;
-    //}
+    
 
     float GradosLibresVomitoEnFila(int fila)
     {
@@ -885,31 +869,10 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
     int FilasEnAngulo(float angulo)
     {
         
-
         return Mathf.RoundToInt(FilasEnAnguloFloat(angulo));
-
-
     }
 
-    //void UbicarAsiento(Vector3 posicion, Vector3 tangente, GameObject contenedor, int fila, int columna, int asiento)
-    //{
-    //    float distanciaCentroACaraSuperiorBloque = altoEscalon / 2f; // altoEscalon es el equivalente en codos
-    //    float yButaca = distanciaCentroACaraSuperiorBloque + elevacionCanio;
-
-    //    Vector3 dirRadial = (posicion - transform.position);
-    //    dirRadial.y = 0;
-    //    dirRadial.Normalize();
-
-    //    GameObject asientoObj = Instantiate(AsientoPlatea);
-    //    asientoObj.transform.localScale = Vector3.one;
-    //    asientoObj.transform.position = posicion + (Vector3.up * yButaca) + dirRadial * offsetZButaca;
-    //    asientoObj.transform.rotation = Quaternion.LookRotation(tangente, Vector3.up);
-    //    asientoObj.transform.Rotate(0, 180, 0);
-    //    asientoObj.transform.SetParent(contenedor.transform, true);
-    //    AplicarMaterialATodo(asientoObj, Material);
-    //    mapaObjetos[(fila, columna, asiento)] = asientoObj;
-    //}
-
+    
     void UbicarAsiento(Vector3 posicion, Vector3 tangente, GameObject contenedor,
     int fila, int columna, int asiento, Material mat)
     {
@@ -945,40 +908,10 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return anguloMaximo;
     }
 
+    
     void ConfigurarEscalon(GameObject pieza, Vector3 w1, Vector3 w2, Vector3 w3, Vector3 w4, int fila)
     {
-        ProBuilderMesh mesh = pieza.GetComponentInChildren<ProBuilderMesh>();
-        if (mesh == null) return;
-
-        pieza.transform.position = Vector3.zero;
-        pieza.transform.rotation = Quaternion.identity;
-
-        Vector3[] vertices = mesh.positions.ToArray();
-        for (int i = 0; i < vertices.Length; i++)
-        {
-            float xOrig = vertices[i].x;
-            float zOrig = vertices[i].z;
-            bool esArriba = vertices[i].y > 0.1f;
-
-            Vector3 destino;
-            if (xOrig <= 0.5f && zOrig <= 0.5f) destino = w1;
-            else if (xOrig > 0.5f && zOrig <= 0.5f) destino = w2;
-            else if (xOrig <= 0.5f && zOrig > 0.5f) destino = w3;
-            else destino = w4;
-
-            if (esArriba) destino.y += altoEscalon * ObtenerFactorParaFila(fila);
-
-            vertices[i] = pieza.transform.InverseTransformPoint(destino);
-        }
-        mesh.positions = vertices;
-        mesh.ToMesh();
-        mesh.Refresh();
-
-        foreach (var face in mesh.faces)
-            face.Reverse();
-
-        mesh.ToMesh();
-        mesh.Refresh();
+        ConfigurarEscalonConParametrosAltura(pieza, w1, w2, w3, w4, altoEscalon * ObtenerFactorParaFila(fila));
     }
 
     void AplicarMaterialATodo(GameObject obj, Material mat)
@@ -997,22 +930,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         Vector3[] sOuter = new Vector3[segmentos + 1];
         Vector3[] sDirRadial = new Vector3[segmentos + 1];
 
-        //for (int s = 0; s <= segmentos; s++)
-        //{
-        //    float angulo = s * anguloPorSegmento;
-
-        //    float rad = angulo * Mathf.Deg2Rad;
-
-        //    Vector3 dirRadial = new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad));
-
-        //    Vector3 pOuter = new Vector3((radioInferior - profundidadPisoFrontal - grosor) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal) * Mathf.Sin(rad));
-
-        //    Vector3 pInner = new Vector3((radioInferior - profundidadPisoFrontal) * Mathf.Cos(rad), 0f, (radioInferior - profundidadPisoFrontal + grosor) * Mathf.Sin(rad));
-
-        //    sOuter[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pOuter));
-        //    sInner[s] = contenedor.transform.InverseTransformPoint(transform.TransformPoint(pInner));
-        //    sDirRadial[s] = dirRadial;
-        //}
+       
 
         for (int s = 0; s <= segmentos; s++)
         {
@@ -1469,37 +1387,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         muroGO.AddComponent<MeshRenderer>().sharedMaterial = MaterialMuro;
     }
 
-    //void GenerarMurosVomitos(GameObject contenedor, List<float> angulosVomitos, List<Celda> mapa)
-    //{
-    //    if (!generarMurosVomitos) return;
-
-    //    foreach (float anguloVomito in angulosVomitos)
-    //    {
-    //        float izq, der;
-
-    //        if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBocaVomito, out izq, out der))
-    //        {
-    //            GenerarMurosVomitoEnAngulos(contenedor, izq, der,
-    //                filaInicioBocaVomito, altoBocaVomito);
-
-    //            if (generarEscaleraVomito)
-    //                GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBocaVomito, contenedor);
-    //        }
-
-    //        if (tieneSegundaLinea && FilasEnAngulo(anguloVomito) > filaInicioBoca2)
-    //        {
-    //            if (BordesRealesDelVomito(mapa, anguloVomito, filaInicioBoca2, out izq, out der))
-    //            {
-    //                GenerarMurosVomitoEnAngulos(contenedor, izq, der,
-    //                    filaInicioBoca2, altoBocaVomito);
-
-    //                if (generarEscaleraVomito)
-    //                    GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBoca2, contenedor);
-    //            }
-    //        }
-    //    }
-    //}
-
+   
     void GenerarMurosVomitos(GameObject contenedor,
     List<float> angulosLinea1, List<float> angulosLinea2, List<Celda> mapa)
     {
@@ -1520,6 +1408,28 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
         foreach (float a in angulosLinea2)
         {
+            //if (FilasEnAngulo(a) <= filaInicioBoca2) continue;
+
+            //float izq, der;
+            //if (BordesRealesDelVomito(mapa, a, filaInicioBoca2, out izq, out der))
+            //{
+            //    GenerarMurosVomitoEnAngulos(contenedor, izq, der, filaInicioBoca2, altoBocaVomito);
+            //    if (generarEscaleraVomito)
+            //        GenerarEscaleraDescendenteVomitoCodo(izq, der, filaInicioBoca2, contenedor);
+            //}
+
+            int filas = FilasEnAngulo(a);
+
+            int vacias = 0;
+            foreach (Celda c in mapa)
+                if (c.fila == filaInicioBoca2 && c.tipo == TipoCelda.Vacio) vacias++;
+
+            float izqDbg, derDbg;
+            bool okDbg = BordesRealesDelVomito(mapa, a, filaInicioBoca2, out izqDbg, out derDbg);
+
+            Debug.Log($"Linea2 ang={a:F2} filas={filas} filaInicio={filaInicioBoca2} " +
+                      $"vacias={vacias} ok={okDbg} izq={izqDbg:F3} der={derDbg:F3}");
+
             if (FilasEnAngulo(a) <= filaInicioBoca2) continue;
 
             float izq, der;
@@ -1535,10 +1445,18 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
     float GradosPasilloVomitoEnFila(int fila)
     {
+        //float radio = radioInferior + fila * anchoEscalon;
+        //float circunferencia = 2f * Mathf.PI * radio;
+        //if (circunferencia <= 0f) return 0f;
+        //return (anchoPasilloVomito / circunferencia) * 360f / 2f;
+
         float radio = radioInferior + fila * anchoEscalon;
         float circunferencia = 2f * Mathf.PI * radio;
         if (circunferencia <= 0f) return 0f;
-        return (anchoPasilloVomito / circunferencia) * 360f / 2f;
+
+        float ancho = Mathf.Max(1f, anchoPasilloVomito);
+        return (ancho / circunferencia) * 360f / 2f;
+
     }
 
 
@@ -1610,9 +1528,9 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
             int filaTop = filaInicio + altoVomito;
             Vector3 pBase = transform.TransformPoint(CalcularPunto(angulo, radioSuperior, filaTop));
             float altoEscalonTop = altoEscalon * ObtenerFactorParaFila(filaTop);
-            Vector3 pBaseCorregida = pBase + Vector3.up * altoEscalonTop;
-            Vector3 pTop = pBaseCorregida + Vector3.up * alturaMuroVomito;
-            verticesSup.Add(pBaseCorregida);
+           
+            Vector3 pTop = pBase + Vector3.up * alturaMuroVomito;
+            verticesSup.Add(pBase);
             verticesSup.Add(pTop);
         }
 
@@ -1698,32 +1616,7 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         metrosLinealesCalculados = metros;
     }
 
-    //float FilasEnAnguloFloat(float angulo)
-    //{        
-    //    float t = angulo / anguloTotal;
-    //    if (invertirSentido) t = 1f - t;
-
-    //    float tCurvado;
-    //    if (usarRecortePorDeciles)
-    //    {
-    //        tCurvado = RecorteEnT(t);
-    //    }
-    //    else if (usarFormaPersonalizada)
-    //    {
-    //        float tSigmoide = Mathf.Pow(t, exponente) /
-    //                          (Mathf.Pow(t, exponente) + Mathf.Pow(1f - t, exponente));
-    //        tCurvado = Mathf.Lerp(tSigmoide, t, mezclaLineal);
-    //    }
-    //    else
-    //    {
-    //        tCurvado = t;
-    //    }
-
-    //    return Mathf.Lerp(filasMaximas, filasMinimas, tCurvado);
-
-    //}
-
-
+    
     float FilasEnAnguloFloat(float angulo)
     {
         if (filasMaximas == filasMinimas) return filasMaximas;
@@ -2116,73 +2009,46 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         viga.AddComponent<MeshRenderer>().sharedMaterial = MaterialVigas;
     }
 
+   
     void GenerarEscaleraDescendenteVomitoCodo(float anguloIzq, float anguloDer, int filaInicio, GameObject contenedor)
-    {        
-        float anguloMedio = (anguloIzq + anguloDer) / 2f;
-
-        //Debug.Log($"ESCALERA CODO - gameObject={gameObject.name}, anguloMedio={anguloMedio}");
-
-        float rad = anguloMedio * Mathf.Deg2Rad;
-
-        // Direcciones en coordenadas locales del transform
-        Vector3 dirRadialLocal = new Vector3(Mathf.Cos(rad), 0, Mathf.Sin(rad)).normalized;
-        Vector3 dirTangenteLocal = new Vector3(-Mathf.Sin(rad), 0, Mathf.Cos(rad)).normalized;
-
+    {
         float yBase = CalcularAlturaAcumulada(filaInicio);
-
-        float factorY = altoEscalonVomito / altoEscalon;
-
-        // posBase en coordenadas locales
         float radioVomito = radioInferior + filaInicio * anchoEscalon;
 
-        Vector3 posBaseLocal = CalcularPunto(anguloMedio, radioVomito, filaInicio);
-
-        //Vector3 posBaseLocal = CalcularPunto(anguloMedio, radioInferior, filaInicio);
-        posBaseLocal.y = yBase;
-
-        float radioFila = radioInferior + filaInicio * anchoEscalon;
-        float circunferenciaFila = 2f * Mathf.PI * radioFila;
-        float gradosPasillo = (anchoPasilloVomito / circunferenciaFila) * 360f;
-        float anchoRealVomito = anchoPasilloVomito; // siempre 2 metros
-
-
-        for (int e = 0; e < numPrefabsEscalera; e++)
+        for (int e = 0; e < cantidadPeldanosVomito; e++)
         {
-            float yEscalon = yBase - (e + 1) * altoEscalonVomito;
-            float distRadial = e * profundidadEscalonVomito + profundidadEscalonVomito / 2f;
+            float rA = radioVomito + e * profundidadEscalonVomito;
+            float rB = rA + profundidadEscalonVomito;
+            float y = yBase - (e + 1) * altoEscalonVomito;
 
-            // Posicion local: desplazar en direccion radial
-            Vector3 posEscalonLocal = posBaseLocal + dirRadialLocal * distRadial;
-            posEscalonLocal.y = yEscalon + altoEscalonVomito / 2f;
+            Vector3 w1 = PuntoPeldano(anguloIzq, rA, y);
+            Vector3 w2 = PuntoPeldano(anguloDer, rA, y);
+            Vector3 w3 = PuntoPeldano(anguloIzq, rB, y);
+            Vector3 w4 = PuntoPeldano(anguloDer, rB, y);
 
-            GameObject escalonGO = Instantiate(Escalera, contenedor.transform);
+            GameObject p = Instantiate(BlockPlateaCurva, contenedor.transform);
+            p.name = "Peldano_Vomito_Codo";
 
-            
-            escalonGO.transform.position = transform.TransformPoint(posEscalonLocal);
+            ConfigurarEscalonConParametrosAltura(p, w1, w2, w3, w4, altoEscalonVomito);
 
-            // Rotar para que el prefab quede orientado radialmente con 180° igual que SeatedStand
-            escalonGO.transform.rotation = transform.rotation *
-                Quaternion.LookRotation(dirRadialLocal, Vector3.up) *
-                Quaternion.Euler(0, 180, 0);
-
-            float anguloEntrePrefabYTangente = Vector3.Angle(escalonGO.transform.right,
-    transform.TransformDirection(dirTangenteLocal));
-            float factorCompensacion = 1f / Mathf.Cos(anguloEntrePrefabYTangente * Mathf.Deg2Rad);            
-
-            escalonGO.transform.localScale = new Vector3(
-    anchoRealVomito / 2f * factorCompensacion,
-    altoEscalonVomito / 0.4f,
-    profundidadEscalonVomito / 0.8f);
-
-          
-
-            if (GrisCemento != null)
-                AplicarMaterialATodo(escalonGO, GrisCemento);
+            if (GrisCemento != null) AplicarMaterialATodo(p, GrisCemento);
         }
 
         if (generarBarandillaEscalera)
+        {
+            float angMedio = (anguloIzq + anguloDer) / 2f;
+            float rad = angMedio * Mathf.Deg2Rad;
+
+            Vector3 dirRadialLocal = new Vector3(Mathf.Cos(rad), 0, Mathf.Sin(rad)).normalized;
+            Vector3 dirTangenteLocal = new Vector3(-Mathf.Sin(rad), 0, Mathf.Cos(rad)).normalized;
+
+            Vector3 posBaseLocal = CalcularPunto(angMedio, radioVomito, filaInicio);
+            posBaseLocal.y = yBase;
+
             GenerarBarandillaVomitoCodo(posBaseLocal, dirRadialLocal, dirTangenteLocal, filaInicio, contenedor);
+        }
     }
+
 
     void GenerarBarandillaVomitoCodo(Vector3 posBaseLocal, Vector3 dirRadial, Vector3 dirTangente, int filaInicio, GameObject contenedor)
     {
@@ -2203,8 +2069,8 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
             Vector3 pInicioLocal = posLado + dirRadial * (profundidadEscalonVomito / 2f);
             pInicioLocal.y = yBase - altoEscalonVomito + alturaBarandilla;
 
-            Vector3 pFinLocal = posLado + dirRadial * (numPrefabsEscalera * profundidadEscalonVomito - profundidadEscalonVomito / 2f);
-            pFinLocal.y = yBase - numPrefabsEscalera * altoEscalonVomito + alturaBarandilla;
+            Vector3 pFinLocal = posLado + dirRadial * (cantidadPeldanosVomito * profundidadEscalonVomito - profundidadEscalonVomito / 2f);
+            pFinLocal.y = yBase - cantidadPeldanosVomito * altoEscalonVomito + alturaBarandilla;
 
             Vector3 pInicio = transform.TransformPoint(pInicioLocal);
             Vector3 pFin = transform.TransformPoint(pFinLocal);
@@ -3037,4 +2903,133 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return angulos;
     }
 
+    void ConfigurarEscalonConParametrosAltura(GameObject pieza, Vector3 w1, Vector3 w2, Vector3 w3, Vector3 w4, float altura)
+    {
+        ProBuilderMesh mesh = pieza.GetComponentInChildren<ProBuilderMesh>();
+        if (mesh == null) return;
+
+        pieza.transform.position = Vector3.zero;
+        pieza.transform.rotation = Quaternion.identity;
+
+        Vector3[] vertices = mesh.positions.ToArray();
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            float xOrig = vertices[i].x;
+            float zOrig = vertices[i].z;
+            bool esArriba = vertices[i].y > 0.1f;
+
+            Vector3 destino;
+            if (xOrig <= 0.5f && zOrig <= 0.5f) destino = w1;
+            else if (xOrig > 0.5f && zOrig <= 0.5f) destino = w2;
+            else if (xOrig <= 0.5f && zOrig > 0.5f) destino = w3;
+            else destino = w4;
+
+            if (esArriba) destino.y += altura;
+
+            vertices[i] = pieza.transform.InverseTransformPoint(destino);
+        }
+
+        mesh.positions = vertices;
+        mesh.ToMesh();
+        mesh.Refresh();
+
+        foreach (var face in mesh.faces) face.Reverse();
+        mesh.ToMesh();
+        mesh.Refresh();
+    }
+
+    Vector3 PuntoPeldano(float angulo, float radio, float y)
+    {
+        float rad = angulo * Mathf.Deg2Rad;
+        return transform.TransformPoint(new Vector3(radio * Mathf.Cos(rad), y, radio * Mathf.Sin(rad)));
+    }
+
+    
+    void GenerarEscaleraCeldaCodo(GameObject contenedor, int fila, float angStart, float angEnd,
+                              float radioInterno, float radioExterno, Material mat)
+    {
+        float hFila = altoEscalon * ObtenerFactorParaFila(fila);
+
+        int n = Mathf.Max(1, Mathf.CeilToInt(hFila / alturaMaximaPeldanoEscaleras));
+        float hPeldano = hFila / n;
+        float paso = (radioExterno - radioInterno) / n;
+        float yBase = CalcularAlturaAcumulada(fila);
+
+        for (int k = 0; k < n; k++)
+        {
+            float rA = radioInterno + k * paso;
+            float rB = rA + paso;
+            float y = yBase + k * hPeldano;
+
+            Vector3 w1 = PuntoPeldano(angStart, rA, y);
+            Vector3 w2 = PuntoPeldano(angEnd, rA, y);
+            Vector3 w3 = PuntoPeldano(angStart, rB, y);
+            Vector3 w4 = PuntoPeldano(angEnd, rB, y);
+
+            GameObject p = Instantiate(BlockPlateaCurva, contenedor.transform);
+            p.name = "Peldano_Codo";
+
+            ConfigurarEscalonConParametrosAltura(p, w1, w2, w3, w4, hPeldano);
+            AplicarMaterialATodo(p, mat);
+        }
+    }
+
+    bool RecortarPorPasillo(ref float a0, ref float a1, int fila, List<float> angulosVomitos)
+    {       
+        if (!posicionVomitoDeterminaPosicionPasillo || !esCodoPlatea) return false;
+        if (angulosVomitos == null || angulosVomitos.Count == 0) return false;
+
+        float semi = GradosPasilloVomitoEnFila(fila);
+
+        foreach (float av in angulosVomitos)
+        {
+            float izq = av - semi;
+            float der = av + semi;
+
+            if (a1 <= izq || a0 >= der) continue;
+            if (a0 >= izq && a1 <= der) return true;
+
+            if (a0 < izq) a1 = izq;
+            else a0 = der;
+        }
+        return false;
+    }
+
+    void GenerarPasillosVomito(GameObject contenedor, List<float> angulosVomitos)
+    {
+        if (!posicionVomitoDeterminaPosicionPasillo || !esCodoPlatea) return;
+        if (angulosVomitos == null || angulosVomitos.Count == 0) return;
+
+        foreach (float av in angulosVomitos)
+        {
+            int filas = FilasEnAngulo(av);
+
+            for (int f = 0; f < filas; f++)
+            {
+                bool enBoca1 = (f >= filaInicioBocaVomito && f < filaInicioBocaVomito + altoBocaVomito);
+                bool enBoca2 = tieneSegundaLinea && (f >= filaInicioBoca2 && f < filaInicioBoca2 + altoBocaVomito);
+                if (enBoca1 || enBoca2) continue;
+
+                float semi = GradosPasilloVomitoEnFila(f);
+
+                GenerarEscaleraCeldaCodo(contenedor, f, av - semi, av + semi,
+                                         radioInferior + f * anchoEscalon,
+                                         radioInferior + (f + 1) * anchoEscalon,
+                                         GrisCemento);
+            }
+        }
+    }
+
+    bool EstaEnPasilloVomito(float angulo, int fila, float margenExtra, List<float> angulosVomitos)
+    {
+        if (!posicionVomitoDeterminaPosicionPasillo) return false;
+        if (angulosVomitos == null || angulosVomitos.Count == 0) return false;
+
+        float semi = GradosPasilloVomitoEnFila(fila) + margenExtra;
+
+        foreach (float av in angulosVomitos)
+            if (Mathf.Abs(angulo - av) <= semi) return true;
+
+        return false;
+    }
 }

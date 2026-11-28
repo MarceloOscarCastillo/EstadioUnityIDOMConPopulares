@@ -43,7 +43,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     [Header("Escaleras de circulacion")]
     public GameObject prefabPeldano;          // un cubo 1x1x1
     public float alturaMaximaPeldano = 0.20f;
-
+    public bool escalerasEnPasillosSueltos = true;
 
     [Header("Vomitos con pasillo lateral")]
     [Tooltip("Si true, el hueco va al centro y los pasillos a los costados")]
@@ -408,61 +408,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                 }
 
-                //if (!esZonaEliminada && !esHuecoVomito && !zonaOcupadaPorPalco)
-                //{
-                //    Vector3 posLocal;
-                //    if (esPasillo)
-                //        posLocal = new Vector3(
-                //            xActual,
-                //            alturaAcumulada,
-                //            f * profundidadEscalon * multZ
-                //        );
-                //    else
-                //        posLocal = new Vector3(
-                //            xActual,
-                //            alturaAcumulada + (altoEscalonBase * factorEscalaY / 2f),
-                //            f * profundidadEscalon * multZ
-                //        );
+                bool esCaminable = EsZonaLibreVomito(xActual, f);
+                bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
 
-                //    GameObject bloque = Instantiate(esPasillo ? Escalera : SeatersStandBlock, transform.TransformPoint(posLocal), transform.rotation, contenedor.transform);
-
-
-                //    if (esPasillo)
-                //        bloque.transform.localScale = new Vector3(1, factorEscalaY, 1); // igual que antes
-                //    else
-                //        bloque.transform.localScale = new Vector3(
-                //            anchoDeUnaPieza,
-                //            altoEscalonBase * factorEscalaY,
-                //            profundidadEscalon
-                //        );
-
-
-                //    if (invertir) bloque.transform.Rotate(0, 180, 0);
-
-                //    bloque.transform.SetParent(contenedor.transform);
-
-
-                //    bool esCaminable = esPasillo || EsZonaLibreVomito(xActual, f);
-
-                //    bool esPasilloVerticalSuelto = EsPasilloSuelto(xActual);
-
-                //    bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
-
-
-                //    Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
-
-                //    AplicarMaterialATodo(bloque, matBloque);
-
-                //    bool ponerButacas = !esCaminable
-                //                     && !esSinAsientos
-                //                     && !esPasilloVertical
-                //                     && !enPasilloHorizontal
-                //                     && FilaLlevaAsiento(f);
-
-                //    if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
-
-
-                //}
 
                 if (!esZonaEliminada && !esHuecoVomito && !zonaOcupadaPorPalco)
                 {
@@ -475,6 +423,26 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                                               anchoPasilloEscalera,
                                               f, alturaAcumulada, multZ, matEsc);
                     }
+
+                    else if (esPasilloVertical && escalerasEnPasillosSueltos)
+                    {
+                        Material matEsc = MaterialDeBloqueEnX(xActual, false, true, false);
+
+                        GenerarEscaleraDeFila(contenedor.transform,
+                                              xActual,
+                                              anchoDeUnaPieza,
+                                              f, alturaAcumulada, multZ, matEsc);
+                    }
+                    
+                    //esto es para el costado de los vomitos
+                    else if (esCaminable && escalerasEnPasillosSueltos)
+                    {
+                        Material matEsc = MaterialDeBloqueEnX(xActual, true, false, false);
+
+                        GenerarEscaleraDeFila(contenedor.transform, xActual, anchoDeUnaPieza,
+                                              f, alturaAcumulada, multZ, matEsc);
+                    }
+
                     else
                     {
                         Vector3 posLocal = new Vector3(
@@ -496,8 +464,8 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                         bloque.transform.SetParent(contenedor.transform);
 
-                        bool esCaminable = EsZonaLibreVomito(xActual, f);
-                        bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
+                        //bool esCaminable = EsZonaLibreVomito(xActual, f);
+                        //bool enPasilloHorizontal = EsPasilloHorizontal(xActual, f);
 
                         Material matBloque = MaterialDeBloqueEnX(xActual, esCaminable, esPasilloVertical, enPasilloHorizontal);
 

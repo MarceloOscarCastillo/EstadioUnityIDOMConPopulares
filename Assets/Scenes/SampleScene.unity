@@ -8206,6 +8206,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.8
   altoEscalon: 0.4
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -8325,7 +8327,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -10714,6 +10716,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: idSectorParaTecho
       value: CodoSuperior3Platea
       objectReference: {fileID: 0}
@@ -10778,6 +10784,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -10788,6 +10798,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 902.5855
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -10812,6 +10826,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: overridesParametros.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: filasSinAsientosArribaYAbajoDelVomito
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: rangosDeAlzada.Array.data[0].filaInicio
@@ -13490,6 +13508,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: alturaMuroFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -13550,6 +13572,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -13560,6 +13586,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 1839.8865
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -18478,6 +18508,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.4
   altoEscalon: 0.2
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -18597,7 +18629,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -20812,6 +20844,10 @@ PrefabInstance:
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: alturaMuroFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -20884,6 +20920,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -20898,6 +20938,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 2771.8032
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -22319,6 +22363,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.8
   altoEscalon: 0.4
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -22438,7 +22484,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -23364,6 +23410,10 @@ PrefabInstance:
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: alturaMuroFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -23452,6 +23502,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -23478,6 +23532,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 3515.2097
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -24252,7 +24310,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &866118053
 Transform:
   m_ObjectHideFlags: 0
@@ -30842,6 +30900,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.8
   altoEscalon: 0.4
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -30961,7 +31021,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -33146,6 +33206,10 @@ PrefabInstance:
       value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: alturaMuroFrontal
       value: 0.2
       objectReference: {fileID: 0}
@@ -33238,6 +33302,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -33252,6 +33320,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 1675.4232
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -33289,6 +33361,10 @@ PrefabInstance:
       propertyPath: 'materialesFranja.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: filasSinAsientosArribaYAbajoDelVomito
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: 'porcentajeRecortePorDecil.Array.data[1]'
       value: 0.1
@@ -33891,6 +33967,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.4
   altoEscalon: 0.2
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -34010,7 +34088,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -34951,6 +35029,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.4
   altoEscalon: 0.2
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -35070,7 +35150,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -35380,6 +35460,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.8
   altoEscalon: 0.4
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -35499,7 +35581,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -36416,7 +36498,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1307665694
 Transform:
   m_ObjectHideFlags: 0
@@ -42514,7 +42596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1582314720
 Transform:
   m_ObjectHideFlags: 0
@@ -45497,6 +45579,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: alturaMuroFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -45557,6 +45643,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -45567,6 +45657,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 1838.4082
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -48760,6 +48854,8 @@ MonoBehaviour:
   radioInferior: 3.5
   anchoEscalon: 0.4
   altoEscalon: 0.2
+  alturaMaximaPeldanoEscaleras: 0.2
+  escalerasEnCostadosVomito: 1
   usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   filaInicioAsientos: 0
@@ -48879,7 +48975,7 @@ MonoBehaviour:
   anchoVigaTransversal: 0.2
   altoVigaTransversal: 0.2
   generarEscaleraVomito: 0
-  numPrefabsEscalera: 2
+  cantidadPeldanosVomito: 2
   altoEscalonVomito: 0.2
   profundidadEscalonVomito: 0.3
   generarBarandillaEscalera: 0
@@ -49786,6 +49882,10 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: idSectorParaTecho
       value: CodoSuperior2Platea
       objectReference: {fileID: 0}
@@ -49850,6 +49950,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -49860,6 +49964,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 900.34644
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -49884,6 +49992,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: overridesParametros.Array.size
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: filasSinAsientosArribaYAbajoDelVomito
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: rangosDeAlzada.Array.data[0].filaInicio
@@ -52380,8 +52492,8 @@ Transform:
   m_GameObject: {fileID: 1954358741}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 142.1, y: 63.1, z: -430.2}
-  m_LocalScale: {x: 3.822475, y: 1, z: 10.69895}
+  m_LocalPosition: {x: 142.1, y: 63.1, z: -425.3}
+  m_LocalScale: {x: 2.4059422, y: 1, z: 10.69895}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 941235794}
@@ -57610,6 +57722,10 @@ PrefabInstance:
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: altoEscalonVomito
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: anchoVigaDiagonal
       value: 0.4
       objectReference: {fileID: 0}
@@ -57686,6 +57802,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: cantidadPeldanosVomito
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: profundidadPisoFrontal
       value: 1
       objectReference: {fileID: 0}
@@ -57700,6 +57820,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: metrosLinealesCalculados
       value: 1361.3722
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: profundidadEscalonVomito
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: generarBarandillaEscalera
@@ -57724,6 +57848,10 @@ PrefabInstance:
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: overridesParametros.Array.size
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
+      propertyPath: filasSinAsientosArribaYAbajoDelVomito
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1752414187685110769, guid: 2c9fef4f280d8454bb07c81abacb0ee5, type: 3}
       propertyPath: 'porcentajeRecortePorDecil.Array.data[1]'
