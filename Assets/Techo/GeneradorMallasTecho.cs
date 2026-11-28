@@ -102,6 +102,9 @@ namespace Estadio.Techo
 
 
         [Header("Tubulares del Diseno 2")]
+        [Tooltip("Cuanto antes del eje del puente exterior termina la tubular. Con la mitad de la " +
+         "separacion entre caras del puente la punta queda al ras de su cara interior.")]
+        [SerializeField] private float retiroTubularEnPuente = 1.5f;
         [Tooltip("Material propio de las tubulares cuando corren por encima de la tela. Si queda " +
                  "vacio se usa el mismo prefab sin cambiarle el material.")]
         [SerializeField] private Material materialTubularDiseno2;
@@ -241,11 +244,11 @@ namespace Estadio.Techo
                 }
             }
 
-            //esto es para que los tubulares del diseño 2 lleguen hasta los puentes externos.
+            ////esto es para que los tubulares del diseño 2 lleguen hasta los puentes externos.
             
 
-            if (!esDiseno1 && elemento.tipo == TipoElementoBorde.TubularLateral)
-                eje = ProlongarHastaLosExtremos(eje, Controlador.PerimetroTecho.SemiLargo, anguloRectoTubularDiseno2);
+            //if (!esDiseno1 && elemento.tipo == TipoElementoBorde.TubularLateral)
+            //    eje = ProlongarHastaLosExtremos(eje, Controlador.PerimetroTecho.SemiLargo, anguloRectoTubularDiseno2);
 
             var ejeDesplazado = new Vector3[eje.Length];
             
@@ -275,6 +278,15 @@ namespace Estadio.Techo
             }
 
             eje = ejeDesplazado;
+
+            //esto es para indicar hasta donde llegan los tubulares del diseño 2, se ajusta con el parametro retiroTubularEnPuente
+
+
+            if (!esDiseno1 && elemento.tipo == TipoElementoBorde.TubularLateral)
+                eje = ProlongarHastaLosExtremos(eje, Controlador.PerimetroTecho.SemiLargo - retiroTubularEnPuente, anguloRectoTubularDiseno2);
+
+
+
 
             GameObject prefab = esPuente && prefabPuente != null ? prefabPuente : prefabTubular;
             float longitudModulo = esPuente && prefabPuente != null

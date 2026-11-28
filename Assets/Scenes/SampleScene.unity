@@ -13165,13 +13165,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 547345409}
   serializedVersion: 2
-  m_LocalRotation: {x: 4.475358e-24, y: 0.008679218, z: 3.8792436e-24, w: 0.99996233}
-  m_LocalPosition: {x: 156.1, y: 75.2, z: -594.1}
+  m_LocalRotation: {x: 5.3082825e-24, y: 0.0024645769, z: 3.913228e-24, w: 0.99999696}
+  m_LocalPosition: {x: 148.3, y: 75.5, z: -595.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 941235794}
-  m_LocalEulerAnglesHint: {x: 0, y: 0.995, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.282, z: 0}
 --- !u!114 &547345411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13184,8 +13184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4098eecde52e4fd4d83bf74039350c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrontSkinControllerScript
-  anchoPared: 174
-  altoPared: 26
+  anchoPared: 190
+  altoPared: 28
   alturaBase: 0
   ladoModulo: 3.95
   separacionModulos: 0.05
@@ -13193,10 +13193,10 @@ MonoBehaviour:
   modulos:
   - nombre: BlueBox
     prefab: {fileID: 3355740460470910537, guid: 367e6a397cf959949b615a4553b81350, type: 3}
-    peso: 0.1
+    peso: 0.05
   - nombre: RedBox
     prefab: {fileID: 7452928246096615146, guid: 17d0a51194f7ea54987f59e9e7caf958, type: 3}
-    peso: 0.1
+    peso: 0.05
   - nombre: GrayBox
     prefab: {fileID: 131820383512378909, guid: 1a824d4860193c440b66ea53381aec71, type: 3}
     peso: 0.4
@@ -13205,14 +13205,14 @@ MonoBehaviour:
     peso: 0.2
   - nombre: GasometroBox
     prefab: {fileID: 3821258484941890382, guid: 566cfef631563f44f825a4d0f7e13300, type: 3}
-    peso: 0.1
-  semilla: 23421
+    peso: 0.2
+  semilla: 12543
   generarReticulado: 1
   anchoRectangulo: 4
   altoRectangulo: 2
   diametroTubo: 0.05
   materialTubo: {fileID: 2100000, guid: 8ba4c10e6c34b4242a64d5868649e5f0, type: 2}
-  altoParedFinal: 20
+  altoParedFinal: 28
   generarFajaRemate: 1
   altoFaja: 0.6
   espesorFaja: 0.25
@@ -18265,7 +18265,7 @@ MonoBehaviour:
   origenTecho: {fileID: 12055150}
   configurador: {fileID: 2008406058}
   semiejeX: 89
-  semiejeZ: 89
+  semiejeZ: 87
   exponenteCodos: 5
   usarAnclajesSinteticos: 0
   separacionVigas: 7.9
@@ -18273,7 +18273,7 @@ MonoBehaviour:
   alturaCoronamientoCabecera: 16.5
   diseno: 0
   parametrosPerimetroTecho:
-    semiLargoTecho: 89
+    semiLargoTecho: 87
     separacionAnclajes: 7.9
   parametrosBorde:
     semiLongitudCampo: 52.5
@@ -18352,6 +18352,7 @@ MonoBehaviour:
   materialCosturas: {fileID: 2100000, guid: 9f4c267c1a0fc1240b27b4db331b3695, type: 2}
   generarCosturasFaldon: 1
   separacionCosturasFaldon: 2
+  retiroTubularEnPuente: 1.5
   materialTubularDiseno2: {fileID: 2100000, guid: 54c39b6dcf010a54c9424aec9c0e0e3e, type: 2}
   subidaTubularDiseno2: 1.5
   retiroTubularDiseno2: 2.5
@@ -18442,7 +18443,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Estadio.Techo.PuentesRigidosTecho
   retiroPuenteInterior: 2.5
   alturaSobreLaTela: 2.3
-  separacionEntreCaras: 3
+  separacionEntreCaras: 2
   cantoMaximo: 5
   cantoEnApoyos: 2
   flechaRelativa: 0.03
@@ -18452,8 +18453,8 @@ MonoBehaviour:
   paneles: 20
   ladosTubo: 6
   materialCelosia: {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
-  materialRecubrimiento: {fileID: 2100000, guid: 9f4c267c1a0fc1240b27b4db331b3695, type: 2}
-  holguraRecubrimiento: 0.4
+  materialRecubrimiento: {fileID: 2100000, guid: 9845b9808960cd54b94edaf975575527, type: 2}
+  holguraRecubrimiento: 0.2
 --- !u!1 &676101158
 GameObject:
   m_ObjectHideFlags: 0
@@ -42303,7 +42304,7 @@ Transform:
   m_GameObject: {fileID: 1550792473}
   serializedVersion: 2
   m_LocalRotation: {x: -2.852125e-24, y: -0.99999636, z: -3.0813861e-24, w: 0.0027267262}
-  m_LocalPosition: {x: 149.4, y: 75.4, z: -419.7}
+  m_LocalPosition: {x: 141.8, y: 75.4, z: -415.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42321,8 +42322,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4098eecde52e4fd4d83bf74039350c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrontSkinControllerScript
-  anchoPared: 174
-  altoPared: 26
+  anchoPared: 190
+  altoPared: 28
   alturaBase: 0
   ladoModulo: 3.95
   separacionModulos: 0.05
@@ -42330,26 +42331,26 @@ MonoBehaviour:
   modulos:
   - nombre: BlueBox
     prefab: {fileID: 3355740460470910537, guid: 367e6a397cf959949b615a4553b81350, type: 3}
-    peso: 0.35
+    peso: 0.05
   - nombre: RedBox
     prefab: {fileID: 7452928246096615146, guid: 17d0a51194f7ea54987f59e9e7caf958, type: 3}
-    peso: 0.35
+    peso: 0.05
   - nombre: GrayBox
     prefab: {fileID: 131820383512378909, guid: 1a824d4860193c440b66ea53381aec71, type: 3}
-    peso: 0.1
+    peso: 0.4
   - nombre: GlassBox
     prefab: {fileID: 3333193799671021365, guid: 2bd0a360ca7a0414aa83f416cde5a93e, type: 3}
-    peso: 0.1
+    peso: 0.2
   - nombre: GasometroBox
     prefab: {fileID: 3821258484941890382, guid: 566cfef631563f44f825a4d0f7e13300, type: 3}
-    peso: 0.1
+    peso: 0.39
   semilla: 12435
   generarReticulado: 1
   anchoRectangulo: 4
   altoRectangulo: 2
   diametroTubo: 0.05
   materialTubo: {fileID: 2100000, guid: 8ba4c10e6c34b4242a64d5868649e5f0, type: 2}
-  altoParedFinal: 20
+  altoParedFinal: 28
   generarFajaRemate: 1
   altoFaja: 0.6
   espesorFaja: 0.25
@@ -49609,7 +49610,7 @@ GameObject:
   - component: {fileID: 1848657866}
   - component: {fileID: 1848657867}
   m_Layer: 0
-  m_Name: FrontSkinController
+  m_Name: AvenidaLaPlataSkinController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -49643,7 +49644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrontSkinControllerScript
   anchoPared: 176
-  altoPared: 26
+  altoPared: 28
   alturaBase: 0
   ladoModulo: 3.95
   separacionModulos: 0.05
@@ -49670,7 +49671,7 @@ MonoBehaviour:
   altoRectangulo: 2
   diametroTubo: 0.05
   materialTubo: {fileID: 2100000, guid: 8ba4c10e6c34b4242a64d5868649e5f0, type: 2}
-  altoParedFinal: 0
+  altoParedFinal: 28
   generarFajaRemate: 1
   altoFaja: 0.6
   espesorFaja: 0.25
@@ -58814,7 +58815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1963067909484384691, guid: 99a9031ebe79f6249b38cd7a0472acb0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 85.3
+      value: 87.44
       objectReference: {fileID: 0}
     - target: {fileID: 1963067909484384691, guid: 99a9031ebe79f6249b38cd7a0472acb0, type: 3}
       propertyPath: m_LocalPosition.z
