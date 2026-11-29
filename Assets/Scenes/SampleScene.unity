@@ -13187,6 +13187,7 @@ MonoBehaviour:
   anchoPared: 190
   altoPared: 28
   alturaBase: 0
+  regiones: []
   ladoModulo: 3.95
   separacionModulos: 0.05
   separacionCapas: 0.6
@@ -42325,6 +42326,7 @@ MonoBehaviour:
   anchoPared: 190
   altoPared: 28
   alturaBase: 0
+  regiones: []
   ladoModulo: 3.95
   separacionModulos: 0.05
   separacionCapas: 0.6
@@ -49643,9 +49645,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4098eecde52e4fd4d83bf74039350c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrontSkinControllerScript
-  anchoPared: 176
+  anchoPared: 180
   altoPared: 28
   alturaBase: 0
+  regiones:
+  - nombre: Lisa_Inicial
+    desdeX: 0
+    hastaX: 180
+    desdeY: 0
+    hastaY: 28
+    ladoPixel: 4
+    separacionPixel: 0.05
+    regla: 0
+    modulos:
+    - nombre: PixelClaro
+      prefab: {fileID: 3355740460470910537, guid: 8b72e2dd89ab16447a07ee335f346ad6, type: 3}
+      peso: 1
+    anchoBanda: 0
+    ejeDegrade: 0
+  - nombre: Franjas_Verticales
+    desdeX: 60
+    hastaX: 120
+    desdeY: 0
+    hastaY: 28
+    ladoPixel: 4
+    separacionPixel: 0.05
+    regla: 5
+    modulos:
+    - nombre: PIxelRojo
+      prefab: {fileID: 7452928246096615146, guid: 17d0a51194f7ea54987f59e9e7caf958, type: 3}
+      peso: 0.5
+    - nombre: PIxelAzul
+      prefab: {fileID: 3355740460470910537, guid: 367e6a397cf959949b615a4553b81350, type: 3}
+      peso: 0.5
+    anchoBanda: 12
+    ejeDegrade: 0
   ladoModulo: 3.95
   separacionModulos: 0.05
   separacionCapas: 0.6
