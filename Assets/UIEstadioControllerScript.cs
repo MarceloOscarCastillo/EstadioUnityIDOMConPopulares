@@ -128,6 +128,8 @@ public class UIEstadioController : MonoBehaviour
 
     public void MostrarStats(string nombreVariante = "")
     {
+        Debug.Log($"[UI] MostrarStats llamado para '{nombreVariante}', capacidadTotal={contador.capacidadTotal}");
+
         panelCarga.SetActive(false);
         panelStats.SetActive(true);
 

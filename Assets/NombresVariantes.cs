@@ -34,9 +34,12 @@ public static class NombresVariantes
             { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Populares, "El Bidegain cerrado con populares en los intersticios" },
 
         { EstadioConfigurator.TipoConfiguracion.Bidegain_Cerrado_Plateas, "El Bidegain cerrado con plateas en los intersticios" },
-        { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado, "El Bidegain terminado y con 20 filas más" }
+        { EstadioConfigurator.TipoConfiguracion.Bidegain_Ampliado, "El Bidegain terminado y con 20 filas más" },
 
-        
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoMasEventosTransitorio, "Polideportivo más eventos, transitorio" },
+
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital, "Polideportivo transitorio preparado para recital" }
+
     };
 
     public static string ObtenerNombre(EstadioConfigurator.TipoConfiguracion variante)

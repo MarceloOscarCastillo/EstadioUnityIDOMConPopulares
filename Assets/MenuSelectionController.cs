@@ -55,6 +55,10 @@ public class MenuSeleccionController : MonoBehaviour
          { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena, "Bidegain Arena" },
          { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena_Corto, "Bidegain Arena, versión corta" },
 
+         { EstadioConfigurator.TipoConfiguracion.PolideportivoMasEventosTransitorio, "Polideportivo más eventos, transitorio" },
+
+         { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital,
+            "Polideportivo transitorio preparado para recital" }
 
     };
 
@@ -116,6 +120,12 @@ public class MenuSeleccionController : MonoBehaviour
             "Estadio Pedro Bidegain reconvertido a Arena para eventos" },
         { EstadioConfigurator.TipoConfiguracion.Bidegain_Arena_Corto,
             "Estadio Pedro Bidegain reconvertido a Arena para eventos. Es una versión corta, donde no se construyen prolongaciones para las plateas" },
+
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoMasEventosTransitorio,
+            "Instalación transitoria en Boedo, previa a la construcción del estadio. Con inversiones mínimas se construiría un polideportivo utilizable también para eventos musicales, culturales y sociales" },
+
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital, 
+            "Polideportivo transitorio preparado para recital. Incluye una popular y una platea en los laterales y un palco frontal hacia el escenario" }
 
     };
 

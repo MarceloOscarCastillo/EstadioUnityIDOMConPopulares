@@ -2638,32 +2638,65 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
 
         while (distancia < longitudTotal - espaciadoAlambrado / 2f)
         {
-            float paso = BuscarAngulo(longAcum, distancia, pasosMesh);
-            float angulo = paso * (anguloTotal / pasosMesh);
+            //float paso = BuscarAngulo(longAcum, distancia, pasosMesh);
+            //float angulo = paso * (anguloTotal / pasosMesh);
 
-            if (generarBocaLogistica && angulo >= anguloIzqBoca && angulo <= anguloDerBoca)
+            //if (generarBocaLogistica && angulo >= anguloIzqBoca && angulo <= anguloDerBoca)
+            //{
+            //    distancia += espaciadoAlambrado;
+            //    continue;
+            //}
+
+            //Vector3 pos = transform.TransformPoint(CalcularPunto(angulo, radio, 0));
+            //pos += Vector3.up * (alturaMuroFrontal + alturaAlambrado / 2f);
+
+            //float delta = 0.5f;
+            //float anguloA = Mathf.Max(0, angulo - delta);
+            //float anguloB = Mathf.Min(anguloTotal, angulo + delta);
+
+            //Vector3 pA = transform.TransformPoint(CalcularPunto(anguloA, radio, 0));
+            //Vector3 pB = transform.TransformPoint(CalcularPunto(anguloB, radio, 0));
+            //Vector3 tangente = (pB - pA).normalized;
+
+            //GameObject alambrado = Instantiate(prefabAlambrado, contenedor.transform);
+            //alambrado.transform.position = pos + tangente * offsetPivotAlambrado;
+            //alambrado.transform.rotation = Quaternion.LookRotation(tangente, Vector3.up)
+            //                             * Quaternion.Euler(rotacionAlambrado);
+
+            //distancia += espaciadoAlambrado;
+
+
+            float distFin = Mathf.Min(distancia + espaciadoAlambrado, longitudTotal);
+
+            float pasoA = BuscarAngulo(longAcum, distancia, pasosMesh);
+            float pasoB = BuscarAngulo(longAcum, distFin, pasosMesh);
+
+            float angA = pasoA * (anguloTotal / pasosMesh);
+            float angB = pasoB * (anguloTotal / pasosMesh);
+            float angMedio = (angA + angB) / 2f;
+
+            if (generarBocaLogistica && angMedio >= anguloIzqBoca && angMedio <= anguloDerBoca)
             {
                 distancia += espaciadoAlambrado;
                 continue;
             }
 
-            Vector3 pos = transform.TransformPoint(CalcularPunto(angulo, radio, 0));
-            pos += Vector3.up * (alturaMuroFrontal + alturaAlambrado / 2f);
+            Vector3 pIni = transform.TransformPoint(CalcularPunto(angA, radio, 0));
+            Vector3 pFin = transform.TransformPoint(CalcularPunto(angB, radio, 0));
 
-            float delta = 0.5f;
-            float anguloA = Mathf.Max(0, angulo - delta);
-            float anguloB = Mathf.Min(anguloTotal, angulo + delta);
-
-            Vector3 pA = transform.TransformPoint(CalcularPunto(anguloA, radio, 0));
-            Vector3 pB = transform.TransformPoint(CalcularPunto(anguloB, radio, 0));
-            Vector3 tangente = (pB - pA).normalized;
+            Vector3 medio = (pIni + pFin) / 2f + Vector3.up * (alturaMuroFrontal + alturaAlambrado / 2f);
+            Vector3 dir = (pFin - pIni).normalized;
 
             GameObject alambrado = Instantiate(prefabAlambrado, contenedor.transform);
-            alambrado.transform.position = pos + tangente * offsetPivotAlambrado;
-            alambrado.transform.rotation = Quaternion.LookRotation(tangente, Vector3.up)
+            alambrado.transform.position = medio + dir * offsetPivotAlambrado;
+            alambrado.transform.rotation = Quaternion.LookRotation(dir, Vector3.up)
                                          * Quaternion.Euler(rotacionAlambrado);
 
             distancia += espaciadoAlambrado;
+
+
+
+
         }
     }
 

@@ -1,7 +1,8 @@
-using UnityEngine;
+using CesiumForUnity;
+using Estadio.Techo;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using Estadio.Techo;
+using UnityEngine;
 
 public class EstadioConfigurator : MonoBehaviour
 {
@@ -35,8 +36,21 @@ public class EstadioConfigurator : MonoBehaviour
         Bidegain_Terminado_Plus = 104,
         Bidegain_Ampliado = 105,
         Bidegain_Cerrado_Populares = 106,
-        Bidegain_Cerrado_Plateas = 107
+        Bidegain_Cerrado_Plateas = 107,
+        PolideportivoMasEventosTransitorio = 20,
+        PolideportivoTransitorioPreparadoParaRecital = 21
     }
+
+    [Header("Predio")]
+    public GameObject raizEstadioBoedo;
+    public GameObject raizUsoTransitorio;
+    public GameObject tilesGoogle;
+
+    [Header("Recorte de tiles")]
+    public CesiumPolygonRasterOverlay overlayPredio;
+    public CesiumCartographicPolygon poligonoEstadio;
+    public CesiumCartographicPolygon poligonoUsoTransitorio;
+
 
     [System.Serializable]
     public struct DatosVariante
@@ -65,6 +79,12 @@ public class EstadioConfigurator : MonoBehaviour
         public List<MonoBehaviour> sectoresActivos;
 
         public PisoOperativoController.TipoPisoOperativo pisoOperativo;
+
+
+        public bool muestraEstadio;
+        public bool muestraUsoTransitorio;
+        public CesiumCartographicPolygon poligonoRecorte;
+
     }
 
     [Header("Variante del Estadio Seleccionada")]
@@ -113,6 +133,7 @@ public void AplicarConfiguracionEstadio()
 
     // 1. Buscamos el perfil que elegiste en el menú desplegable
     PerfilEstadio perfilElegido = default;
+
     bool encontrado = false;
     foreach (PerfilEstadio perfil in perfilesDeEstadio)
     {
@@ -130,6 +151,14 @@ public void AplicarConfiguracionEstadio()
         return;
     }
 
+        AplicarRecortePredio(perfilElegido);
+
+        if (raizEstadioBoedo != null)
+            raizEstadioBoedo.SetActive(perfilElegido.muestraEstadio);
+
+        if (raizUsoTransitorio != null)
+            raizUsoTransitorio.SetActive(perfilElegido.muestraUsoTransitorio);        
+        
         PisoOperativoController piso = Object.FindFirstObjectByType<PisoOperativoController>();
         if (piso != null) piso.CambiarTipo(perfilElegido.pisoOperativo);
 
@@ -216,6 +245,12 @@ public void AplicarConfiguracionEstadio()
                 else if (sector is FrenteVidriadoGenerator fvg)
                     fvg.GenerarFrenteVidriado();
 
+                else if (sector is SportsFieldsGenerator sfg)
+                    sfg.GenerarCanchas();
+
+                else if (sector is TubularSupportGenerator tsg)
+                    tsg.GenerarSoporte();
+
                 else if (sector is SharedComponentsController sc) sc.GenerarComponentesCompartidos();
             }
     }
@@ -239,7 +274,12 @@ public void AplicarConfiguracionEstadio()
     }
 
     // Recalcular la capacidad global automáticamente
-    ContadorDeCapacidad contador = Object.FindFirstObjectByType<ContadorDeCapacidad>();
+    
+        ContadorDeCapacidad contador =
+    Object.FindFirstObjectByType<ContadorDeCapacidad>(FindObjectsInactive.Include);
+
+
+
         if (contador != null) 
         {  
             contador.CalcularCapacidad();
@@ -446,7 +486,7 @@ public void AplicarConfiguracionEstadio()
 
 
         AplicarConfiguracionEstadio();
-        //if (ui != null) ui.MostrarStats();
+
         if (ui != null) ui.MostrarStats(NombresVariantes.ObtenerNombre(varianteAActivar));
     }
     
@@ -504,6 +544,14 @@ public void AplicarConfiguracionEstadio()
             else uc.GenerarCodo();
         }
         else if (sector is PalcosBuilderScript pb) pb.GenerarPalcos();
+
+        else if (sector is SportsFieldsGenerator sfg)
+            sfg.GenerarCanchas();
+
+        else if (sector is TubularSupportGenerator tsg)
+            tsg.GenerarSoporte();
+
+
         else if (sector is SharedComponentsController sc) sc.GenerarComponentesCompartidos();
 
         else if (sector is GeneradorTorresTechoBidegain torres)
@@ -615,6 +663,37 @@ public void AplicarConfiguracionEstadio()
 
         Debug.Log($"[Techo] {anclajes} anclajes y {coronamiento} puntos de coronamiento " +
                   $"recolectados de {perfil.sectoresActivos.Count} sectores.");
+    }
+
+    void AplicarRecortePredio(PerfilEstadio perfil)
+    {
+        ResolverOverlayPredio();
+
+        Debug.Log($"[Recorte] overlay={(overlayPredio != null ? overlayPredio.name : "NULL")} | " +
+              $"poligonoPerfil={(perfil.poligonoRecorte != null ? perfil.poligonoRecorte.name : "NULL")} | " +
+              $"polygonsAntes={(overlayPredio != null && overlayPredio.polygons != null ? overlayPredio.polygons.Count : -1)}");
+
+        if (overlayPredio == null) return;
+
+        CesiumCartographicPolygon elegido = perfil.poligonoRecorte != null
+            ? perfil.poligonoRecorte
+            : poligonoEstadio;
+
+        overlayPredio.polygons.Clear();
+        overlayPredio.polygons.Add(elegido);
+        overlayPredio.Refresh();
+    }
+
+    void ResolverOverlayPredio()
+    {
+        if (overlayPredio != null || tilesGoogle == null) return;
+
+        foreach (CesiumPolygonRasterOverlay o in tilesGoogle.GetComponents<CesiumPolygonRasterOverlay>())
+            if (o.polygons != null && o.polygons.Contains(poligonoEstadio))
+            {
+                overlayPredio = o;
+                return;
+            }
     }
 
 }

@@ -71,48 +71,7 @@ public class ContadorDeCapacidad : MonoBehaviour
        
         UnityEngine.Debug.Log($"Buscando con tag: {tagContenedores}. Encontrados: {contenedores.Length}");
 
-        //foreach (GameObject contenedor in contenedores)
-        //{
-        //    UnityEngine.Debug.Log($"Analizando contenedor: {contenedor.name}");
-        //    string nombreLower = contenedor.name.ToLower();
-
-        //    // 1. INTENTAMOS CONTAR ASIENTOS PRIMERO
-        //    int asientosEncontrados = ContarHijosPorNombre(contenedor, "Asiento");
-
-        //    if (asientosEncontrados > 0)
-        //    {
-        //        // Si hay asientos, priorizamos el conteo físico (Plateas, Codos con asientos, etc.)
-        //        aforoAsientos += asientosEncontrados;
-        //    }
-        //    else
-        //    {
-        //        // 2. SI NO HAY ASIENTOS, CALCULAMOS POR METROS LINEALES
-
-        //        UpperCurveStandWithWalkpathScript generador = contenedor.transform.parent?.GetComponent<UpperCurveStandWithWalkpathScript>();
-        //        if (generador != null)
-        //        {
-        //            generador.CalcularMetrosLinealesInternos(); // siempre recalcular
-        //            metrosLinealesTotales += generador.metrosLinealesCalculados;
-        //            aforoPorMetros += Mathf.FloorToInt(generador.metrosLinealesCalculados * personasPorMetroLineal);
-        //        }
-        //        else
-        //        {
-        //            float metrosSector = CalcularMetrosLineales(contenedor);
-        //            if (metrosSector > 0)
-        //            {
-        //                metrosLinealesTotales += metrosSector;
-        //                aforoPorMetros += Mathf.FloorToInt(metrosSector * personasPorMetroLineal);
-        //            }
-        //        }
-
-
-        //    }
-
-        //    // CASO C: Palcos y paraavalanchas (Independiente de si el sector es popular o platea)
-        //    totalPalcos += ContarHijosPorNombre(contenedor, "Palco");
-        //    totalParaavalanchas += ContarHijosPorNombre(contenedor, "Paraavalanchas");
-        //}
-
+        
         detallePorSubsector.Clear();
 
         foreach (GameObject contenedor in contenedores)
@@ -134,8 +93,7 @@ public class ContadorDeCapacidad : MonoBehaviour
                     contenedor.transform.parent?.GetComponent<UpperCurveStandWithWalkpathScript>();
 
                 if (generador != null)
-                {
-                    //generador.CalcularMetrosLinealesInternos();
+                {                    
                     metrosDeEsteContenedor = generador.metrosLinealesCalculados;
                 }
                 else
