@@ -268,9 +268,14 @@ public void AplicarConfiguracionEstadio()
 
             if (compartidos != null && compartidos.componentesCompartidos.Contains(sector)) continue;
 
-            bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector);
-        
-        SetearEstadoSector(sector, debeActivarse);
+            //bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector);
+
+            bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector)
+    || perfilElegido.sectoresActivos.Exists(s => s != null && s.gameObject == sector.gameObject);
+
+            Debug.Log($"[Punto3] {sector.gameObject.name} ({sector.GetType().Name}) -> {debeActivarse}");
+
+            SetearEstadoSector(sector, debeActivarse);
     }
 
     // Recalcular la capacidad global automáticamente
@@ -319,12 +324,22 @@ public void AplicarConfiguracionEstadio()
         foreach (var s in Object.FindObjectsByType<PalcosBuilderScript>(FindObjectsSortMode.None)) listaMaestra.Add(s);
         foreach (var s in Object.FindObjectsByType<SharedComponentsController>(FindObjectsSortMode.None))
             listaMaestra.Add(s);
+        foreach (var s in Object.FindObjectsByType<FrenteVidriadoGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
+        foreach (var s in Object.FindObjectsByType<SportsFieldsGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
+        foreach (var s in Object.FindObjectsByType<TubularSupportGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
+        foreach (var s in Object.FindObjectsByType<ObjetoDeVariante>(FindObjectsInactive.Include, FindObjectsSortMode.None)) listaMaestra.Add(s);
 
         return listaMaestra;
     }
 
     private void SetearEstadoSector(MonoBehaviour controller, bool activar)
     {
+        if (controller is ObjetoDeVariante)
+        {
+            controller.gameObject.SetActive(activar);
+            return;
+        }
+
         foreach (Transform hijo in controller.transform)
         {
             if (hijo.CompareTag("SectorEstadio"))

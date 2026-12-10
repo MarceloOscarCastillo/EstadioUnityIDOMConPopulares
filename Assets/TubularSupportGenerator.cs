@@ -37,6 +37,7 @@ public class TubularSupportGenerator : MonoBehaviour
         }
 
         GameObject cont = new GameObject("Contenedor_Soporte_Tubular");
+        cont.tag = "SectorEstadio";
         cont.transform.SetParent(transform, false);
 
         float largo = tribuna.largoMaximoTribuna;
@@ -62,27 +63,7 @@ public class TubularSupportGenerator : MonoBehaviour
         float multZ = tribuna.invertir ? -1f : 1f;
 
         for (int i = 0; i < nX; i++)
-            //for (int j = 0; j < nZ; j++)
-            //{
-            //    float x = i * dX;
-            //    float z = j * dZ;
-
-            //    int fila = Mathf.Clamp(Mathf.FloorToInt(z / tribuna.profundidadEscalon),
-            //                           0, tribuna.numFilas - 1);
-            //    float h = tribuna.AlturaTopeEnFila(fila);
-
-
-
-
-            //    pie[i, j] = tribuna.transform.TransformPoint(new Vector3(x, 0f, z * multZ));
-            //    tope[i, j] = tribuna.transform.TransformPoint(new Vector3(x, h, z * multZ));
-
-
-            //    tribuna.CrearCañoEntreDosPuntos(pie[i, j], tope[i, j], diametroTubo, cont.transform);
-
-            //    if (generarPlacas) CrearPlaca(pie[i, j], cont.transform);
-            //}
-
+            
             for (int j = 0; j < nZ; j++)
             {
                 float zDesdeFrente = j * dZ;

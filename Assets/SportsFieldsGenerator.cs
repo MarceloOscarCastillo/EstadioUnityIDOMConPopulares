@@ -39,6 +39,21 @@ public class SportsFieldsGenerator : MonoBehaviour
     public Vector3 offsetArco = Vector3.zero;
     public Vector3 rotacionArco = Vector3.zero;
 
+    [Header("Accesorios")]
+    public bool generarAccesorios = true;
+
+    public GameObject prefabAccesorioCentro;
+    public GameObject prefabAccesorioExtremos;
+
+    public bool accesorioEnExtremoA = true;   // lado X negativo
+    public bool accesorioEnExtremoB = true;   // lado X positivo
+
+    public Vector3 offsetCentro = Vector3.zero;
+    public float offsetExtremos = 0f;         // cuanto se mete hacia adentro
+    public Vector3 rotacionAccesorio = Vector3.zero;
+
+
+
     private const string NOMBRE_CONTENEDOR = "Contenedor_Canchas";
 
     [ContextMenu("Generar Canchas")]
@@ -72,6 +87,8 @@ public class SportsFieldsGenerator : MonoBehaviour
                 case Deporte.Tenis: GenerarTenis(cancha.transform); break;
                 case Deporte.PracticaPenales: GenerarPracticaPenales(cancha.transform); break;
             }
+
+            GenerarAccesorios(cancha.transform, medidas);
         }
     }
 
@@ -379,4 +396,35 @@ public class SportsFieldsGenerator : MonoBehaviour
         if (Application.isPlaying) Destroy(viejo.gameObject);
         else DestroyImmediate(viejo.gameObject);
     }
+
+    void GenerarAccesorios(Transform padre, Vector2 medidas)
+    {
+        if (!generarAccesorios) return;
+
+        float ml = medidas.x / 2f;
+
+        if (prefabAccesorioCentro != null)
+        {
+            GameObject a = Instantiate(prefabAccesorioCentro, padre);
+            a.name = "Accesorio_Centro";
+            a.transform.localPosition = offsetCentro;
+            a.transform.localRotation = Quaternion.Euler(0f, 90f, 0f)
+                                      * Quaternion.Euler(rotacionAccesorio);
+        }
+
+        if (prefabAccesorioExtremos == null) return;
+
+        if (accesorioEnExtremoA) ColocarExtremo(padre, -ml, 1f, "Accesorio_ExtremoA");
+        if (accesorioEnExtremoB) ColocarExtremo(padre, ml, -1f, "Accesorio_ExtremoB");
+    }
+
+    void ColocarExtremo(Transform padre, float x, float haciaAdentro, string nombre)
+    {
+        GameObject a = Instantiate(prefabAccesorioExtremos, padre);
+        a.name = nombre;
+        a.transform.localPosition = new Vector3(x + offsetExtremos * haciaAdentro, 0f, 0f);
+        a.transform.localRotation = Quaternion.Euler(0f, haciaAdentro > 0 ? 0f : 180f, 0f)
+                                  * Quaternion.Euler(rotacionAccesorio);
+    }
+
 }
