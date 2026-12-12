@@ -576,6 +576,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.522
       objectReference: {fileID: 0}
+    - target: {fileID: 8845744218056006794, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
+      propertyPath: anchoArco
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845744218056006794, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
+      propertyPath: alturaArco
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -591,10 +599,40 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 460512261434201233, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
       insertIndex: 7
       addedObject: {fileID: 7853004489013053602}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2587276023813276761, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4665767183838007293}
   m_SourcePrefab: {fileID: 100100000, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
 --- !u!4 &2294210966905281599 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 460512261434201233, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
   m_PrefabInstance: {fileID: 1851751089923066030}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4203375897703091447 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2587276023813276761, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
+  m_PrefabInstance: {fileID: 1851751089923066030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4665767183838007293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4203375897703091447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db45d13d514b57f4ebad64040c794131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GeneradorRedArco
+  ancho: 3
+  perfilLateral:
+  - {x: 0, y: 2}
+  - {x: 0.8, y: 2}
+  - {x: 1, y: 0}
+  tamanoCelda: 0.12
+  segmentosAncho: 24
+  subdivisionesPorTramo: 4
+  panza: 0.15
+  materialRed: {fileID: 2100000, guid: b1ff34e4130b9ec47ab20620576738b3, type: 2}

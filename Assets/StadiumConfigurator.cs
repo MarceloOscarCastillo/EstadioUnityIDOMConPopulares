@@ -271,8 +271,6 @@ public void AplicarConfiguracionEstadio()
             if (sector.GetComponent<ExcluidoDelConfigurador>() != null) continue;
 
 
-            //bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector);
-
             bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector)
     || perfilElegido.sectoresActivos.Exists(s => s != null && s.gameObject == sector.gameObject);
 
@@ -425,6 +423,12 @@ public void AplicarConfiguracionEstadio()
             // Desactivar/destruir los que estaban y ya no estan
             foreach (MonoBehaviour sectorEnPerfilAnterior in perfilAnterior.sectoresActivos)
             {
+                if (sectorEnPerfilAnterior == null)
+                {
+                    Debug.LogWarning("[Configurador] Entrada nula en sectoresActivos de la variante anterior");
+                    continue;
+                }
+
                 if (!perfilNuevo.sectoresActivos.Contains(sectorEnPerfilAnterior))
                 {
                     // Destruir contenedor
@@ -465,6 +469,12 @@ public void AplicarConfiguracionEstadio()
             // Generar los sectores específicos de esta variante
             foreach (MonoBehaviour sectorEnPerfilNuevo in perfilNuevo.sectoresActivos)
             {
+                if (sectorEnPerfilNuevo == null)
+                {
+                    Debug.LogWarning("[Configurador] Entrada nula en sectoresActivos de la variante nueva");
+                    continue;
+                }
+
                 if (perfilAnterior.sectoresActivos.Contains(sectorEnPerfilNuevo))
                 {
                     bool tieneOverrideAnterior = TieneOverrideEnVariante(sectorEnPerfilNuevo, varianteAnterior);

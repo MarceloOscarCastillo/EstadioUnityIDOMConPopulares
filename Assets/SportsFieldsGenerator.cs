@@ -406,10 +406,14 @@ public class SportsFieldsGenerator : MonoBehaviour
         if (prefabAccesorioCentro != null)
         {
             GameObject a = Instantiate(prefabAccesorioCentro, padre);
+           
             a.name = "Accesorio_Centro";
             a.transform.localPosition = offsetCentro;
             a.transform.localRotation = Quaternion.Euler(0f, 90f, 0f)
                                       * Quaternion.Euler(rotacionAccesorio);
+            GeneradorRedArco red = a.GetComponentInChildren<GeneradorRedArco>();
+            if (red != null) red.GenerarRed();
+
         }
 
         if (prefabAccesorioExtremos == null) return;
@@ -421,10 +425,14 @@ public class SportsFieldsGenerator : MonoBehaviour
     void ColocarExtremo(Transform padre, float x, float haciaAdentro, string nombre)
     {
         GameObject a = Instantiate(prefabAccesorioExtremos, padre);
+        
         a.name = nombre;
         a.transform.localPosition = new Vector3(x + offsetExtremos * haciaAdentro, 0f, 0f);
         a.transform.localRotation = Quaternion.Euler(0f, haciaAdentro > 0 ? 0f : 180f, 0f)
                                   * Quaternion.Euler(rotacionAccesorio);
+
+        GeneradorRedArco red = a.GetComponentInChildren<GeneradorRedArco>();
+        if (red != null) red.GenerarRed();
     }
 
 }
