@@ -5,6 +5,8 @@ public class GeneradorRedArco : MonoBehaviour
 {
     [Header("Geometria")]
     public float ancho = 7.32f;
+    public Vector3 offsetRed;
+
 
     [Tooltip("Perfil lateral en (z, y), desde el travesano hasta el pie trasero. z crece hacia atras.")]
     public List<Vector2> perfilLateral = new List<Vector2>
@@ -20,11 +22,11 @@ public class GeneradorRedArco : MonoBehaviour
     public float tamanoCelda = 0.12f;
     public int segmentosAncho = 24;
     public int subdivisionesPorTramo = 4;
+    public Material materialRed;
+
 
     [Header("Panza")]
     public float panza = 0.25f;
-
-    public Material materialRed;
 
     [ContextMenu("Generar Red")]
     public void GenerarRed()
@@ -42,6 +44,7 @@ public class GeneradorRedArco : MonoBehaviour
 
         GameObject raiz = new GameObject("Red_Arco");
         raiz.transform.SetParent(transform, false);
+        raiz.transform.localPosition = offsetRed;
 
         CrearPanoTrasero(raiz.transform, perfil, largoAcum);
         CrearLateral(raiz.transform, perfil, -ancho / 2f, "Red_Lateral_Izq");
