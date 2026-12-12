@@ -2764,6 +2764,7 @@ GameObject:
   - component: {fileID: 42019848}
   - component: {fileID: 42019849}
   - component: {fileID: 42019850}
+  - component: {fileID: 42019851}
   m_Layer: 0
   m_Name: TribunaTubularLateral
   m_TagString: Untagged
@@ -2813,7 +2814,7 @@ MonoBehaviour:
   offsetZButaca: -0.35
   elevacionCanio: 0
   numFilas: 18
-  asientosEntrePasillos: 12
+  asientosEntrePasillos: 17
   anchoPasilloEscalera: 2
   invertir: 1
   prefabPeldano: {fileID: 0}
@@ -2826,7 +2827,7 @@ MonoBehaviour:
   generarPasilloHorizontal: 0
   alturaPasilloHorizontal: 4
   materialPasilloHorizontal: {fileID: 0}
-  usarFilasAlternadas: 1
+  usarFilasAlternadas: 0
   offsetFilaConAsiento: 1
   posicionesPasillosSueltos: []
   anchoPasilloSuelto: 1.2
@@ -2837,15 +2838,15 @@ MonoBehaviour:
   filasQueOcupaPalco: 6
   profundidadTotalVIP: 9.1
   BlackVIPMaterial: {fileID: 0}
-  generarVomitos: 0
-  filaInicioBoca: 5
-  altoBoca: 4
+  generarVomitos: 1
+  filaInicioBoca: 0
+  altoBoca: 9
   tieneSegundaFilaVomitos: 0
   filaInicioBoca2: 25
-  MaterialMuroVomito: {fileID: 0}
-  filasLibresDelanteVomito: 1
-  filasLibresDetrasVomito: 1
-  metrosLibresCostadosVomito: 1
+  MaterialMuroVomito: {fileID: 2100000, guid: b082ef1fb049f5745acaa955c66cfb37, type: 2}
+  filasLibresDelanteVomito: 0
+  filasLibresDetrasVomito: 0
+  metrosLibresCostadosVomito: 0
   generarMuroSuperior: 1
   alturaMuroSuperior: 2
   generarPasilloSuperior: 0
@@ -2937,6 +2938,7 @@ MonoBehaviour:
   rolEnElTecho: 0
   idTribunaParaTecho: sinNombre
   publicarCoronamientoTecho: 1
+  metrosLinealesCalculados: 0
 --- !u!114 &42019850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2960,6 +2962,21 @@ MonoBehaviour:
   ladoPlaca: 0.25
   espesorPlaca: 0.02
   materialTubo: {fileID: 2100000, guid: 58fffccf93008374d9cc02836156c056, type: 2}
+--- !u!114 &42019851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42019847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f809210a0459df4480e958fd779347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdentidadSector
+  sector: Tribunas o plateas tubulares
+  subsector: Tribuna Tubular Lateral
+  orden: 2
 --- !u!1 &42357729
 GameObject:
   m_ObjectHideFlags: 0
@@ -30215,7 +30232,7 @@ MonoBehaviour:
   accesorioEnExtremoA: 1
   accesorioEnExtremoB: 1
   offsetCentro: {x: 0, y: 0, z: 0}
-  offsetExtremos: 0
+  offsetExtremos: 1.2
   rotacionAccesorio: {x: 0, y: 0, z: 0}
 --- !u!1 &498078098
 GameObject:
@@ -33483,6 +33500,8 @@ GameObject:
   - component: {fileID: 552683636}
   - component: {fileID: 552683635}
   - component: {fileID: 552683638}
+  - component: {fileID: 552683639}
+  - component: {fileID: 552683640}
   m_Layer: 0
   m_Name: PisoRecitales
   m_TagString: Untagged
@@ -33595,6 +33614,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 219653213ba5afc4ca5768e95f0b23b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoDeVariante
+--- !u!114 &552683639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552683633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f809210a0459df4480e958fd779347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdentidadSector
+  sector: Campo
+  subsector: PIso para recitales
+  orden: 1
+--- !u!114 &552683640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552683633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18cbb7dc95d9b864ca79842bd5d1cec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PisoDeEventoController
+  sumaCapacidad: 1
+  espectadoresPorM2: 3
+  superficie: {fileID: 552683637}
+  metrosCuadradosDescontados: 0
+  areaCalculada: 0
+  capacidadCalculada: 0
 --- !u!1 &554439229
 GameObject:
   m_ObjectHideFlags: 0
@@ -64146,7 +64198,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &941235794
 Transform:
   m_ObjectHideFlags: 0
@@ -68360,6 +68412,7 @@ GameObject:
   - component: {fileID: 1016411336}
   - component: {fileID: 1016411338}
   - component: {fileID: 1016411337}
+  - component: {fileID: 1016411339}
   m_Layer: 0
   m_Name: PlateaTubularLateral
   m_TagString: Untagged
@@ -68432,7 +68485,7 @@ MonoBehaviour:
   offsetZButaca: -0.35
   elevacionCanio: 0
   numFilas: 18
-  asientosEntrePasillos: 12
+  asientosEntrePasillos: 17
   anchoPasilloEscalera: 2
   invertir: 1
   prefabPeldano: {fileID: 0}
@@ -68456,12 +68509,12 @@ MonoBehaviour:
   filasQueOcupaPalco: 6
   profundidadTotalVIP: 9.1
   BlackVIPMaterial: {fileID: 0}
-  generarVomitos: 0
-  filaInicioBoca: 5
-  altoBoca: 4
+  generarVomitos: 1
+  filaInicioBoca: 0
+  altoBoca: 9
   tieneSegundaFilaVomitos: 0
   filaInicioBoca2: 25
-  MaterialMuroVomito: {fileID: 0}
+  MaterialMuroVomito: {fileID: 2100000, guid: b082ef1fb049f5745acaa955c66cfb37, type: 2}
   filasLibresDelanteVomito: 1
   filasLibresDetrasVomito: 1
   metrosLibresCostadosVomito: 1
@@ -68556,6 +68609,22 @@ MonoBehaviour:
   rolEnElTecho: 0
   idTribunaParaTecho: sinNombre
   publicarCoronamientoTecho: 1
+  metrosLinealesCalculados: 0
+--- !u!114 &1016411339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016411335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f809210a0459df4480e958fd779347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdentidadSector
+  sector: Tribunas o plateas tubulares
+  subsector: Platea tubular lateral
+  orden: 3
 --- !u!1 &1017394578
 GameObject:
   m_ObjectHideFlags: 0
@@ -93550,6 +93619,7 @@ MonoBehaviour:
   totalParaavalanchas: 0
   descuentoParaavalanchas: 0
   pisoOperativo: {fileID: 0}
+  pisoDeEvento: {fileID: 552683640}
   capacidadPisoEventos: 0
   areaPisoEventos: 0
   capacidadTotal: 68142
@@ -135315,7 +135385,7 @@ MonoBehaviour:
   accesorioEnExtremoA: 1
   accesorioEnExtremoB: 1
   offsetCentro: {x: 0, y: 0, z: 0}
-  offsetExtremos: 0
+  offsetExtremos: 1.2
   rotacionAccesorio: {x: 0, y: 0, z: 0}
 --- !u!1 &2013848519
 GameObject:

@@ -38,6 +38,7 @@ public class TubularSupportGenerator : MonoBehaviour
 
         GameObject cont = new GameObject("Contenedor_Soporte_Tubular");
         cont.tag = "SectorEstadio";
+        cont.AddComponent<NoContarCapacidad>();
         cont.transform.SetParent(transform, false);
 
         float largo = tribuna.largoMaximoTribuna;

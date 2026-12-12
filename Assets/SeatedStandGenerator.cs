@@ -280,6 +280,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     private float _xCentroColIzq;
     private float _xCentroColDer;
 
+
+    public float metrosLinealesCalculados;
+
     public GeometriaSoporte GeometriaDelSoporte
     {
         get
@@ -324,6 +327,8 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
     public void GenerarSector()
     {
+        metrosLinealesCalculados = 0;
+
         Transform contenedorViejo = transform.Find("Contenedor_Platea_Recta");
         if (contenedorViejo != null) DestroyImmediate(contenedorViejo.gameObject);
 
@@ -497,6 +502,14 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
                                          && FilaLlevaAsiento(f);
 
                         if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
+
+                        //if (!ponerButacas && !esCaminable && !esPasilloVertical && !enPasilloHorizontal)
+                        //    metrosLinealesCalculados += anchoDeUnaPieza;
+
+                        if (FilaLlevaAsiento(f) && !esCaminable && !esPasilloVertical && !enPasilloHorizontal && !esSinAsientos)
+                            metrosLinealesCalculados += anchoDeUnaPieza;
+
+
                     }
                 }
 

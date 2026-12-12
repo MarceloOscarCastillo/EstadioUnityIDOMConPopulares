@@ -268,6 +268,9 @@ public void AplicarConfiguracionEstadio()
 
             if (compartidos != null && compartidos.componentesCompartidos.Contains(sector)) continue;
 
+            if (sector.GetComponent<ExcluidoDelConfigurador>() != null) continue;
+
+
             //bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector);
 
             bool debeActivarse = perfilElegido.sectoresActivos.Contains(sector)

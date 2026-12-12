@@ -32,9 +32,10 @@ public class ContadorDeCapacidad : MonoBehaviour
 
 
     public PisoOperativoController pisoOperativo;
-
+    public PisoDeEventoController pisoDeEvento;
     [HideInInspector] public int capacidadPisoEventos = 0;
     [HideInInspector] public float areaPisoEventos = 0f;
+    [HideInInspector] public float densidadPisoEventos = 0f;
 
     [HideInInspector] public int capacidadTotal;
     [HideInInspector] public int capacidadPopulares;
@@ -57,8 +58,12 @@ public class ContadorDeCapacidad : MonoBehaviour
     [ContextMenu("Calcular Capacidad Total")]
     public void CalcularCapacidad()
     {
-
+        capacidadPisoEventos = 0;
+        areaPisoEventos = 0f;
         totalParaavalanchas = 0;
+        densidadPisoEventos = 0f;
+
+        HashSet<MonoBehaviour> generadoresYaContados = new HashSet<MonoBehaviour>();
 
         // 1. Buscamos todos los contenedores generados por tus scripts
         GameObject[] contenedores = GameObject.FindGameObjectsWithTag(tagContenedores);
@@ -76,6 +81,8 @@ public class ContadorDeCapacidad : MonoBehaviour
 
         foreach (GameObject contenedor in contenedores)
         {
+            if (contenedor.GetComponent<NoContarCapacidad>() != null) continue;
+
             int aporteContenedor = 0;
 
             int asientosEncontrados = ContarHijosPorNombre(contenedor, "Asiento");
@@ -85,6 +92,7 @@ public class ContadorDeCapacidad : MonoBehaviour
                 aforoAsientos += asientosEncontrados;
                 aporteContenedor += asientosEncontrados;
             }
+            
             else
             {
                 float metrosDeEsteContenedor = 0f;
@@ -93,12 +101,20 @@ public class ContadorDeCapacidad : MonoBehaviour
                     contenedor.transform.parent?.GetComponent<UpperCurveStandWithWalkpathScript>();
 
                 if (generador != null)
-                {                    
-                    metrosDeEsteContenedor = generador.metrosLinealesCalculados;
+                {
+                    metrosDeEsteContenedor = generadoresYaContados.Add(generador)
+                        ? generador.metrosLinealesCalculados : 0f;
                 }
                 else
                 {
-                    metrosDeEsteContenedor = CalcularMetrosLineales(contenedor);
+                    SeatedStandGenerator plateaRecta =
+                        contenedor.transform.parent?.GetComponent<SeatedStandGenerator>();
+
+                    if (plateaRecta != null)
+                        metrosDeEsteContenedor = generadoresYaContados.Add(plateaRecta)
+                            ? plateaRecta.metrosLinealesCalculados : 0f;
+                    else
+                        metrosDeEsteContenedor = CalcularMetrosLineales(contenedor);
                 }
 
                 if (metrosDeEsteContenedor > 0)
@@ -109,6 +125,8 @@ public class ContadorDeCapacidad : MonoBehaviour
                     aporteContenedor += personas;
                 }
             }
+
+
 
             int palcosAqui = ContarHijosPorNombre(contenedor, "Palco");
             totalPalcos += palcosAqui;
@@ -143,8 +161,19 @@ public class ContadorDeCapacidad : MonoBehaviour
         {
             pisoOperativo.CalcularCapacidadPiso();
             capacidadPisoEventos = pisoOperativo.SumaCapacidad ? pisoOperativo.capacidadPisoOperativo : 0;
+            areaPisoEventos = pisoOperativo.areaPisoOperativo;
+            densidadPisoEventos = pisoOperativo.espectadoresPorM2;
         }
 
+        else if (pisoDeEvento != null
+      && pisoDeEvento.gameObject.activeInHierarchy
+      && pisoDeEvento.sumaCapacidad)
+        {
+            pisoDeEvento.CalcularCapacidad();
+            capacidadPisoEventos = pisoDeEvento.capacidadCalculada;
+            areaPisoEventos = pisoDeEvento.areaCalculada;
+            densidadPisoEventos = pisoDeEvento.espectadoresPorM2;
+        }
 
         foreach (GameObject contenedor in contenedores)
         {
@@ -221,44 +250,15 @@ public class ContadorDeCapacidad : MonoBehaviour
         UnityEngine.Debug.Log($"<b>Sectores Plateas:</b> {aforoAsientos} asientos físicos");
         UnityEngine.Debug.Log($"<b>Palcos:</b> {palcos} unidades (Est. {aforoPalcos} personas)");
 
-        if (pisoOperativo != null && pisoOperativo.SumaCapacidad)
-            UnityEngine.Debug.Log($"<b>Piso operativo:</b> {pisoOperativo.capacidadPisoOperativo} personas ({pisoOperativo.areaPisoOperativo:F1} m² a {pisoOperativo.espectadoresPorM2} pers/m²)");
+       
+        if (capacidadPisoEventos > 0)
+            UnityEngine.Debug.Log($"<b>Piso de evento:</b> {capacidadPisoEventos} personas ({areaPisoEventos:F1} m²) a {densidadPisoEventos} pers/m²");
+
 
         UnityEngine.Debug.Log($"<color=yellow><b>CAPACIDAD TOTAL FINAL: {granTotal} espectadores</b></color>");
         UnityEngine.Debug.Log($"-------------------------------------------");
     }
-
-
-    float CalcularAreaHorizontal(GameObject obj)
-    {
-        if (obj == null) return 0f;
-
-        float area = 0f;
-
-        foreach (MeshFilter mf in obj.GetComponentsInChildren<MeshFilter>())
-        {
-            Mesh mesh = mf.sharedMesh;
-            if (mesh == null) continue;
-
-            Vector3[] v = mesh.vertices;
-            int[] tris = mesh.triangles;
-
-            for (int i = 0; i < tris.Length; i += 3)
-            {
-                Vector3 a = mf.transform.TransformPoint(v[tris[i]]);
-                Vector3 b = mf.transform.TransformPoint(v[tris[i + 1]]);
-                Vector3 c = mf.transform.TransformPoint(v[tris[i + 2]]);
-
-                // Proyeccion horizontal: ignoramos Y
-                float ax = b.x - a.x, az = b.z - a.z;
-                float bx = c.x - a.x, bz = c.z - a.z;
-
-                area += Mathf.Abs(ax * bz - az * bx) / 2f;
-            }
-        }
-
-        return area;
-    }
+    
 
     public string ArmarTextoDetalle()
     {
@@ -288,10 +288,17 @@ public class ContadorDeCapacidad : MonoBehaviour
             sb.AppendLine();
         }
 
-        if (pisoOperativo != null && pisoOperativo.SumaCapacidad)
+        //if (pisoOperativo != null && pisoOperativo.SumaCapacidad)
+        //{
+        //    sb.AppendLine($"<b>Piso operativo: {pisoOperativo.capacidadPisoOperativo:N0} espectadores</b>");
+        //    sb.AppendLine($"    {pisoOperativo.areaPisoOperativo:F0} m² a {pisoOperativo.espectadoresPorM2} personas por m²");
+        //    sb.AppendLine();
+        //}
+
+        if (capacidadPisoEventos > 0)
         {
-            sb.AppendLine($"<b>Piso operativo: {pisoOperativo.capacidadPisoOperativo:N0} espectadores</b>");
-            sb.AppendLine($"    {pisoOperativo.areaPisoOperativo:F0} m² a {pisoOperativo.espectadoresPorM2} personas por m²");
+            sb.AppendLine($"<b>Piso de evento: {capacidadPisoEventos:N0} espectadores</b>");
+            sb.AppendLine($"    {areaPisoEventos:F0} m² a {densidadPisoEventos} personas por m²");
             sb.AppendLine();
         }
 
