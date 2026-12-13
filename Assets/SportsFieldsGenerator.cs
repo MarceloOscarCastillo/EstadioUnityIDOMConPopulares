@@ -33,12 +33,7 @@ public class SportsFieldsGenerator : MonoBehaviour
     [Tooltip("Metros que la superficie sobresale del perimetro de la cancha")]
     public float margenSuperficie = 1f;
     public float alturaSuperficie = 0.005f;
-
-    [Header("Arco")]
-    public GameObject prefabArco;
-    public Vector3 offsetArco = Vector3.zero;
-    public Vector3 rotacionArco = Vector3.zero;
-
+    
     [Header("Accesorios")]
     public bool generarAccesorios = true;
 
@@ -50,6 +45,7 @@ public class SportsFieldsGenerator : MonoBehaviour
 
     public Vector3 offsetCentro = Vector3.zero;
     public float offsetExtremos = 0f;         // cuanto se mete hacia adentro
+    public float offsetLateralExtremos = 0f;
     public Vector3 rotacionAccesorio = Vector3.zero;
 
 
@@ -374,15 +370,7 @@ public class SportsFieldsGenerator : MonoBehaviour
         LineaRecta(padre, "Linea_25m",
             new Vector3(xFondo + 25f, 0f, 0f),
             new Vector2(anchoLinea, ancho));
-
-        // Arco
-        if (prefabArco != null)
-        {
-            GameObject arco = Instantiate(prefabArco, padre);
-            arco.name = "Arco";
-            arco.transform.localPosition = new Vector3(xFondo, 0f, 0f) + offsetArco;
-            arco.transform.localRotation = Quaternion.Euler(rotacionArco);
-        }
+        
     }
 
 
@@ -427,7 +415,12 @@ public class SportsFieldsGenerator : MonoBehaviour
         GameObject a = Instantiate(prefabAccesorioExtremos, padre);
         
         a.name = nombre;
-        a.transform.localPosition = new Vector3(x + offsetExtremos * haciaAdentro, 0f, 0f);
+        //a.transform.localPosition = new Vector3(x + offsetExtremos * haciaAdentro, 0f, 0f);
+
+        a.transform.localPosition = new Vector3(x + offsetExtremos * haciaAdentro,
+                                        0f,
+                                        offsetLateralExtremos * haciaAdentro);
+
         a.transform.localRotation = Quaternion.Euler(0f, haciaAdentro > 0 ? 0f : 180f, 0f)
                                   * Quaternion.Euler(rotacionAccesorio);
 
