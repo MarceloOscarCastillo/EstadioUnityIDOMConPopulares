@@ -503,9 +503,7 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                         if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
 
-                        //if (!ponerButacas && !esCaminable && !esPasilloVertical && !enPasilloHorizontal)
-                        //    metrosLinealesCalculados += anchoDeUnaPieza;
-
+                        
                         if (FilaLlevaAsiento(f) && !esCaminable && !esPasilloVertical && !enPasilloHorizontal && !esSinAsientos)
                             metrosLinealesCalculados += anchoDeUnaPieza;
 
