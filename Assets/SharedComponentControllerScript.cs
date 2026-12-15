@@ -15,6 +15,7 @@ public class SharedComponentsController : MonoBehaviour
     [ContextMenu("Generar Componentes")]
     public void GenerarComponentesCompartidos()
     {
+        Debug.Log($"[Compartidos] {name}: generando {componentesCompartidos.Count} componentes");
         Debug.Log($"GenerarComponentes llamado, cantidad: {componentesCompartidos?.Count}");
         foreach (MonoBehaviour componente in componentesCompartidos)
         {

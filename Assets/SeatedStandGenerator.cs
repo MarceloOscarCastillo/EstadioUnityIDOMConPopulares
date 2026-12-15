@@ -42,6 +42,15 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     public float anchoPasilloEscalera = 2.0f;
     public bool invertir = true;
 
+    [Header("Elevacion sobre el piso")]
+    public bool elevadaSobreElPiso = false;
+    public Transform sueloDeReferencia;
+    [Tooltip("Metros de elevacion. Solo se usa si no hay suelo de referencia")]
+    public float alturaElevacionManual = 1.5f;
+    public float grosorParedElevacion = 0.3f;
+    public Material materialParedElevacion;
+
+
     [Header("Escaleras de circulacion")]
     public GameObject prefabPeldano;          // un cubo 1x1x1
     public float alturaMaximaPeldano = 0.20f;
@@ -116,7 +125,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
     [Header("Muros Platea")]
     public bool generarMuroFrontal = true;
     public bool generarMurosLateralesPlatea = true;
-    public float alturaMuroPlatea = 1.0f;
+    public float alturaMuroLateralIzq = 1.1f;
+    public float alturaMuroLateralDer = 1.1f;
+    public float alturaMuroInternoPlatea = 1.1f;
     public float profundidadPisoFrontal = 0.5f;
     public Material materialPisoFrontal;
     public Material MaterialMuroPlatea;
@@ -503,7 +514,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
                         if (ponerButacas) PonerAsientos(bloque.transform, matBloque);
 
-                        
+                        //if (!ponerButacas && !esCaminable && !esPasilloVertical && !enPasilloHorizontal)
+                        //    metrosLinealesCalculados += anchoDeUnaPieza;
+
                         if (FilaLlevaAsiento(f) && !esCaminable && !esPasilloVertical && !enPasilloHorizontal && !esSinAsientos)
                             metrosLinealesCalculados += anchoDeUnaPieza;
 
@@ -558,6 +571,8 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         if (generarMuroSuperior) CrearMuroCierreSuperior(multZ, contenedor.transform, alturaAcumuladaFinal);
 
         if (generarMuroFrontal) GenerarMuroFrontal(multZ, contenedor.transform);
+
+        GenerarParedElevacion(contenedor.transform, multZ);
 
         if (generarMurosLateralesPlatea) GenerarMurosLateralesPlatea(multZ, contenedor.transform);
 
@@ -1070,10 +1085,10 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
             Vector3[] v = new Vector3[6];
             v[0] = new Vector3(x - g, yBajo, zPisoBajo);           // abajo frente
             v[1] = new Vector3(x - g, yAlto, zPisoAlto);           // arriba frente
-            v[2] = new Vector3(x - g, yBajo + alturaMuroPlatea, zPisoBajo); // arriba del muro frente
+            v[2] = new Vector3(x - g, yBajo + alturaMuroFrontal, zPisoBajo); // arriba del muro frente
             v[3] = new Vector3(x + g, yBajo, zPisoBajo);           // abajo atras
             v[4] = new Vector3(x + g, yAlto, zPisoAlto);           // arriba atras
-            v[5] = new Vector3(x + g, yBajo + alturaMuroPlatea, zPisoBajo); // arriba del muro atras
+            v[5] = new Vector3(x + g, yBajo + alturaMuroFrontal, zPisoBajo); // arriba del muro atras
 
             mesh.vertices = v;
 
@@ -1155,11 +1170,12 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         float margenLateralPalco = (largoMaximoTribuna - largoPalcoVIP) / 2f - anchoDeUnaPieza / 2f;
 
         // Muros laterales extremos
-       
-        float medioBloquePlatea = anchoDeUnaPieza / 2f;
-        
-        CrearMuroLateralPlatea(padre, _bordeIzqReal, _xCentroColIzq, mZ, false);
-        CrearMuroLateralPlatea(padre, _bordeDerReal, _xCentroColDer, mZ, true);
+
+        if (alturaMuroLateralIzq > 0.01f)
+            CrearMuroLateralPlatea(padre, _bordeIzqReal, _xCentroColIzq, mZ, false, alturaMuroLateralIzq);
+
+        if (alturaMuroLateralDer > 0.01f)
+            CrearMuroLateralPlatea(padre, _bordeDerReal, _xCentroColDer, mZ, true, alturaMuroLateralDer);
 
         // Muros laterales internos (solo si hay palcos VIP)
         if (tienePalcoVIP)
@@ -1169,9 +1185,9 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         }
     }
 
-    //void CrearMuroLateralPlatea(Transform padre, float x, float mZ, bool esIzquierdo)
+    
 
-    void CrearMuroLateralPlatea(Transform padre, float x, float xRefFilas, float mZ, bool esIzquierdo)
+    void CrearMuroLateralPlatea(Transform padre, float x, float xRefFilas, float mZ, bool esIzquierdo, float altura)
 
     {
         //int filasAqui = FilasEnX(x);
@@ -1210,13 +1226,13 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         Mesh mesh = new Mesh();
         Vector3[] v = new Vector3[8];
         v[0] = new Vector3(x - g, 0f, zInicio);
-        v[1] = new Vector3(x - g, alturaMuroPlatea, zInicio);
+        v[1] = new Vector3(x - g, altura, zInicio);
         v[2] = new Vector3(x - g, yFinalCorregida, zFin);
-        v[3] = new Vector3(x - g, yFinalCorregida + alturaMuroPlatea, zFin);
+        v[3] = new Vector3(x - g, yFinalCorregida + altura, zFin);
         v[4] = new Vector3(x + g, 0f, zInicio);
-        v[5] = new Vector3(x + g, alturaMuroPlatea, zInicio);
+        v[5] = new Vector3(x + g, altura, zInicio);
         v[6] = new Vector3(x + g, yFinalCorregida, zFin);
-        v[7] = new Vector3(x + g, yFinalCorregida + alturaMuroPlatea, zFin);
+        v[7] = new Vector3(x + g, yFinalCorregida + altura, zFin);
 
         mesh.vertices = v;
 
@@ -1262,13 +1278,13 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         Mesh mesh = new Mesh();
         Vector3[] v = new Vector3[8];
         v[0] = new Vector3(x - g, 0f, zInicio);
-        v[1] = new Vector3(x - g, alturaMuroPlatea, zInicio);
+        v[1] = new Vector3(x - g, alturaMuroInternoPlatea, zInicio);
         v[2] = new Vector3(x - g, yFinal, zFin);
-        v[3] = new Vector3(x - g, yFinal + alturaMuroPlatea, zFin);
+        v[3] = new Vector3(x - g, yFinal + alturaMuroInternoPlatea, zFin);
         v[4] = new Vector3(x + g, 0f, zInicio);
-        v[5] = new Vector3(x + g, alturaMuroPlatea, zInicio);
+        v[5] = new Vector3(x + g, alturaMuroInternoPlatea, zInicio);
         v[6] = new Vector3(x + g, yFinal, zFin);
-        v[7] = new Vector3(x + g, yFinal + alturaMuroPlatea, zFin);
+        v[7] = new Vector3(x + g, yFinal + alturaMuroInternoPlatea, zFin);
 
         mesh.vertices = v;
 
@@ -1787,13 +1803,13 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
         Mesh meshMuro = new Mesh();
         Vector3[] v = new Vector3[8];
         v[0] = new Vector3(x - g, yInicio, zMuroInicio - g);
-        v[1] = new Vector3(x - g, yInicio + alturaMuroPlatea, zMuroInicio - g);
+        v[1] = new Vector3(x - g, yInicio + alturaMuroFrontal, zMuroInicio - g);
         v[2] = new Vector3(x - g, yFin, zMuroFin - g);
-        v[3] = new Vector3(x - g, yFin + alturaMuroPlatea, zMuroFin - g);
+        v[3] = new Vector3(x - g, yFin + alturaMuroFrontal, zMuroFin - g);
         v[4] = new Vector3(x + g, yInicio, zMuroInicio + g);
-        v[5] = new Vector3(x + g, yInicio + alturaMuroPlatea, zMuroInicio + g);
+        v[5] = new Vector3(x + g, yInicio + alturaMuroFrontal, zMuroInicio + g);
         v[6] = new Vector3(x + g, yFin, zMuroFin + g);
-        v[7] = new Vector3(x + g, yFin + alturaMuroPlatea, zMuroFin + g);
+        v[7] = new Vector3(x + g, yFin + alturaMuroFrontal, zMuroFin + g);
 
         meshMuro.vertices = v;
         meshMuro.triangles = new int[] {
@@ -2616,6 +2632,47 @@ public class SeatedStandGenerator : MonoBehaviour, IProveedorAnclajesTecho
 
             AplicarMaterialATodo(p, mat);
         }
+    }
+
+    public float AlturaElevacion
+    {
+        get
+        {
+            if (!elevadaSobreElPiso) return 0f;
+
+            if (sueloDeReferencia != null)
+                return Mathf.Max(0f, transform.position.y - sueloDeReferencia.position.y);
+
+            return Mathf.Max(0f, alturaElevacionManual);
+        }
+    }
+
+    void GenerarParedElevacion(Transform padre, float mZ)
+    {
+        float h = AlturaElevacion;
+        if (h <= 0.001f) return;
+
+        float signo = (mZ >= 0) ? -1f : 1f;
+        float zCentro = zMuroFrontalCalculado - (grosorParedElevacion / 2f) * signo;
+
+        GameObject pared = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        pared.name = "Pared_Elevacion";
+        pared.transform.SetParent(padre, false);
+
+        pared.transform.localPosition = new Vector3(
+            (_bordeIzqReal + _bordeDerReal) / 2f,
+            -h / 2f,
+            zCentro);
+
+        pared.transform.localScale = new Vector3(
+            _bordeDerReal - _bordeIzqReal,
+            h,
+            grosorParedElevacion);
+
+        if (materialParedElevacion != null)
+            pared.GetComponent<Renderer>().sharedMaterial = materialParedElevacion;
+
+        DestroyImmediate(pared.GetComponent<BoxCollider>());
     }
 
 

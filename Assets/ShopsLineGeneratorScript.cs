@@ -187,4 +187,5 @@ public class ShopsLineGenerator : MonoBehaviour
         if (Application.isPlaying) Destroy(viejo.gameObject);
         else DestroyImmediate(viejo.gameObject);
     }
+   
 }

@@ -62,6 +62,7 @@ public class TubularSupportGenerator : MonoBehaviour
         Vector3[,] pie = new Vector3[nX, nZ];
 
         float multZ = tribuna.invertir ? -1f : 1f;
+        float yPie = -tribuna.AlturaElevacion;
 
         for (int i = 0; i < nX; i++)
             
@@ -78,7 +79,7 @@ public class TubularSupportGenerator : MonoBehaviour
 
                 float h = tribuna.AlturaTopeEnFila(fila);
 
-                pie[i, j] = tribuna.transform.TransformPoint(new Vector3(x, 0f, z * multZ));
+                pie[i, j] = tribuna.transform.TransformPoint(new Vector3(x, yPie, z * multZ));
                 tope[i, j] = tribuna.transform.TransformPoint(new Vector3(x, h, z * multZ));
 
                 tribuna.CrearCañoEntreDosPuntos(pie[i, j], tope[i, j], diametroTubo, cont.transform);

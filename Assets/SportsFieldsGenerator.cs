@@ -9,7 +9,8 @@ public class SportsFieldsGenerator : MonoBehaviour
         Voley,
         Basket,
         Tenis,
-        PracticaPenales
+        PracticaPenales,
+        Paddle
     }
 
     [Header("Configuracion de la tira")]
@@ -36,6 +37,20 @@ public class SportsFieldsGenerator : MonoBehaviour
     
     [Header("Accesorios")]
     public bool generarAccesorios = true;
+
+    [Header("Paddle")]
+    public Material materialVidrio;
+    public Material materialAlambrado;
+    public float alturaCerramiento = 4f;
+    public float extraVidrioLateral = 2f;
+    public float anchoPuerta = 1.05f;
+    public float alturaPuerta = 2f;
+    public Material materialPerfilPuerta;
+    public float grosorPerfilPuerta = 0.06f;
+    public bool puertasEnLadoPositivo = true;
+    public float metrosPorCeldaAlambrado = 0.05f;
+    public bool alambradoEnDiagonal = true;
+
 
     public GameObject prefabAccesorioCentro;
     public GameObject prefabAccesorioExtremos;
@@ -82,6 +97,8 @@ public class SportsFieldsGenerator : MonoBehaviour
                 case Deporte.Basket: GenerarBasket(cancha.transform); break;
                 case Deporte.Tenis: GenerarTenis(cancha.transform); break;
                 case Deporte.PracticaPenales: GenerarPracticaPenales(cancha.transform); break;
+                case Deporte.Paddle: GenerarPaddle(cancha.transform); break;
+
             }
 
             GenerarAccesorios(cancha.transform, medidas);
@@ -97,6 +114,7 @@ public class SportsFieldsGenerator : MonoBehaviour
             case Deporte.Basket: return new Vector2(28f, 15f);
             case Deporte.Tenis: return new Vector2(23.77f, 10.97f);
             case Deporte.PracticaPenales: return new Vector2(30f, 20f);
+            case Deporte.Paddle: return new Vector2(20f, 10f);
         }
         return new Vector2(20f, 10f);
     }
@@ -428,4 +446,156 @@ public class SportsFieldsGenerator : MonoBehaviour
         if (red != null) red.GenerarRed();
     }
 
+    void GenerarPaddle(Transform padre)
+    {
+        float largo = 20f, ancho = 10f;
+        float distServicio = 6.95f;
+
+        GenerarSuperficie(padre, largo, ancho);
+        Perimetro(padre, largo, ancho);
+
+        LineaRecta(padre, "Linea_Red", Vector3.zero, new Vector2(anchoLinea, ancho));
+
+        foreach (int s in new[] { -1, 1 })
+            LineaRecta(padre, "Linea_Servicio", new Vector3(s * distServicio, 0f, 0f),
+                       new Vector2(anchoLinea, ancho));
+
+        LineaRecta(padre, "Centro_Servicio", Vector3.zero,
+                   new Vector2(distServicio * 2f, anchoLinea));
+        
+        GenerarCerramientoPaddle(padre, largo, ancho, distServicio);
+    }
+
+    void GenerarCerramientoPaddle(Transform padre, float largo, float ancho, float distServicio)
+    {
+        float ml = largo / 2f, ma = ancho / 2f;
+        float h = alturaCerramiento;
+
+        float xVidrio = -ml + (ml - distServicio) + extraVidrioLateral;
+
+        // Fondos: vidrio de punta a punta
+        foreach (int s in new[] { -1, 1 })
+            Pano(padre, "Vidrio_Fondo",
+                 new Vector3(s * ml, 0f, -ma), new Vector3(s * ml, 0f, ma),
+                 0f, h, materialVidrio, false);
+
+        foreach (int s in new[] { -1, 1 })
+        {
+            float z = s * ma;
+            bool conPuerta = (s > 0) == puertasEnLadoPositivo;
+
+            Pano(padre, "Vidrio_Lateral",
+                 new Vector3(-ml, 0f, z), new Vector3(xVidrio, 0f, z),
+                 0f, h, materialVidrio, false);
+
+            Pano(padre, "Vidrio_Lateral",
+                 new Vector3(-xVidrio, 0f, z), new Vector3(ml, 0f, z),
+                 0f, h, materialVidrio, false);
+
+            if (!conPuerta)
+            {
+                Pano(padre, "Alambrado_Lateral",
+                     new Vector3(xVidrio, 0f, z), new Vector3(-xVidrio, 0f, z),
+                     0f, h, materialAlambrado, true);
+            }
+            else
+            {
+                float mp = anchoPuerta / 2f;
+
+                Pano(padre, "Alambrado_Lateral",
+                     new Vector3(xVidrio, 0f, z), new Vector3(-mp, 0f, z),
+                     0f, h, materialAlambrado, true);
+
+                Pano(padre, "Alambrado_Lateral",
+                     new Vector3(mp, 0f, z), new Vector3(-xVidrio, 0f, z),
+                     0f, h, materialAlambrado, true);
+
+                Pano(padre, "Alambrado_Dintel",
+                     new Vector3(-mp, 0f, z), new Vector3(mp, 0f, z),
+                     alturaPuerta, h, materialAlambrado, true);
+
+                MarcoPuerta(padre, z, mp);
+            }
+        }
+    }
+
+    void Pano(Transform padre, string nombre, Vector3 a, Vector3 b,
+              float yBase, float yTope, Material mat, bool esAlambrado)
+    {
+        if (mat == null) return;
+
+        GameObject go = new GameObject(nombre);
+        go.transform.SetParent(padre, false);
+
+        Vector3[] v = {
+        new Vector3(a.x, yBase, a.z),
+        new Vector3(b.x, yBase, b.z),
+        new Vector3(a.x, yTope, a.z),
+        new Vector3(b.x, yTope, b.z)
+    };
+
+        float largoPano = Vector3.Distance(a, b);
+        float altoPano = yTope - yBase;
+
+        Vector2[] uv = new Vector2[4];
+
+        if (esAlambrado)
+        {
+            float c = metrosPorCeldaAlambrado;
+            float u = largoPano / c;
+            float w = altoPano / c;
+
+            if (alambradoEnDiagonal)
+            {
+                // Giro de 45 grados: la trama cuadrada se lee como rombos
+                uv[0] = new Vector2(0f, 0f);
+                uv[1] = new Vector2(u, u);
+                uv[2] = new Vector2(-w, w);
+                uv[3] = new Vector2(u - w, u + w);
+            }
+            else
+            {
+                uv[0] = new Vector2(0f, 0f);
+                uv[1] = new Vector2(u, 0f);
+                uv[2] = new Vector2(0f, w);
+                uv[3] = new Vector2(u, w);
+            }
+        }
+
+        Mesh m = new Mesh();
+        m.vertices = v;
+        m.uv = uv;
+        m.triangles = new int[] { 0, 2, 1, 1, 2, 3 };
+        m.RecalculateNormals();
+
+        go.AddComponent<MeshFilter>().mesh = m;
+        go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+    }
+
+    void MarcoPuerta(Transform padre, float z, float mitadPuerta)
+    {
+        if (materialPerfilPuerta == null) return;
+
+        float g = grosorPerfilPuerta;
+
+        foreach (int s in new[] { -1, 1 })
+            Barra(padre, "Marco_Puerta_Vertical",
+                  new Vector3(s * mitadPuerta, alturaPuerta / 2f, z),
+                  new Vector3(g, alturaPuerta, g));
+
+        Barra(padre, "Marco_Puerta_Dintel",
+              new Vector3(0f, alturaPuerta, z),
+              new Vector3(mitadPuerta * 2f + g, g, g));
+    }
+
+    void Barra(Transform padre, string nombre, Vector3 pos, Vector3 escala)
+    {
+        GameObject b = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        b.name = nombre;
+        b.transform.SetParent(padre, false);
+        b.transform.localPosition = pos;
+        b.transform.localScale = escala;
+        b.GetComponent<Renderer>().sharedMaterial = materialPerfilPuerta;
+        DestroyImmediate(b.GetComponent<BoxCollider>());
+    }
 }

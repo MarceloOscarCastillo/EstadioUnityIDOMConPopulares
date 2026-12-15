@@ -260,13 +260,24 @@ public void AplicarConfiguracionEstadio()
 
 
         // 3. Prendemos o apagamos cada objeto de la escena según corresponda
-        SharedComponentsController compartidos = Object.FindFirstObjectByType<SharedComponentsController>();
+        //SharedComponentsController compartidos = Object.FindFirstObjectByType<SharedComponentsController>();
+
+
+        SharedComponentsController[] compartidos =
+    Object.FindObjectsByType<SharedComponentsController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
         foreach (MonoBehaviour sector in todosLosSectoresDelEstadio)
     {
         if (sector == null) continue;
 
-            if (compartidos != null && compartidos.componentesCompartidos.Contains(sector)) continue;
+            //if (compartidos != null && compartidos.componentesCompartidos.Contains(sector)) continue;
+
+            bool esCompartido = false;
+            foreach (SharedComponentsController c in compartidos)
+                if (c != null && c.componentesCompartidos.Contains(sector)) { esCompartido = true; break; }
+
+            if (esCompartido) continue;
+
 
             if (sector.GetComponent<ExcluidoDelConfigurador>() != null) continue;
 
