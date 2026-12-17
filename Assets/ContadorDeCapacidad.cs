@@ -32,7 +32,8 @@ public class ContadorDeCapacidad : MonoBehaviour
 
 
     public PisoOperativoController pisoOperativo;
-    public PisoDeEventoController pisoDeEvento;
+    //public PisoDeEventoController pisoDeEvento;
+    public List<PisoDeEventoController> pisosDeEvento = new List<PisoDeEventoController>();
     [HideInInspector] public int capacidadPisoEventos = 0;
     [HideInInspector] public float areaPisoEventos = 0f;
     [HideInInspector] public float densidadPisoEventos = 0f;
@@ -164,16 +165,20 @@ public class ContadorDeCapacidad : MonoBehaviour
             areaPisoEventos = pisoOperativo.areaPisoOperativo;
             densidadPisoEventos = pisoOperativo.espectadoresPorM2;
         }
-
-        else if (pisoDeEvento != null
-      && pisoDeEvento.gameObject.activeInHierarchy
-      && pisoDeEvento.sumaCapacidad)
+       
+        else
         {
-            pisoDeEvento.CalcularCapacidad();
-            capacidadPisoEventos = pisoDeEvento.capacidadCalculada;
-            areaPisoEventos = pisoDeEvento.areaCalculada;
-            densidadPisoEventos = pisoDeEvento.espectadoresPorM2;
+            foreach (PisoDeEventoController p in pisosDeEvento)
+            {
+                if (p == null || !p.gameObject.activeInHierarchy || !p.sumaCapacidad) continue;
+
+                p.CalcularCapacidad();
+                capacidadPisoEventos += p.capacidadCalculada;
+                areaPisoEventos += p.areaCalculada;
+                densidadPisoEventos = p.espectadoresPorM2;
+            }
         }
+
 
         foreach (GameObject contenedor in contenedores)
         {

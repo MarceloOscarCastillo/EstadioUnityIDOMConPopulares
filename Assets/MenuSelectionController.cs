@@ -58,7 +58,10 @@ public class MenuSeleccionController : MonoBehaviour
          { EstadioConfigurator.TipoConfiguracion.PolideportivoMasEventosTransitorio, "Polideportivo más eventos, transitorio" },
 
          { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital,
-            "Polideportivo transitorio preparado para recital" }
+            "Polideportivo transitorio preparado para recital" },
+
+         { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecitalCorto,
+            "Polideportivo transitorio preparado para recital, versión reducida" }
 
     };
 
@@ -125,7 +128,10 @@ public class MenuSeleccionController : MonoBehaviour
             "Instalación transitoria en Boedo, previa a la construcción del estadio. Con inversiones mínimas se construiría un polideportivo utilizable también para eventos musicales, culturales y sociales" },
 
         { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital, 
-            "Polideportivo transitorio preparado para recital. Incluye una popular y una platea en los laterales y un palco frontal hacia el escenario" }
+            "Polideportivo transitorio preparado para recital. Incluye una popular y una platea en los laterales y un palco frontal hacia el escenario" },
+
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecitalCorto,
+            "Polideportivo transitorio preparado para recital, versión reducida" }
 
     };
 

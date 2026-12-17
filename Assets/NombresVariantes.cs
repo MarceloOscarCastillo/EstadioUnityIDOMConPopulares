@@ -38,7 +38,9 @@ public static class NombresVariantes
 
         { EstadioConfigurator.TipoConfiguracion.PolideportivoMasEventosTransitorio, "Polideportivo más eventos, transitorio" },
 
-        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital, "Polideportivo transitorio preparado para recital" }
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecital, "Polideportivo transitorio preparado para recital" },
+
+        { EstadioConfigurator.TipoConfiguracion.PolideportivoTransitorioPreparadoParaRecitalCorto, "Polideportivo transitorio para recital version reducida" }
 
     };
 

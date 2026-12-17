@@ -38,7 +38,8 @@ public class EstadioConfigurator : MonoBehaviour
         Bidegain_Cerrado_Populares = 106,
         Bidegain_Cerrado_Plateas = 107,
         PolideportivoMasEventosTransitorio = 20,
-        PolideportivoTransitorioPreparadoParaRecital = 21
+        PolideportivoTransitorioPreparadoParaRecital = 21,
+        PolideportivoTransitorioPreparadoParaRecitalCorto = 22,
     }
 
     [Header("Predio")]
@@ -252,6 +253,12 @@ public void AplicarConfiguracionEstadio()
                     tsg.GenerarSoporte();
 
                 else if (sector is SharedComponentsController sc) sc.GenerarComponentesCompartidos();
+
+                else if (sector is ShopsLineGenerator slg) slg.GenerarComercios();
+
+                else if (sector is CarpaGenerator cg)
+                    cg.GenerarCarpa();
+
             }
     }
 
@@ -340,7 +347,8 @@ public void AplicarConfiguracionEstadio()
         foreach (var s in Object.FindObjectsByType<SportsFieldsGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
         foreach (var s in Object.FindObjectsByType<TubularSupportGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
         foreach (var s in Object.FindObjectsByType<ObjetoDeVariante>(FindObjectsInactive.Include, FindObjectsSortMode.None)) listaMaestra.Add(s);
-
+        foreach (var s in Object.FindObjectsByType<ShopsLineGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
+        foreach (var s in Object.FindObjectsByType<CarpaGenerator>(FindObjectsSortMode.None)) listaMaestra.Add(s);
         return listaMaestra;
     }
 
@@ -597,6 +605,11 @@ public void AplicarConfiguracionEstadio()
         {
             torres.GenerarTorres();
         }
+
+        else if (sector is ShopsLineGenerator slg) slg.GenerarComercios();
+
+        else if (sector is CarpaGenerator cg) cg.GenerarCarpa();
+
     }
 
     [ContextMenu("Limpiar Escena")]
