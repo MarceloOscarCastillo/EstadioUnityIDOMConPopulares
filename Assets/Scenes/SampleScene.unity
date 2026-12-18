@@ -1285,6 +1285,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 27988667}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &31292027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 31292028}
+  - component: {fileID: 31292029}
+  m_Layer: 0
+  m_Name: FoordTrucks4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &31292028
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31292027}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.76003623, z: -0, w: 0.6498807}
+  m_LocalPosition: {x: 34.09, y: 8.7, z: 53.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -98.935, z: 0}
+--- !u!114 &31292029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31292027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 18
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1001 &33234912
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4160,6 +4224,70 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &66804471
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 66804472}
+  - component: {fileID: 66804473}
+  m_Layer: 0
+  m_Name: FoordTrucks3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &66804472
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66804471}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.76003623, z: -0, w: 0.6498807}
+  m_LocalPosition: {x: 37.51, y: 8.7, z: 32.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -98.935, z: 0}
+--- !u!114 &66804473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66804471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 18
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &66820950
 GameObject:
   m_ObjectHideFlags: 0
@@ -4392,13 +4520,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 71338715}
   serializedVersion: 2
-  m_LocalRotation: {x: -2.481542e-24, y: -0.082212046, z: -1.3441686e-24, w: 0.9966149}
-  m_LocalPosition: {x: -5.5, y: 11.1, z: -55.1}
-  m_LocalScale: {x: 60, y: 5, z: 9}
+  m_LocalRotation: {x: -8.271805e-25, y: -0.0768094, z: -2.4815416e-24, w: 0.9970459}
+  m_LocalPosition: {x: -5.6, y: 11.1, z: -54.3}
+  m_LocalScale: {x: 60, y: 5, z: 8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 422637512}
-  m_LocalEulerAnglesHint: {x: 0, y: -9.431, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -8.81, z: 0}
 --- !u!65 &71338717
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5573,6 +5701,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80014535}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &81849162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 81849163}
+  - component: {fileID: 81849164}
+  m_Layer: 0
+  m_Name: BanosQuimicos8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &81849163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81849162}
+  serializedVersion: 2
+  m_LocalRotation: {x: -8.271807e-25, y: 0.6361708, z: -8.271807e-25, w: 0.7715483}
+  m_LocalPosition: {x: 45.5, y: 9.6, z: 61.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 79.014, z: 0}
+--- !u!114 &81849164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81849162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 28
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &84682392
 GameObject:
   m_ObjectHideFlags: 0
@@ -7051,7 +7242,7 @@ Transform:
   m_GameObject: {fileID: 108522313}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.056727868, z: -1.5509636e-25, w: 0.99838966}
-  m_LocalPosition: {x: 7.87, y: 10.1, z: 95.79}
+  m_LocalPosition: {x: 7.87, y: 9.98, z: 95.79}
   m_LocalScale: {x: 60.16348, y: 2.5, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19487,6 +19678,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 320739678}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &321298262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 321298263}
+  - component: {fileID: 321298264}
+  m_Layer: 0
+  m_Name: FoodTrucks7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &321298263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321298262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 8.271805e-25, y: -0.07974531, z: 1.03397564e-25, w: 0.9968153}
+  m_LocalPosition: {x: -22.9, y: 8.7, z: -72.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -9.148, z: 0}
+--- !u!114 &321298264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321298262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 55
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &322580237
 GameObject:
   m_ObjectHideFlags: 0
@@ -21666,10 +21921,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.7
+    categoria: 0
   - nombre: ComercioLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.3
+    categoria: 0
   tiras:
   - nombre: TiraPlantaBaja1
     largo: 80
@@ -21868,6 +22125,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358244130}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &360760022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 360760023}
+  - component: {fileID: 360760024}
+  m_Layer: 0
+  m_Name: BanosQuimicos5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &360760023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360760022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 8.271805e-25, y: 0.63172007, z: -8.271805e-25, w: 0.7751966}
+  m_LocalPosition: {x: -83.9, y: 9.6, z: -12.76}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 78.354, z: 0}
+--- !u!114 &360760024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360760022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 45
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!43 &368161467
 Mesh:
   m_ObjectHideFlags: 0
@@ -25515,11 +25835,28 @@ Transform:
   - {fileID: 1181084132}
   - {fileID: 1093232051}
   - {fileID: 1241795281}
-  - {fileID: 877689966}
+  - {fileID: 1737330666}
+  - {fileID: 1590293178}
+  - {fileID: 360760023}
+  - {fileID: 1147369787}
+  - {fileID: 1584717328}
+  - {fileID: 81849163}
+  - {fileID: 750825280}
+  - {fileID: 1323441611}
+  - {fileID: 898697205}
   - {fileID: 1052222458}
   - {fileID: 294625483}
   - {fileID: 221123571}
   - {fileID: 837662881}
+  - {fileID: 1009507328}
+  - {fileID: 820446179}
+  - {fileID: 66804472}
+  - {fileID: 31292028}
+  - {fileID: 1909190294}
+  - {fileID: 321298263}
+  - {fileID: 967027795}
+  - {fileID: 2022848837}
+  - {fileID: 577357301}
   m_Father: {fileID: 1598233613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &423562360
@@ -28514,10 +28851,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.7
+    categoria: 0
   - nombre: ComercioLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.3
+    categoria: 0
   tiras:
   - nombre: TiraPlantaBaja1
     largo: 70
@@ -30915,7 +31254,7 @@ Transform:
   m_GameObject: {fileID: 494588124}
   serializedVersion: 2
   m_LocalRotation: {x: 1.35833214e-17, y: -0.75891143, z: -6.63109e-18, w: 0.65119386}
-  m_LocalPosition: {x: 58.1, y: 8.7, z: -44.17}
+  m_LocalPosition: {x: 57.63, y: 8.7, z: -44.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -35087,8 +35426,8 @@ Transform:
   m_GameObject: {fileID: 552683633}
   serializedVersion: 2
   m_LocalRotation: {x: 1.6543612e-24, y: -0.07711041, z: -4.135903e-25, w: 0.99702257}
-  m_LocalPosition: {x: -16.2, y: 8.9, z: -0.1}
-  m_LocalScale: {x: 83.68052, y: 0.05, z: 98.95603}
+  m_LocalPosition: {x: -16, y: 8.9, z: -1.2}
+  m_LocalScale: {x: 83.68052, y: 0.05, z: 100.01486}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 422637512}
@@ -37194,6 +37533,70 @@ MonoBehaviour:
       m_Data: []
   m_Knots:
     m_KnotsLink: []
+--- !u!1 &577357300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 577357301}
+  - component: {fileID: 577357302}
+  m_Layer: 0
+  m_Name: FoodTrucks10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &577357301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577357300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1.6543614e-24, y: 0.64835936, z: -8.271807e-25, w: 0.7613345}
+  m_LocalPosition: {x: -80.5, y: 8.7, z: 33.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 80.836, z: 0}
+--- !u!114 &577357302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577357300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 40
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &577734795
 GameObject:
   m_ObjectHideFlags: 0
@@ -39857,6 +40260,7 @@ MonoBehaviour:
     prefab: {fileID: 1618536106220150343, guid: db69eb393bb4e3d4a808f03d064aef29, type: 3}
     largo: 15
     peso: 1
+    categoria: 0
   tiras:
   - nombre: TiraIluminacion1
     largo: 170
@@ -46253,10 +46657,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.7
+    categoria: 0
   - nombre: ComercioLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.3
+    categoria: 0
   tiras:
   - nombre: TiraPlantaBaja1
     largo: 80
@@ -46816,13 +47222,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 702221817}
   serializedVersion: 2
-  m_LocalRotation: {x: 8.271807e-25, y: 0.6501677, z: 4.1359035e-24, w: 0.7597908}
-  m_LocalPosition: {x: -72, y: 8.8, z: -56.9}
+  m_LocalRotation: {x: 1.6543614e-24, y: 0.62654227, z: 4.9630845e-24, w: 0.7793875}
+  m_LocalPosition: {x: -73.6, y: 8.8, z: -61.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1216749605}
-  m_LocalEulerAnglesHint: {x: 0, y: 81.108, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 77.591, z: 0}
 --- !u!114 &702221819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51843,6 +52249,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 750715303}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &750825279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750825280}
+  - component: {fileID: 750825281}
+  m_Layer: 0
+  m_Name: BanosQuimicos9
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750825280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750825279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 7.2378304e-25, y: 0.998089, z: -7.4446255e-24, w: 0.061794065}
+  m_LocalPosition: {x: 58.96, y: 9.6, z: -72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 172.914, z: 0}
+--- !u!114 &750825281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750825279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol2
+    largo: 19
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &751473852
 GameObject:
   m_ObjectHideFlags: 0
@@ -55720,6 +56189,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 819019511}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &820446178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 820446179}
+  - component: {fileID: 820446180}
+  m_Layer: 0
+  m_Name: FoordTrucks2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &820446179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820446178}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.76003623, z: -0, w: 0.6498807}
+  m_LocalPosition: {x: 41.29, y: 8.7, z: 8.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -98.935, z: 0}
+--- !u!114 &820446180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820446178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 18
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &820730493
 GameObject:
   m_ObjectHideFlags: 0
@@ -60564,12 +61097,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 877689965}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 1.5846362e-34, w: 1}
+  m_LocalRotation: {x: -1.3877788e-17, y: 1.1418507e-17, z: -5.9904126e-18, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 422637512}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &877689967
 MonoBehaviour:
@@ -61614,6 +62147,69 @@ MonoBehaviour:
   diametroRueda: 0.2
   materialMetal: {fileID: 2100000, guid: 9f4c267c1a0fc1240b27b4db331b3695, type: 2}
   materialTablero: {fileID: 2100000, guid: b082ef1fb049f5745acaa955c66cfb37, type: 2}
+--- !u!1 &898697204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 898697205}
+  - component: {fileID: 898697206}
+  m_Layer: 0
+  m_Name: BanosQuimicos11
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &898697205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898697204}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.64514506, z: -1.6543612e-24, w: 0.76406014}
+  m_LocalPosition: {x: 11.57, y: 9.6, z: -77.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 80.353, z: 0}
+--- !u!114 &898697206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898697204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 20
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &901538749
 GameObject:
   m_ObjectHideFlags: 0
@@ -66597,6 +67193,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963751565}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &967027794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 967027795}
+  - component: {fileID: 967027796}
+  m_Layer: 0
+  m_Name: FoodTrucks8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &967027795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967027794}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1.6543614e-24, y: 0.64835936, z: -8.271807e-25, w: 0.7613345}
+  m_LocalPosition: {x: -65.7, y: 8.7, z: -59.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 80.836, z: 0}
+--- !u!114 &967027796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967027794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 35
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &971798235
 GameObject:
   m_ObjectHideFlags: 0
@@ -68390,6 +69050,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1005745078}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1009507327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1009507328}
+  - component: {fileID: 1009507329}
+  m_Layer: 0
+  m_Name: FoodTrucks1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1009507328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009507327}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.76003623, z: -0, w: 0.6498807}
+  m_LocalPosition: {x: 45.1, y: 8.7, z: -16.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -98.935, z: 0}
+--- !u!114 &1009507329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009507327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 18
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &1010108793
 GameObject:
   m_ObjectHideFlags: 0
@@ -73482,6 +74206,7 @@ MonoBehaviour:
     prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
     largo: 1.185
     peso: 1
+    categoria: 1
   tiras:
   - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
     largo: 20
@@ -78334,6 +79059,69 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &1147369786
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147369787}
+  - component: {fileID: 1147369788}
+  m_Layer: 0
+  m_Name: BanosQuimicos6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1147369787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147369786}
+  serializedVersion: 2
+  m_LocalRotation: {x: 8.271805e-25, y: 0.63172007, z: -8.271805e-25, w: 0.7751966}
+  m_LocalPosition: {x: -82.659996, y: 9.6, z: -12.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 78.354, z: 0}
+--- !u!114 &1147369788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147369786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 45
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1001 &1147371866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -81765,7 +82553,7 @@ Transform:
   m_GameObject: {fileID: 1186784119}
   serializedVersion: 2
   m_LocalRotation: {x: 8.271807e-25, y: 0.6501677, z: 4.1359035e-24, w: 0.7597908}
-  m_LocalPosition: {x: -84.43, y: 8.8, z: 19.5}
+  m_LocalPosition: {x: -90.18, y: 8.8, z: 34.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -85304,7 +86092,7 @@ Transform:
   m_GameObject: {fileID: 1241795280}
   serializedVersion: 2
   m_LocalRotation: {x: 7.2378304e-25, y: 0.998089, z: -7.4446255e-24, w: 0.061794065}
-  m_LocalPosition: {x: 61.75, y: 9.65, z: -80.72}
+  m_LocalPosition: {x: 53.8, y: 9.6, z: -81.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -85327,9 +86115,10 @@ MonoBehaviour:
     prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
     largo: 1.185
     peso: 1
+    categoria: 1
   tiras:
   - nombre: BanoQuimicosEsquinaLasCasasYMarmol2
-    largo: 24
+    largo: 35
     alturaY: 0
     offsetX: 0
     offsetZ: 0
@@ -89344,10 +90133,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.7
+    categoria: 0
   - nombre: ComercioLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.3
+    categoria: 0
   tiras:
   - nombre: TiraPlantaBaja1
     largo: 172
@@ -92707,6 +93498,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323394256}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1323441610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1323441611}
+  - component: {fileID: 1323441612}
+  m_Layer: 0
+  m_Name: BanosQuimicos10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1323441611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323441610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 7.2378304e-25, y: 0.998089, z: -7.4446255e-24, w: 0.061794065}
+  m_LocalPosition: {x: 58.8, y: 9.6, z: -70.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 172.914, z: 0}
+--- !u!114 &1323441612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323441610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol2
+    largo: 19
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &1323450292
 GameObject:
   m_ObjectHideFlags: 0
@@ -106630,13 +107484,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1547688583}
   serializedVersion: 2
-  m_LocalRotation: {x: -4.135903e-24, y: -0.76340634, z: -2.4815418e-24, w: 0.64591855}
-  m_LocalPosition: {x: -6.2, y: 8.7, z: -64.5}
+  m_LocalRotation: {x: -4.9630837e-24, y: -0.7599283, z: -1.6543612e-24, w: 0.650007}
+  m_LocalPosition: {x: -6.46, y: 8.7, z: -63.54}
   m_LocalScale: {x: 1, y: 1, z: 9.865757}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1598233613}
-  m_LocalEulerAnglesHint: {x: 0, y: -99.531, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -98.916, z: 0}
 --- !u!64 &1547688585
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -108507,6 +109361,69 @@ MonoBehaviour:
   m_EditMode: 0
   m_FlipNormals: 0
   isOnGrid: 1
+--- !u!1 &1584717327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1584717328}
+  - component: {fileID: 1584717329}
+  m_Layer: 0
+  m_Name: BanosQuimicos7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1584717328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584717327}
+  serializedVersion: 2
+  m_LocalRotation: {x: -8.271807e-25, y: 0.6361708, z: -8.271807e-25, w: 0.7715483}
+  m_LocalPosition: {x: 67.26, y: 9.65, z: -41.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 79.014, z: 0}
+--- !u!114 &1584717329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584717327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 28
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1001 &1586267402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -108909,6 +109826,69 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7773048223507192876, guid: 2c47676ee1c5a9444a17624be6167912, type: 3}
   m_PrefabInstance: {fileID: 1589712321}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1590293177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1590293178}
+  - component: {fileID: 1590293179}
+  m_Layer: 0
+  m_Name: BanosQuimicos4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1590293178
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590293177}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.64514506, z: -1.6543612e-24, w: 0.76406014}
+  m_LocalPosition: {x: 10.22, y: 9.6, z: -77.61}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 80.353, z: 0}
+--- !u!114 &1590293179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590293177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 20
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &1592366315
 GameObject:
   m_ObjectHideFlags: 0
@@ -109286,10 +110266,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.5
+    categoria: 0
   - nombre: LocalLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.5
+    categoria: 0
   tiras:
   - nombre: ComerciosProvisoriosFrente
     largo: 80
@@ -109980,6 +110962,7 @@ MonoBehaviour:
     prefab: {fileID: 1618536106220150343, guid: db69eb393bb4e3d4a808f03d064aef29, type: 3}
     largo: 15
     peso: 1
+    categoria: 0
   tiras:
   - nombre: TiraIluminacion1
     largo: 170
@@ -118105,6 +119088,69 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &1737330665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1737330666}
+  - component: {fileID: 1737330667}
+  m_Layer: 0
+  m_Name: BanosQuimicos3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1737330666
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737330665}
+  serializedVersion: 2
+  m_LocalRotation: {x: -8.271806e-25, y: 0.63416994, z: -0, w: 0.7731937}
+  m_LocalPosition: {x: 56.12, y: 9.6, z: 10.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 78.717, z: 0}
+--- !u!114 &1737330667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737330665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: BanoQuimico
+    prefab: {fileID: 5600855499347327141, guid: 36ae7380b9983ca42be9c489459b0607, type: 3}
+    largo: 1.185
+    peso: 1
+    categoria: 1
+  tiras:
+  - nombre: BanoQuimicosEsquinaLasCasasYMarmol1
+    largo: 70
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: afc9a1072a2b4624a8964e427b7618e6, type: 2}
+  evitarRepetirMaterialContiguo: 0
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!43 &1737980326
 Mesh:
   m_ObjectHideFlags: 0
@@ -128865,6 +129911,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1908246236}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1909190293
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1909190294}
+  - component: {fileID: 1909190295}
+  m_Layer: 0
+  m_Name: FoodTrucks6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1909190294
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909190293}
+  serializedVersion: 2
+  m_LocalRotation: {x: 8.271805e-25, y: -0.07974531, z: 1.03397564e-25, w: 0.9968153}
+  m_LocalPosition: {x: 32.77, y: 8.7, z: -63.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: -9.148, z: 0}
+--- !u!114 &1909190295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909190293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 30
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!4 &1909846748 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 460512261434201233, guid: 04ecf2d54dc32ba44aae00ff6088bb1e, type: 3}
@@ -136980,6 +138090,24 @@ MonoBehaviour:
     - {fileID: 294625484}
     - {fileID: 221123572}
     - {fileID: 837662882}
+    - {fileID: 1009507329}
+    - {fileID: 820446180}
+    - {fileID: 66804473}
+    - {fileID: 31292029}
+    - {fileID: 1909190295}
+    - {fileID: 321298264}
+    - {fileID: 967027796}
+    - {fileID: 2022848838}
+    - {fileID: 577357302}
+    - {fileID: 1737330667}
+    - {fileID: 1590293179}
+    - {fileID: 360760024}
+    - {fileID: 1147369788}
+    - {fileID: 1584717329}
+    - {fileID: 81849164}
+    - {fileID: 750825281}
+    - {fileID: 1323441612}
+    - {fileID: 898697206}
     pisoOperativo: 1
     muestraEstadio: 0
     muestraUsoTransitorio: 1
@@ -137008,6 +138136,24 @@ MonoBehaviour:
     - {fileID: 837662882}
     - {fileID: 1823093661}
     - {fileID: 995227371}
+    - {fileID: 1737330667}
+    - {fileID: 1590293179}
+    - {fileID: 360760024}
+    - {fileID: 1147369788}
+    - {fileID: 1584717329}
+    - {fileID: 81849164}
+    - {fileID: 750825281}
+    - {fileID: 1323441612}
+    - {fileID: 898697206}
+    - {fileID: 1009507329}
+    - {fileID: 820446180}
+    - {fileID: 66804473}
+    - {fileID: 31292029}
+    - {fileID: 1909190295}
+    - {fileID: 321298264}
+    - {fileID: 967027796}
+    - {fileID: 2022848838}
+    - {fileID: 577357302}
     pisoOperativo: 1
     muestraEstadio: 0
     muestraUsoTransitorio: 1
@@ -137789,6 +138935,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2020027386}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2022848836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2022848837}
+  - component: {fileID: 2022848838}
+  m_Layer: 0
+  m_Name: FoodTrucks9
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2022848837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022848836}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1.6543614e-24, y: 0.64835936, z: -8.271807e-25, w: 0.7613345}
+  m_LocalPosition: {x: -73.1, y: 8.69, z: -12.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 422637512}
+  m_LocalEulerAnglesHint: {x: 0, y: 80.836, z: 0}
+--- !u!114 &2022848838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022848836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47e134f87eae2124d87b4bf16de42909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopsLineGenerator
+  comercios:
+  - nombre: FoodTruck
+    prefab: {fileID: 3386119258826694367, guid: 1492f7ad1d5f34740ac4b7f4233aec57, type: 3}
+    largo: 4.5
+    peso: 1
+    categoria: 2
+  tiras:
+  - nombre: FoodTruck_Marmol_1
+    largo: 40
+    alturaY: 0
+    offsetX: 0
+    offsetZ: 0
+  nombreCuboPrincipal: CuboPrincipal
+  materialesPosibles:
+  - {fileID: 2100000, guid: f876460aebf6637408eb2d440cd23ba2, type: 2}
+  - {fileID: 2100000, guid: 4cfd9a76b3633be46ab1644cd35f7a7d, type: 2}
+  evitarRepetirMaterialContiguo: 1
+  rotacionYComercios: 0
+  rotacionYAvance: 0
+  semilla: 7777
 --- !u!1 &2024052994
 GameObject:
   m_ObjectHideFlags: 0
@@ -138130,10 +139340,12 @@ MonoBehaviour:
     prefab: {fileID: 322630897035107374, guid: dcebd4eb9babd714e93906e9bfcb3d81, type: 3}
     largo: 6
     peso: 0.7
+    categoria: 0
   - nombre: ComercioLargo
     prefab: {fileID: 2649408532321450576, guid: 8f5eeae89178f2e4eaaebef483241340, type: 3}
     largo: 12
     peso: 0.3
+    categoria: 0
   tiras:
   - nombre: TiraPlantaBaja1
     largo: 70
@@ -138268,7 +139480,7 @@ Transform:
   m_GameObject: {fileID: 2034943610}
   serializedVersion: 2
   m_LocalRotation: {x: -1.6543612e-24, y: -0.76461756, z: -1.6543612e-24, w: 0.64448434}
-  m_LocalPosition: {x: 46.8, y: 8.8, z: 20.4}
+  m_LocalPosition: {x: 46.8, y: 8.7, z: 20.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -147318,3 +148530,4 @@ SceneRoots:
   - {fileID: 846690876}
   - {fileID: 1425259086}
   - {fileID: 727416906}
+  - {fileID: 877689966}

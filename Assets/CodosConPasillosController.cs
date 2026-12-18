@@ -782,22 +782,6 @@ publicarCoronamientoTecho ? (IReadOnlyList<Vector3>)coronamiento : System.Array.
         return mapa;
     }
 
-    //TipoCelda DeterminarTipo(float anguloMedio, int fila,
-    //List<float> angulosLinea1, List<float> angulosLinea2)
-    //{
-    //    TipoCelda r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea1, filaInicioBocaVomito);
-    //    if (r != TipoCelda.Bloque) return r;
-
-    //    if (tieneSegundaLinea)
-    //    {
-    //        r = EvaluarLineaVomitos(anguloMedio, fila, angulosLinea2, filaInicioBoca2);
-    //        if (r != TipoCelda.Bloque) return r;
-    //    }
-
-    //    return TipoCelda.Bloque;
-    //}
-
-
     TipoCelda DeterminarTipo(float anguloMedio, int fila,
     List<float> angulosLinea1, List<float> angulosLinea2)
     {

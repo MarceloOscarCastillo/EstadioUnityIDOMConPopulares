@@ -52,6 +52,18 @@ public class ContadorDeCapacidad : MonoBehaviour
         public int capacidad;
     }
 
+
+    private Dictionary<ElementoDeServicio.Categoria, int> serviciosContados =
+    new Dictionary<ElementoDeServicio.Categoria, int>();
+
+    static readonly ElementoDeServicio.Categoria[] ordenReporte =
+{
+    ElementoDeServicio.Categoria.BanoQuimico,
+    ElementoDeServicio.Categoria.FoodTruck,
+    ElementoDeServicio.Categoria.PuestoMerchandising
+};
+
+
     [HideInInspector] public List<DetalleSubsector> detallePorSubsector = new List<DetalleSubsector>();
 
 
@@ -59,6 +71,8 @@ public class ContadorDeCapacidad : MonoBehaviour
     [ContextMenu("Calcular Capacidad Total")]
     public void CalcularCapacidad()
     {
+        ContarServicios();
+
         capacidadPisoEventos = 0;
         areaPisoEventos = 0f;
         totalParaavalanchas = 0;
@@ -237,6 +251,10 @@ public class ContadorDeCapacidad : MonoBehaviour
     
     private void ImprimirReporteDeCapacidades(int aforoMetros, int aforoAsientos, int palcos, int aforoPalcos, float metros)
     {
+        string servicios = TextoServicios();
+        if (!string.IsNullOrEmpty(servicios))
+            UnityEngine.Debug.Log("--- Servicios ---\n" + servicios);
+
         int granTotal = aforoMetros + aforoAsientos + aforoPalcos + capacidadPisoEventos -descuentoParaavalanchas;
 
         capacidadPopulares = aforoMetros - descuentoParaavalanchas;
@@ -292,14 +310,7 @@ public class ContadorDeCapacidad : MonoBehaviour
 
             sb.AppendLine();
         }
-
-        //if (pisoOperativo != null && pisoOperativo.SumaCapacidad)
-        //{
-        //    sb.AppendLine($"<b>Piso operativo: {pisoOperativo.capacidadPisoOperativo:N0} espectadores</b>");
-        //    sb.AppendLine($"    {pisoOperativo.areaPisoOperativo:F0} m² a {pisoOperativo.espectadoresPorM2} personas por m²");
-        //    sb.AppendLine();
-        //}
-
+       
         if (capacidadPisoEventos > 0)
         {
             sb.AppendLine($"<b>Piso de evento: {capacidadPisoEventos:N0} espectadores</b>");
@@ -309,7 +320,65 @@ public class ContadorDeCapacidad : MonoBehaviour
 
         sb.AppendLine($"<b>TOTAL: {capacidadTotal:N0} espectadores</b>");
 
+        string servicios = TextoServicios();
+        if (!string.IsNullOrEmpty(servicios))
+        {
+            sb.AppendLine();
+            sb.AppendLine("SERVICIOS");
+            sb.Append(servicios);
+        }
+
+
         return sb.ToString();
+    }
+
+    void ContarServicios()
+    {
+        serviciosContados.Clear();
+
+        ShopsLineGenerator[] tiras = Object.FindObjectsByType<ShopsLineGenerator>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (ShopsLineGenerator t in tiras)
+        {
+            if (t == null || !t.gameObject.activeInHierarchy) continue;
+            t.AcumularServicios(serviciosContados);
+        }
+    }
+
+
+    string TextoServicios()
+    {
+        if (serviciosContados.Count == 0) return "";
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+
+        foreach (ElementoDeServicio.Categoria c in ordenReporte)
+        {
+            int n;
+            if (!serviciosContados.TryGetValue(c, out n) || n == 0) continue;
+
+            sb.Append(NombreCategoria(c) + ": " + n);
+
+            if (capacidadTotal > 0)
+                sb.Append("  (1 cada " + Mathf.RoundToInt((float)capacidadTotal / n) + " personas)");
+
+            sb.AppendLine();
+        }
+
+        return sb.ToString();
+    }
+
+
+    string NombreCategoria(ElementoDeServicio.Categoria c)
+    {
+        switch (c)
+        {
+            case ElementoDeServicio.Categoria.BanoQuimico: return "Baños químicos";
+            case ElementoDeServicio.Categoria.FoodTruck: return "Food trucks";
+            case ElementoDeServicio.Categoria.PuestoMerchandising: return "Puestos de merchandising";
+            default: return "Otros servicios";
+        }
     }
 
 }

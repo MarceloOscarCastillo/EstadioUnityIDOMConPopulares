@@ -10,6 +10,7 @@ public class ShopsLineGenerator : MonoBehaviour
         public GameObject prefab;
         [Min(0.1f)] public float largo;
         [Min(0f)] public float peso;
+        public ElementoDeServicio.Categoria categoria;
     }
 
     [System.Serializable]
@@ -92,6 +93,9 @@ public class ShopsLineGenerator : MonoBehaviour
             local.name = $"Comercio_{tira.nombre}_{i}";
             local.transform.position = transform.TransformPoint(posLocal);
             local.transform.rotation = transform.rotation * rotLocal;
+
+            ElementoDeServicio marca = local.AddComponent<ElementoDeServicio>();
+            marca.categoria = c.categoria;
 
             AplicarMaterialPrincipal(local, rnd, ref indiceMaterialAnterior);
 
@@ -187,5 +191,18 @@ public class ShopsLineGenerator : MonoBehaviour
         if (Application.isPlaying) Destroy(viejo.gameObject);
         else DestroyImmediate(viejo.gameObject);
     }
-   
+
+    public void AcumularServicios(Dictionary<ElementoDeServicio.Categoria, int> acum)
+    {
+        ElementoDeServicio[] elementos = GetComponentsInChildren<ElementoDeServicio>(true);
+
+        foreach (ElementoDeServicio e in elementos)
+        {
+            if (e == null) continue;
+            int previo;
+            acum.TryGetValue(e.categoria, out previo);
+            acum[e.categoria] = previo + e.unidades;
+        }
+    }
+
 }
